@@ -1,0 +1,155 @@
+/* General Reset */
+body,
+h1,
+ul,
+li,
+p {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navigation Styling */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li {
+    display: inline;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    transition: color 0.5s;
+    text-shadow: 0 0 5px rgb(57, 57, 57);
+}
+
+nav ul li a:hover {
+    color: #4E97E2;
+}
+
+nav {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+}
+
+/* Header Styling */
+header {
+    display: flex;
+    flex-direction: column;
+    /* Stack elements vertically */
+    justify-content: center;
+    /* Center vertically */
+    align-items: center;
+    /* Center horizontally */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    /* Full viewport height */
+    z-index: 1000;
+    /* Ensure header stays above other content */
+}
+
+
+/* experience page set up*/
+
+/*experience page*/
+.experience {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.experience h2 {
+    color: white;
+    font-size: 110px;
+    margin-top: 300px;
+    text-align: center;
+
+}
+
+.video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+}
+
+.experience-gallery {
+    background-color: #ffffff;
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.experience-gallery h2 {
+    font-size: 50px;
+    color: #4E97E2;
+    margin-bottom: 50px;
+}
+
+.experience-gallery.new h2 {
+    font-size: 50px;
+    color: #E176C3;
+    margin-bottom: 50px;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+.item {
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.item:hover {
+    transform: scale(1.03);
+}
+
+.item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.item.intern {
+    max-width: 1000px;
+}
+
+.description h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #4E97E2;
+}
+
+.description p {
+    font-size: 16px;
+    color: #333333;
+}
+
+.description.new h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #E176C3;
+}

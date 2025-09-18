@@ -1,0 +1,156 @@
+/* General Reset */
+body,
+h1,
+ul,
+li,
+p {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navigation Styling */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li {
+    display: inline;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    transition: color 0.5s;
+    text-shadow: 0 0 5px rgb(57, 57, 57);
+}
+
+nav ul li a:hover {
+    color: #000000;
+}
+
+nav {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+}
+
+/* Header Styling */
+header {
+    display: flex;
+    flex-direction: column;
+    /* Stack elements vertically */
+    justify-content: center;
+    /* Center vertically */
+    align-items: center;
+    /* Center horizontally */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    /* Full viewport height */
+    z-index: 1000;
+    /* Ensure header stays above other content */
+}
+
+/* General container styling */
+
+@keyframes backgroundAnimation {
+    0% {
+        background: #4E97E2;
+    }
+
+    30% {
+        background: #E176C3;
+    }
+
+    50% {
+        background: #1e55a3;
+    }
+
+    75% {
+        background: #61005e;
+    }
+
+    100% {
+        background: #001738;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+    animation: backgroundAnimation 10s infinite alternate ease-in-out;
+    color: white;
+    /* Ensuring text is readable on a dark background */
+}
+
+.container {
+    max-width: 900px;
+    margin: 100px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Row styling (default: image left, description right) */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Image styling */
+.row img {
+    width: 50%;
+    height: auto;
+}
+
+/* Description box */
+.description {
+    width: 50%;
+    padding: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Alternate row styling (image right, description left) */
+.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Pull odd row images to the left */
+.row:nth-child(odd) img {
+    position: relative;
+    left: -200px;
+    /* Move left */
+}
+
+/* Pull even row images to the right */
+.row:nth-child(even) img {
+    position: relative;
+    right: -200px;
+    /* Move right */
+}
+
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .row img,
+    .description {
+        width: 100%;
+    }
+}

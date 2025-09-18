@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Sisi Wang</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="interest.html">Interest</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="contact-card">
+            <h2>Contact Information</h2>
+            <div class="info">
+                <p>📧 Email: <a href="mailto:shuhanwangsisi@gmail.com">shuhanwangsisi@gmail.com</a></p>
+                <p>💼 Resume: <a
+                        href="https://drive.google.com/file/d/1BE1S0GnHe8gi7QuQlQkSdOU61F_WF9zy/view?usp=sharing"
+                        target="_blank">Resume Link</a>
+                </p>
+                <p>📍 Location: Boston, MA</p>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <h2>Send a Message</h2>
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message..." required></textarea>
+            <button type="submit" id="submitBtn">Send</button>
+
+            <div id="responseMessage" class="response-message"></div>
+        </form>
+    </main>
+
+    <script>
+        const SCRIPT_URL =
+            'https://script.google.com/macros/s/AKfycby-v1B2iXJBbNdhnW3luyFuLWygphiaszn1LyyiCzwvW46qxysiIcTgS0vo64dJY048/exec';
+
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const responseMessage = document.getElementById('responseMessage');
+
+            const formData = new FormData(form);
+            const data = {
+                name: formData.get('name').trim(),
+                email: formData.get('email').trim(),
+                message: formData.get('message').trim()
+            };
+
+            // Validation
+            if (!data.name || !data.email || !data.message) {
+                showMessage('Please fill in all fields.', 'error');
+                return;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            hideMessage();
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: new URLSearchParams(data)
+                });
+
+                if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    showMessage('Thank you! Your message has been sent successfully. I\'ll get back to you soon!', 'success');
+                    form.reset();
+
+                    // Auto-hide success message after 5 seconds
+                    setTimeout(() => {
+                        hideMessage();
+                    }, 5000);
+                } else {
+                    showMessage('Failed to send message. Please try again or contact me directly.', 'error');
+                }
+            } catch (err) {
+                showMessage('Network error: Please check your connection and try again.', 'error');
+                console.error('Error details:', err);
+            } finally {
+                submitBtn.textContent = 'Send';
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showMessage(msg, type) {
+            const responseMessage = document.getElementById('responseMessage');
+            responseMessage.textContent = msg;
+            responseMessage.className = `response-message ${type}`;
+
+            // Trigger the animation
+            setTimeout(() => {
+                responseMessage.classList.add('show');
+            }, 10);
+        }
+
+        function hideMessage() {
+            const responseMessage = document.getElementById('responseMessage');
+            responseMessage.classList.remove('show');
+
+            // Clear the message after animation completes
+            setTimeout(() => {
+                responseMessage.textContent = '';
+                responseMessage.className = 'response-message';
+            }, 400);
+        }
+    </script>
+
+</body>
+
+</html>
