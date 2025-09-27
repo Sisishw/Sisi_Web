@@ -1,0 +1,59 @@
+/* General Reset */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #4E97E2;
+  color: white;
+}
+
+/* Back Button */
+.back-button {
+  margin: 20px;
+}
+.back-button a {
+  font-family: 'Times New Roman', Times, serif;
+  text-decoration: none;
+  color: #4E97E2;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+.back-button a:hover {
+  background: #4c5283;
+}
+
+/* Page Title */
+h1 {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 2rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Gallery Layout */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Gallery Item */
+.gallery-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Times New Roman', Times, serif;
+  height: 120px;
+  background: white;
+  text-decoration: none;
+  color: #4E97E2;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.gallery-item:hover {
+  background: #4c5283;
+  transform: scale(1.05);
+}
