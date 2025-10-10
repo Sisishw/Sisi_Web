@@ -1,92 +1,111 @@
-/* General Reset */
-body,
-h1,
-ul,
-li,
-p {
+/* ===== General Reset ===== */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Navigation Styling */
-nav ul {
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== Layout ===== */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    overflow-x: hidden;
+    color: #000;
+}
+
+/* ===== Navigation (Same as Main Page) ===== */
+.navbar {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 1000;
+}
+
+.nav-list {
     list-style: none;
     display: flex;
     gap: 25px;
+    transition: all 0.3s ease-in-out;
 }
 
-nav ul li {
-    display: inline;
-}
-
-nav ul li a {
+.nav-list li a {
     text-decoration: none;
     color: white;
-    font-size: 25px;
+    font-size: 22px;
     font-weight: bold;
-    transition: color 0.5s;
-    text-shadow: 0 0 5px rgb(57, 57, 57);
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+    transition: color 0.3s;
 }
 
-nav ul li a:hover {
-    color: #4E97E2;
+.nav-list li a:hover {
+    color: #ffbdf4;
 }
 
-nav {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-
+/* Mobile Menu */
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    font-size: 30px;
+    color: white;
+    text-shadow: 0 0 5px black;
+    z-index: 1001;
 }
 
-/* Header Styling */
+/* ===== Header Section ===== */
 header {
-    display: flex;
-    flex-direction: column;
-    /* Stack elements vertically */
-    justify-content: center;
-    /* Center vertically */
-    align-items: center;
-    /* Center horizontally */
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    /* Full viewport height */
-    z-index: 1000;
-    /* Ensure header stays above other content */
+    position: relative;
+    height: auto;
 }
 
-
-/* experience page set up*/
-
-/*experience page*/
+/* ===== Experience Video Section ===== */
 .experience {
     position: relative;
     overflow: hidden;
     min-height: 100vh;
     background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .experience h2 {
     color: white;
     font-size: 110px;
-    margin-top: 300px;
     text-align: center;
+    z-index: 10;
+    position: relative;
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 1s ease;
+}
 
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .video {
     position: absolute;
     top: 0;
     left: 0;
-    min-width: 100%;
-    min-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     z-index: -1;
 }
 
+/* ===== Experience Gallery ===== */
 .experience-gallery {
     background-color: #ffffff;
     padding: 80px 40px;
@@ -97,6 +116,16 @@ header {
     font-size: 50px;
     color: #4E97E2;
     margin-bottom: 50px;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 .experience-gallery.new h2 {
@@ -110,6 +139,8 @@ header {
     flex-wrap: wrap;
     gap: 40px;
     justify-content: center;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .item {
@@ -119,11 +150,12 @@ header {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     max-width: 600px;
     text-align: left;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .item:hover {
-    transform: scale(1.03);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .item img {
@@ -131,6 +163,11 @@ header {
     height: auto;
     border-radius: 8px;
     margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.item:hover img {
+    transform: scale(1.03);
 }
 
 .item.intern {
@@ -141,15 +178,159 @@ header {
     font-size: 22px;
     margin-bottom: 10px;
     color: #4E97E2;
+    font-weight: bold;
 }
 
 .description p {
     font-size: 16px;
     color: #333333;
+    line-height: 1.8;
 }
 
 .description.new h3 {
     font-size: 22px;
     margin-bottom: 10px;
     color: #E176C3;
+    font-weight: bold;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 1024px) {
+    .hero-title {
+        font-size: 60px;
+    }
+
+    .experience h2 {
+        font-size: 80px;
+    }
+
+    .experience-gallery h2 {
+        font-size: 40px;
+    }
+
+    .item {
+        max-width: 500px;
+    }
+
+    .item.intern {
+        max-width: 800px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        top: 20px;
+        right: 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: fixed;
+    }
+
+    .nav-list {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        flex-direction: column;
+        background: rgba(0, 0, 0, 0.95);
+        border-radius: 15px;
+        padding: 20px;
+        display: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-list.active {
+        display: flex;
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nav-list li a {
+        color: white;
+        font-size: 18px;
+    }
+
+    .hero-title {
+        font-size: 45px;
+    }
+
+    .experience h2 {
+        font-size: 60px;
+        padding: 0 20px;
+    }
+
+    .experience-gallery {
+        padding: 60px 20px;
+    }
+
+    .experience-gallery h2 {
+        font-size: 35px;
+        margin-bottom: 30px;
+    }
+
+    .gallery {
+        gap: 30px;
+    }
+
+    .item {
+        max-width: 100%;
+    }
+
+    .item.intern {
+        max-width: 100%;
+    }
+
+    .description h3 {
+        font-size: 20px;
+    }
+
+    .description p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .navbar {
+        top: 15px;
+        right: 15px;
+    }
+
+    .experience h2 {
+        font-size: 45px;
+    }
+
+    .experience-gallery {
+        padding: 40px 15px;
+    }
+
+    .experience-gallery h2 {
+        font-size: 28px;
+    }
+
+    .item {
+        padding: 15px;
+    }
+
+    .description h3 {
+        font-size: 18px;
+    }
+
+    .description p {
+        font-size: 14px;
+    }
 }

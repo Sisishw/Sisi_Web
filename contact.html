@@ -8,11 +8,13 @@
     <link rel="stylesheet" href="contact.css">
 </head>
 
-
 <body>
+    <canvas id="contactCanvas"></canvas>
+
     <header>
-        <nav>
-            <ul>
+        <nav class="navbar">
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-list">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="education.html">Education</a></li>
                 <li><a href="experience.html">Experience</a></li>
@@ -22,6 +24,7 @@
             </ul>
         </nav>
     </header>
+
     <main>
         <div class="contact-card">
             <h2>Contact Information</h2>
@@ -50,6 +53,111 @@
     </main>
 
     <script>
+        // Mobile menu toggle
+        document.addEventListener("DOMContentLoaded", function () {
+            const menu = document.getElementById("mobile-menu");
+            const navList = document.querySelector(".nav-list");
+
+            menu.addEventListener("click", function () {
+                navList.classList.toggle("active");
+                menu.classList.toggle("active");
+            });
+
+            // ===== RIPPLE CIRCLES ANIMATION =====
+            const canvas = document.getElementById('contactCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+
+            const ripples = [];
+
+            // Ripple class
+            class Ripple {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.radius = 0;
+                    this.maxRadius = Math.random() * 100 + 150;
+                    this.speed = Math.random() * 2 + 1;
+                    this.opacity = 1;
+                    this.colors = [
+                        'rgba(255, 182, 193,', // Light pink
+                        'rgba(173, 216, 230,', // Light blue
+                        'rgba(255, 255, 255,', // White
+                        'rgba(221, 160, 221,'  // Plum
+                    ];
+                    this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+                }
+
+                update() {
+                    this.radius += this.speed;
+                    this.opacity = 1 - (this.radius / this.maxRadius);
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = this.color + this.opacity + ')';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+
+                    // Inner ripple
+                    if (this.radius > 20) {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.radius - 20, 0, Math.PI * 2);
+                        ctx.strokeStyle = this.color + (this.opacity * 0.5) + ')';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                }
+
+                isDead() {
+                    return this.radius >= this.maxRadius;
+                }
+            }
+
+            // Create ripples automatically
+            function createAutoRipple() {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                ripples.push(new Ripple(x, y));
+            }
+
+            // Create ripples every 800ms
+            setInterval(createAutoRipple, 800);
+
+            // Create ripple on click
+            canvas.addEventListener('click', (e) => {
+                ripples.push(new Ripple(e.clientX, e.clientY));
+            });
+
+            // Animation loop
+            function animate() {
+                ctx.fillStyle = 'rgba(78, 151, 226, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    ripples[i].update();
+                    ripples[i].draw();
+
+                    if (ripples[i].isDead()) {
+                        ripples.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        });
+
+        // Form submission
         const SCRIPT_URL =
             'https://script.google.com/macros/s/AKfycby-v1B2iXJBbNdhnW3luyFuLWygphiaszn1LyyiCzwvW46qxysiIcTgS0vo64dJY048/exec';
 
@@ -116,6 +224,7 @@
             const responseMessage = document.getElementById('responseMessage');
             responseMessage.textContent = msg;
             responseMessage.className = `response-message ${type}`;
+            responseMessage.style.display = 'block';
 
             // Trigger the animation
             setTimeout(() => {
@@ -131,6 +240,7 @@
             setTimeout(() => {
                 responseMessage.textContent = '';
                 responseMessage.className = 'response-message';
+                responseMessage.style.display = 'none';
             }, 400);
         }
     </script>

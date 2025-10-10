@@ -10,8 +10,9 @@
 
 <body>
     <header>
-        <nav>
-            <ul>
+        <nav class="navbar">
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-list">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="education.html">Education</a></li>
                 <li><a href="experience.html">Experience</a></li>
@@ -23,13 +24,10 @@
     </header>
 
     <section class="experience">
-
         <h2>Experience</h2>
-
         <video class="video" autoplay muted loop>
             <source src="./assets/Experience.MOV" type="video/mp4">
         </video>
-
     </section>
 
     <section class="experience-gallery">
@@ -94,7 +92,7 @@
                         collaboration, and expression among students. Under my leadership, the club
                         became a space where students not only explored their artistic interests but
                         also shared their cultural backgrounds through visual storytelling. I also
-                        served as an officer of the school’s Arts Council, where I worked to amplify
+                        served as an officer of the school's Arts Council, where I worked to amplify
                         student voices in the arts and promote cross-cultural appreciation through
                         events and exhibitions. One of the most meaningful aspects of my leadership
                         was organizing initiatives to support local students by offering access to
@@ -121,7 +119,7 @@
                         world. This experience expanded my worldview and taught me how to navigate and celebrate
                         cultural differences. Now, continuing my education in the United States, I bring with me
                         a global mindset shaped by these cross-cultural interactions. My journey has taught me that
-                        diversity is not just something to be appreciated—it’s something to be lived, learned from,
+                        diversity is not just something to be appreciated—it's something to be lived, learned from,
                         and woven into the way we connect, create, and grow.</p>
                 </div>
             </div>
@@ -170,7 +168,7 @@
                     <p>
                         Being new to a professional environment pushed
                         me to adapt quickly, absorb knowledge from experienced
-                        colleagues, and take responsibility for my work. I discovered that I’m a
+                        colleagues, and take responsibility for my work. I discovered that I'm a
                         fast learner and highly motivated when given challenges—I constantly sought feedback
                         and used it to improve, growing noticeably throughout the internship. This experience also
                         helped me understand the real-world dynamics of how people interact with technology in everyday
@@ -181,20 +179,32 @@
 
                     <p>
                         As a Computer Science major with a concentration in Interactive Design,
-                        I’m especially drawn to UI/UX design and Human-Computer Interaction (HCI).
+                        I'm especially drawn to UI/UX design and Human-Computer Interaction (HCI).
                         I hope to continue exploring roles that focus on creating meaningful and intuitive
                         experiences between people and technology. Looking back, my time at UBTech gave me
                         not only practical skills, but also the confidence and curiosity to keep pushing
                         forward—learning from others, building on past experiences, and striving to grow faster
                         with each opportunity.
                     </p>
-
                 </div>
             </div>
         </div>
 
         <h2>TO BE CONTINUED...</h2>
     </section>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener("DOMContentLoaded", function () {
+            const menu = document.getElementById("mobile-menu");
+            const navList = document.querySelector(".nav-list");
+
+            menu.addEventListener("click", function () {
+                navList.classList.toggle("active");
+                menu.classList.toggle("active");
+            });
+        });
+    </script>
 </body>
 
 </html>

@@ -7,9 +7,12 @@
     <link rel="stylesheet" href="interest.css">
 </head>
 <body>
+    <canvas id="backgroundCanvas"></canvas>
+    
     <header>
-        <nav>
-            <ul>
+        <nav class="navbar">
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-list">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="education.html">Education</a></li>
                 <li><a href="experience.html">Experience</a></li>
@@ -33,7 +36,7 @@
         </div>
 
         <div class="row">
-            <div class="description">I’ve grown extremely passionate about expressing myself 
+            <div class="description">I've grown extremely passionate about expressing myself 
                 through art. In high school, I was part of the school art team and had the 
                 opportunity to exhibit my work internationally. Some of my drawings have even 
                 received awards, which has been incredibly motivating and affirming. Art has
@@ -55,7 +58,7 @@
             <div class="description">
                 I started playing volleyball in 9th grade, teaching myself the basics out of 
                 pure interest and determination. Over time, my skills improved, and I earned 
-                a spot on my high school’s varsity team, where we proudly finished second in a major 
+                a spot on my high school's varsity team, where we proudly finished second in a major 
                 tournament. Even now in college, I continue to play volleyball for fun through intramural 
                 games—it's a sport I genuinely enjoy and a great way to stay active and connected with others.
             </div>
@@ -74,9 +77,9 @@
         </div>
 
         <div class="row">
-            <div class="description">I’ve been learning Peking Opera since first grade, 
+            <div class="description">I've been learning Peking Opera since first grade, 
                 and it has become a meaningful part of how I connect with and represent my 
-                culture. Over the years, I’ve had the honor of performing abroad and on prestigious 
+                culture. Over the years, I've had the honor of performing abroad and on prestigious 
                 stages like the National Theatre. During high school, I continued to share this 
                 traditional art form by performing at international events, proudly representing my
                  cultural roots and introducing others to the beauty and history of Peking Opera.</div>
@@ -89,7 +92,7 @@
                 me to express and share my culture. I began learning it in first grade and later 
                 earned certification. In high school, I actively supported the Chinese Culture Club, 
                 especially during Lunar New Year celebrations, by showcasing calligraphy to help 
-                spread cultural awareness. Through these experiences, I’ve been able to connect with 
+                spread cultural awareness. Through these experiences, I've been able to connect with 
                 both my heritage and the local community, using art to build cultural understanding and appreciation.</div>
         </div>
 
@@ -98,21 +101,191 @@
                 my last year of high school. I taught myself everything through curiosity and trial and error,
                  picking it up during my free time as a way to unwind. It quickly became more than just a 
                  pastime—crocheting helps me calm my mind, stay focused, and find moments of peace in busy days.
-                  It’s a simple yet deeply personal form of self-care and creativity.</div>
+                  It's a simple yet deeply personal form of self-care and creativity.</div>
             <img src="./assets/crochet.JPG" alt="Interest Image">
         </div>
 
         <div class="row">
             <img src="./assets/piano.JPG" alt="Interest Image">
-            <div class="description">I’ve been learning the piano since I was five, 
+            <div class="description">I've been learning the piano since I was five, 
                 and although I had performance experiences before high school, I eventually 
                 took a break from playing. However, my passion reignited once I entered high school.
                  I challenged myself by self-learning difficult classical piano pieces and auditioned for 
-                 the school’s music team. After two years of perseverance, I finally earned a spot in my 
+                 the school's music team. After two years of perseverance, I finally earned a spot in my 
                  senior year. Through this, I had the incredible opportunity to represent my school and connect 
                  with musicians from other schools in different countries, deepening my love for music and performance.</div>
         </div>
 
     </div>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener("DOMContentLoaded", function () {
+            const menu = document.getElementById("mobile-menu");
+            const navList = document.querySelector(".nav-list");
+
+            menu.addEventListener("click", function () {
+                navList.classList.toggle("active");
+                menu.classList.toggle("active");
+            });
+
+            // ===== COMPLEX ANIMATED BACKGROUND =====
+            const canvas = document.getElementById('backgroundCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = document.documentElement.scrollHeight;
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = document.documentElement.scrollHeight;
+            });
+
+            const particles = [];
+            const particleCount = 100;
+            const connectionDistance = 150;
+            const waves = [];
+            let hue = 0;
+
+            // Particle class
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = (Math.random() - 0.5) * 2;
+                    this.speedY = (Math.random() - 0.5) * 2;
+                    this.hue = Math.random() * 60 + 180; // Blue to purple range
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${this.hue}, 70%, 60%, 0.8)`;
+                    ctx.fill();
+                }
+            }
+
+            // Wave class for flowing background waves
+            class Wave {
+                constructor(y, amplitude, frequency, speed, color) {
+                    this.y = y;
+                    this.amplitude = amplitude;
+                    this.frequency = frequency;
+                    this.speed = speed;
+                    this.color = color;
+                    this.offset = 0;
+                }
+
+                update() {
+                    this.offset += this.speed;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.moveTo(0, this.y);
+
+                    for (let x = 0; x < canvas.width; x++) {
+                        const y = this.y + Math.sin(x * this.frequency + this.offset) * this.amplitude;
+                        ctx.lineTo(x, y);
+                    }
+
+                    ctx.lineTo(canvas.width, canvas.height);
+                    ctx.lineTo(0, canvas.height);
+                    ctx.closePath();
+
+                    const gradient = ctx.createLinearGradient(0, this.y - this.amplitude, 0, canvas.height);
+                    gradient.addColorStop(0, this.color + '0.1)');
+                    gradient.addColorStop(1, this.color + '0.05)');
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                }
+            }
+
+            // Create particles
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            // Create multiple waves
+            waves.push(new Wave(100, 50, 0.01, 0.02, 'rgba(173, 216, 230, '));
+            waves.push(new Wave(200, 40, 0.015, 0.015, 'rgba(255, 182, 193, '));
+            waves.push(new Wave(300, 60, 0.008, 0.025, 'rgba(221, 160, 221, '));
+
+            // Connect particles with lines
+            function connectParticles() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < connectionDistance) {
+                            const opacity = 1 - distance / connectionDistance;
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.3})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            // Gradient background that shifts
+            function drawGradientBackground() {
+                hue += 0.2;
+                if (hue > 360) hue = 0;
+
+                const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                gradient.addColorStop(0, `hsla(${hue + 200}, 60%, 40%, 1)`);
+                gradient.addColorStop(0.5, `hsla(${hue + 280}, 50%, 30%, 1)`);
+                gradient.addColorStop(1, `hsla(${hue + 320}, 40%, 20%, 1)`);
+                
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            // Animation loop
+            function animate() {
+                drawGradientBackground();
+
+                // Draw and update waves
+                waves.forEach(wave => {
+                    wave.update();
+                    wave.draw();
+                });
+
+                // Draw and update particles
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+
+                // Connect particles
+                connectParticles();
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            // Update canvas height on scroll
+            window.addEventListener('scroll', () => {
+                if (document.documentElement.scrollHeight !== canvas.height) {
+                    canvas.height = document.documentElement.scrollHeight;
+                }
+            });
+        });
+    </script>
 </body>
 </html>
