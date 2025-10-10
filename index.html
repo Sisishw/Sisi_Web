@@ -1,92 +1,359 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Sisi Wang</title>
-    <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Sisi Wang</title>
+  <link rel="stylesheet" href="index.css">
 </head>
 
 <body class="main-page">
-    <header>
+  <header>
+    <nav class="navbar">
+      <div class="menu-toggle" id="mobile-menu">☰</div>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="interest.html">Interest</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
 
-        <h1>
-            GET TO KNOW SISI WANG
-        </h1>
+    <div class="hero-section">
+      <h1 class="hero-title">GET TO KNOW SISI WANG</h1>
+      <div class="scroll-indicator">
+        <span>↓</span>
+      </div>
+    </div>
 
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="interest.html">Interest</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+    <div class="wave-wrapper">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+    </div>
 
-        <div class="header-wave">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="curve">
-                <defs>
-                    <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color:#E176C3;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#4E97E2;stop-opacity:1" />
-                    </linearGradient>
-                </defs>
-                <path fill="url(#gradient)" fill-opacity="1"
-                    d="M1440,256L1405.7,261.3C1371.4,267,1303,277,1234,266.7C1165.7,256,1097,224,1029,197.3C960,171,891,149,823,149.3C754.3,149,686,171,617,176C548.6,181,480,171,411,138.7C342.9,107,274,53,206,80C137.1,107,69,213,34,266.7L0,320L0,0L34.3,0C68.6,0,137,0,206,0C274.3,0,343,0,411,0C480,0,549,0,617,0C685.7,0,754,0,823,0C891.4,0,960,0,1029,0C1097.1,0,1166,0,1234,0C1302.9,0,1371,0,1405.7,0L1440,0Z">
-                </path>
-            </svg>
+    <canvas id="bubbleCanvas"></canvas>
+  </header>
+
+  <section class="about-section">
+    <div class="about-wave-wrapper">
+      <div class="about-wave about-wave1"></div>
+      <div class="about-wave about-wave2"></div>
+      <div class="about-wave about-wave3"></div>
+    </div>
+    
+    <div class="about-content fade-in-element">
+      <div class="about-image-container">
+        <div class="image-placeholder">
+          <img src="./assets/Sisi_prof.jpg" alt="Sisi Wang" class="profile-image">
         </div>
-
-    </header>
-
-
-
-    <div class="speech-bubble">
-        <p> Hi, I’m Sisi! — a passionate designer and computer science student at Northeastern University.
-            I love exploring the intersection of technology and creativity, especially when it comes to solving
-            real-world problems,
-            improving how people interact with digital tools, and bringing thoughtful ideas to life. I'm always curious,
-            always learning,
-            and excited to create things that make life a little smarter and more beautiful.</p>
+      </div>
+      <div class="about-text-container">
+        <p class="about-text">
+          Hi, I'm Sisi! — a passionate designer and computer science student at Northeastern University.
+          I love exploring the intersection of technology and creativity, especially when it comes to solving
+          real-world problems, improving how people interact with digital tools, and bringing thoughtful ideas to life.
+          I'm always curious, always learning, and excited to create things that make life a little smarter and more
+          beautiful.
+        </p>
+      </div>
     </div>
+  </section>
 
-    <div class="curve-container">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" class="curve">
-            <defs>
-                <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" style="stop-color:#E176C3;stop-opacity:1" />
-                    <stop offset="100%" style="stop-color:#4E97E2;stop-opacity:1" />
-                </linearGradient>
-            </defs>
-            <path fill="url(#gradient)" fill-opacity="1"
-                d="M0,64L60,53.3C120,43,240,21,360,42.7C480,64,600,128,720,176C840,224,960,256,1080,245.3C1200,235,1320,181,1380,154.7L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z">
-            </path>
-        </svg>
-    </div>
+  <script>
+    // Mobile menu toggle
+    document.addEventListener("DOMContentLoaded", function () {
+      const menu = document.getElementById("mobile-menu");
+      const navList = document.querySelector(".nav-list");
 
-    <img src="./assets/Sisi-image.png" alt="Description" class="custom-image">
+      menu.addEventListener("click", function () {
+        navList.classList.toggle("active");
+        menu.classList.toggle("active");
+      });
 
+      // Scroll animations
+      const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -100px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in-element').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Scroll indicator animation
+      const scrollIndicator = document.querySelector('.scroll-indicator');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          scrollIndicator.style.opacity = '0';
+        } else {
+          scrollIndicator.style.opacity = '1';
+        }
+      });
+
+      // Parallax effect for hero title
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const heroTitle = document.querySelector('.hero-title');
+        heroTitle.style.transform = `translateY(${scrolled * 0.5}px)`;
+        heroTitle.style.opacity = 1 - (scrolled / 500);
+      });
+
+      // Interactive hover effect for about content
+      const aboutContent = document.querySelector('.about-content');
+      aboutContent.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.02)';
+      });
+      aboutContent.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+
+      // ===== FLOATING SHAPES ANIMATION WITH MOUSE TRACKING =====
+      const canvas = document.getElementById('bubbleCanvas');
+      const ctx = canvas.getContext('2d');
+      
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      const shapes = [];
+      const sparkles = [];
+      let mouseX = canvas.width / 2;
+      let mouseY = canvas.height / 2;
+
+      // Mouse tracking for ripple effect
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      // Click to create sparkle burst
+      canvas.addEventListener('click', (e) => {
+        if (window.scrollY < window.innerHeight) {
+          createSparkleBurst(e.clientX, e.clientY);
+        }
+      });
+
+      // Create sparkle burst on click
+      function createSparkleBurst(x, y) {
+        for (let i = 0; i < 20; i++) {
+          sparkles.push(new Sparkle(x, y));
+        }
+      }
+
+      // Floating Shape class
+      class FloatingShape {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = canvas.height + Math.random() * 100;
+          this.size = Math.random() * 40 + 20;
+          this.speedY = Math.random() * 1 + 0.5;
+          this.speedX = (Math.random() - 0.5) * 0.5;
+          this.opacity = Math.random() * 0.5 + 0.3;
+          this.wobble = Math.random() * Math.PI * 2;
+          this.wobbleSpeed = Math.random() * 0.03 + 0.01;
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+          this.shapeType = Math.floor(Math.random() * 4); // 0: circle, 1: square, 2: triangle, 3: heart
+          this.colors = [
+            'rgba(255, 182, 193,', // Light pink
+            'rgba(173, 216, 230,', // Light blue
+            'rgba(221, 160, 221,', // Plum
+            'rgba(176, 224, 230,', // Powder blue
+            'rgba(255, 218, 185,', // Peach
+            'rgba(216, 191, 216,'  // Thistle
+          ];
+          this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+        }
+
+        update() {
+          this.y -= this.speedY;
+          this.wobble += this.wobbleSpeed;
+          this.x += Math.sin(this.wobble) * 0.5 + this.speedX;
+          this.rotation += this.rotationSpeed;
+
+          // Mouse ripple effect - shapes move away from mouse
+          const dx = this.x - mouseX;
+          const dy = this.y - mouseY;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < 200 && distance > 0) {
+            const force = (200 - distance) / 200;
+            this.x += (dx / distance) * force * 2;
+            this.y += (dy / distance) * force * 2;
+          }
+
+          // Reset shape when it goes off screen
+          if (this.y + this.size < 0) {
+            this.y = canvas.height + this.size;
+            this.x = Math.random() * canvas.width;
+          }
+
+          // Wrap around horizontally
+          if (this.x < -this.size) {
+            this.x = canvas.width + this.size;
+          } else if (this.x > canvas.width + this.size) {
+            this.x = -this.size;
+          }
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          ctx.globalAlpha = this.opacity;
+
+          switch(this.shapeType) {
+            case 0: // Circle
+              ctx.beginPath();
+              ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+              ctx.fillStyle = this.color + '0.6)';
+              ctx.fill();
+              ctx.strokeStyle = this.color + '0.8)';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              break;
+            
+            case 1: // Square
+              ctx.fillStyle = this.color + '0.6)';
+              ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+              ctx.strokeStyle = this.color + '0.8)';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(-this.size / 2, -this.size / 2, this.size, this.size);
+              break;
+            
+            case 2: // Triangle
+              ctx.beginPath();
+              ctx.moveTo(0, -this.size / 2);
+              ctx.lineTo(this.size / 2, this.size / 2);
+              ctx.lineTo(-this.size / 2, this.size / 2);
+              ctx.closePath();
+              ctx.fillStyle = this.color + '0.6)';
+              ctx.fill();
+              ctx.strokeStyle = this.color + '0.8)';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              break;
+            
+            case 3: // Heart
+              const s = this.size / 40;
+              ctx.beginPath();
+              ctx.moveTo(0, 10 * s);
+              ctx.bezierCurveTo(-10 * s, 0, -20 * s, -5 * s, -20 * s, -15 * s);
+              ctx.bezierCurveTo(-20 * s, -25 * s, -10 * s, -30 * s, 0, -20 * s);
+              ctx.bezierCurveTo(10 * s, -30 * s, 20 * s, -25 * s, 20 * s, -15 * s);
+              ctx.bezierCurveTo(20 * s, -5 * s, 10 * s, 0, 0, 10 * s);
+              ctx.fillStyle = this.color + '0.6)';
+              ctx.fill();
+              ctx.strokeStyle = this.color + '0.8)';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              break;
+          }
+
+          ctx.restore();
+        }
+      }
+
+      // Sparkle class for click effect
+      class Sparkle {
+        constructor(x, y) {
+          this.x = x;
+          this.y = y;
+          this.size = Math.random() * 4 + 2;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 3 + 2;
+          this.speedX = Math.cos(angle) * speed;
+          this.speedY = Math.sin(angle) * speed;
+          this.opacity = 1;
+          this.colors = [
+            'rgba(255, 255, 255,',
+            'rgba(173, 216, 230,',
+            'rgba(255, 182, 193,',
+            'rgba(221, 160, 221,'
+          ];
+          this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotationSpeed = (Math.random() - 0.5) * 0.2;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.speedY += 0.1; // Gravity
+          this.opacity -= 0.02;
+          this.size -= 0.05;
+          this.rotation += this.rotationSpeed;
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          
+          // Draw star shape
+          ctx.beginPath();
+          for (let i = 0; i < 5; i++) {
+            const angle = (i * 4 * Math.PI) / 5;
+            const x = Math.cos(angle) * this.size;
+            const y = Math.sin(angle) * this.size;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = this.color + this.opacity + ')';
+          ctx.fill();
+          
+          ctx.restore();
+        }
+      }
+
+      // Create initial shapes
+      for (let i = 0; i < 15; i++) {
+        shapes.push(new FloatingShape());
+      }
+
+      // Animation loop
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Update and draw shapes
+        for (let i = 0; i < shapes.length; i++) {
+          shapes[i].update();
+          shapes[i].draw();
+        }
+
+        // Update and draw sparkles
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          sparkles[i].update();
+          sparkles[i].draw();
+          
+          if (sparkles[i].opacity <= 0 || sparkles[i].size <= 0) {
+            sparkles.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    });
+  </script>
 </body>
 
 </html>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const image = document.querySelector('.custom-image');
-
-    window.addEventListener("scroll", function () {
-        const scrollPosition = window.scrollY + window.innerHeight;
-        const triggerPoint = document.body.scrollHeight * 0.5; // halfway down the page
-
-        if (scrollPosition > triggerPoint) {
-            image.classList.add('show');
-        } else {
-            image.classList.remove('show');
-        }
-    });
-});
-</script>
