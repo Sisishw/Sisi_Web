@@ -1,0 +1,373 @@
+/* ========== Base Reset & Typography ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ========== Back Button ========== */
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+}
+
+.back-button a {
+  text-decoration: none;
+  color: #1a1a2e;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-block;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-button a:hover,
+.back-button a:focus {
+  background: #e63946;
+  color: #fff;
+  transform: translateX(-5px);
+  box-shadow: 0 6px 25px rgba(230, 57, 70, 0.4);
+  outline: none;
+}
+
+/* ========== Hero Section ========== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 12vw, 8rem);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.title-line {
+  display: block;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards;
+}
+
+.title-line:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.title-line.accent {
+  color: #e63946;
+  font-style: italic;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease 0.6s forwards;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease 1s forwards;
+}
+
+.scroll-indicator span {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  transform: rotate(45deg);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: rotate(45deg) translateY(0); }
+  40% { transform: rotate(45deg) translateY(10px); }
+  60% { transform: rotate(45deg) translateY(5px); }
+}
+
+/* ========== Gallery Container ========== */
+.gallery-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+/* ========== Project Cards ========== */
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  border-color: rgba(230, 57, 70, 0.3);
+}
+
+.project-card.large {
+  grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+  .project-card.large {
+    grid-column: span 1;
+  }
+}
+
+.card-header {
+  padding: 25px 25px 15px;
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+}
+
+.project-number {
+  font-size: 0.75rem;
+  color: #e63946;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.card-header h2 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  color: #fff;
+}
+
+/* ========== PDF Viewer ========== */
+.pdf-viewer {
+  margin: 0 25px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pdf-scroll-container {
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pdf-scroll-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+}
+
+.pdf-controls {
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.pdf-hint {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.1em;
+}
+
+/* ========== Image Showcase ========== */
+.image-showcase {
+  margin: 0 25px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/3;
+}
+
+.showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(230, 57, 70, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  cursor: pointer;
+}
+
+.image-overlay span {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+}
+
+.image-showcase:hover .showcase-img {
+  transform: scale(1.1);
+}
+
+.image-showcase:hover .image-overlay {
+  opacity: 1;
+}
+
+.image-showcase:hover .image-overlay span {
+  transform: translateY(0);
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .image-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(230, 57, 70, 0.9) 0%, transparent 50%);
+  }
+  .image-overlay span {
+    transform: translateY(0);
+    position: absolute;
+    bottom: 20px;
+  }
+}
+
+/* ========== Project Description ========== */
+.project-desc {
+  padding: 20px 25px 25px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+}
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center;
+  padding: 60px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 60px;
+}
+
+.footer p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.1em;
+}
+
+.footer-name {
+  margin-top: 10px;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.25rem !important;
+  font-style: italic;
+  color: #e63946 !important;
+}
+
+/* ========== Mobile Optimizations ========== */
+@media (max-width: 480px) {
+  .back-button {
+    top: 15px;
+    left: 15px;
+  }
+  
+  .back-button a {
+    padding: 10px 16px;
+    font-size: 0.8rem;
+  }
+  
+  .gallery-container {
+    padding: 40px 15px;
+    gap: 20px;
+  }
+  
+  .card-header {
+    padding: 20px 20px 10px;
+  }
+  
+  .pdf-viewer,
+  .image-showcase {
+    margin: 0 15px;
+  }
+  
+  .pdf-scroll-container {
+    height: 300px;
+  }
+  
+  .project-desc {
+    padding: 15px 20px 20px;
+  }
+}
+
+/* ========== Smooth Scrolling ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========== Selection Styling ========== */
+::selection {
+  background: #e63946;
+  color: #fff;
+}
+
+/* ========== Focus States for Accessibility ========== */
+*:focus-visible {
+  outline: 2px solid #e63946;
+  outline-offset: 3px;
+}

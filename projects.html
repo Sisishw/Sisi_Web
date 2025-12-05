@@ -9,7 +9,16 @@
 </head>
 
 <body>
-    <canvas id="geometricCanvas"></canvas>
+    <!-- Interactive Background -->
+    <div class="bg-gradient"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+        <div class="shape shape-6"></div>
+    </div>
 
     <header>
         <nav class="navbar">
@@ -26,135 +35,144 @@
     </header>
 
     <main>
+        <!-- Page Title -->
+        <div class="page-header">
+            <h1>My Projects</h1>
+            <p class="subtitle">A collection of work from courses, personal exploration, and collaboration</p>
+        </div>
+
+        <!-- Course Projects - Horizontal Scroll Cards -->
         <section id="class-projects">
-            <h2>Course Projects</h2>
+            <div class="section-header">
+                <span class="section-tag">01</span>
+                <h2>Course Projects</h2>
+            </div>
 
-            <div class="gallery">
-                <div class="project">
-                    <a href="prototype.html" target="_blank">
-                        <img src="./assets/prototype.png" alt="Sisi's prototype page">
-                    </a>
-                    <div class="project-text">
-                        <h3>Prototyping with code - Fall 2025</h3>
-                        <p>Visit my course projects web (click on the logo)</p>
+            <div class="horizontal-scroll-wrapper">
+                <div class="horizontal-scroll">
+                    <div class="project course-card">
+                        <a href="type.html" target="_blank">
+                            <img src="./assets/type.png" alt="Sisi's typography page">
+                        </a>
+                        <div class="project-text">
+                            <h3>Typographic System - Fall 2025</h3>
+                            <p>Visit my course projects web (click on the logo)</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="project">
-                    <a href="1250page.html" target="_blank">
-                        <img src="./assets/sisi.png" alt="Sisi's Portfolio">
-                    </a>
-                    <div class="project-text">
-                        <h3>Designing Interactive Experiences - Fall 2025</h3>
-                        <p>Visit my course projects web (click on the logo)</p>
+                    <div class="project course-card">
+                        <a href="prototype.html" target="_blank">
+                            <img src="./assets/prototype.png" alt="Sisi's prototype page">
+                        </a>
+                        <div class="project-text">
+                            <h3>Prototyping with code - Fall 2025</h3>
+                            <p>Visit my course projects web (click on the logo)</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="project">
-                    <video controls width="250">
-                        <source src="./assets/final.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="project-text">
-                        <h3>Lyric Video - Spring 2024</h3>
-                        <p>As part of my first-year design course, I created a lyric video that focused on
-                            conveying emotional depth through visual storytelling. This project marked my first
-                            experience using Adobe After Effects, a skill I developed independently through the
-                            course. I intentionally designed the entire video without relying on any external
-                            assets, instead using my own animations and visual choices to reflect the mood and
-                            meaning of the song. The process pushed me to explore the relationship between motion,
-                            typography, and music, allowing me to express emotional connections in a purely digital
-                            form.
-                            This project not only strengthened my technical skills but also deepened my understanding of
-                            how design can translate feeling into form.</p>
+                    <div class="project course-card">
+                        <a href="1250page.html" target="_blank">
+                            <img src="./assets/sisi.png" alt="Sisi's Portfolio">
+                        </a>
+                        <div class="project-text">
+                            <h3>Designing Interactive Experiences - Fall 2025</h3>
+                            <p>Visit my course projects web (click on the logo)</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="project">
-                    <img src="./assets/element.JPG" alt="visual-representation">
-                    <div class="project-text">
-                        <h3>Visual Representation Drawings - Spring 2024</h3>
-                        <p>
-                            In this course, I explored how to create compelling visual compositions using a
-                            limited set of tools, focusing on the fundamental building blocks of design. Through
-                            a structured design process, I learned to express complex ideas and emotions using only
-                            lines, shapes, and colors. Each project challenged me to think critically about composition,
-                            balance, and visual hierarchy, pushing me to communicate clearly and effectively with
-                            minimal
-                            elements. This experience helped me understand the power of simplicity in design and
-                            strengthened
-                            my ability to make intentional creative decisions grounded in visual theory.</p>
+                    <div class="project course-card">
+                        <video controls width="250">
+                            <source src="./assets/final.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="project-text">
+                            <h3>Lyric Video - Spring 2024</h3>
+                            <p>As part of my first-year design course, I created a lyric video that focused on conveying emotional depth through visual storytelling. This project marked my first experience using Adobe After Effects.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="project">
-                    <video controls width="250">
-                        <source src="./assets/library.MOV" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="project-text">
-                        <h3>Library Notification App - 2023</h3>
-                        <p>For a project I initiated in high school, I collaborated with the school library to
-                            build an automatic email notification app designed to remind students to return
-                            their borrowed books on time. I self-taught myself React Native to create the app,
-                            which was a great opportunity to apply my coding skills in a practical, real-world context.
-                            The app works by sending automated email reminders to students when their book borrowing
-                            period
-                            is coming to an end. This project not only enhanced my technical skills but also taught me
-                            how
-                            to collaborate with a team to address a real problem, improving organization and efficiency
-                            within the school. It was rewarding to see how technology could be applied to solve everyday
-                            issues and improve the student experience.</p>
+
+                    <div class="project course-card">
+                        <img src="./assets/element.JPG" alt="visual-representation">
+                        <div class="project-text">
+                            <h3>Visual Representation Drawings - Spring 2024</h3>
+                            <p>Explored how to create compelling visual compositions using a limited set of tools, focusing on the fundamental building blocks of design.</p>
+                        </div>
+                    </div>
+
+                    <div class="project course-card">
+                        <video controls width="250">
+                            <source src="./assets/library.MOV" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="project-text">
+                            <h3>Library Notification App - 2023</h3>
+                            <p>Collaborated with the school library to build an automatic email notification app designed to remind students to return their borrowed books on time.</p>
+                        </div>
                     </div>
                 </div>
             </div>
+            <div class="scroll-hint">← Scroll horizontally →</div>
         </section>
 
+        <!-- Personal Projects - Featured Layout -->
         <section id="personal-projects">
-            <h2>Personal Projects</h2>
-            <div class="gallery">
-                <div class="project">
+            <div class="section-header">
+                <span class="section-tag">02</span>
+                <h2>Personal Projects</h2>
+            </div>
+
+            <div class="featured-project">
+                <div class="featured-badge">In Progress</div>
+                <div class="featured-content">
+                    <div class="featured-icon">📱</div>
                     <div class="project-text">
-                        <h3>IOS Weather App Development</h3>
-                        <p>
-                            (STILL IMPLEMENTING...)
-                            As a personal project, I developed an iOS weather app from scratch,
-                            teaching myself Swift and Xcode along the way. This project was a
-                            blend of both my technical and creative interests—I not only handled
-                            the coding and functionality but also designed and illustrated custom
-                            GIFs and icons to visually represent different weather conditions. Each visual
-                            element was thoughtfully crafted to enhance user experience and bring personality
-                            to the app's interface. This experience deepened my understanding of mobile development
-                            and user-centered design, and it inspired me to continue creating apps that are both
-                            functional and visually engaging.</p>
+                        <h3>iOS Weather App Development</h3>
+                        <p>As a personal project, I developed an iOS weather app from scratch, teaching myself Swift and Xcode along the way. This project was a blend of both my technical and creative interests—I not only handled the coding and functionality but also designed and illustrated custom GIFs and icons to visually represent different weather conditions. Each visual element was thoughtfully crafted to enhance user experience and bring personality to the app's interface. This experience deepened my understanding of mobile development and user-centered design, and it inspired me to continue creating apps that are both functional and visually engaging.</p>
                     </div>
+                </div>
+                <div class="tech-tags">
+                    <span>Swift</span>
+                    <span>Xcode</span>
+                    <span>UI Design</span>
+                    <span>Animation</span>
                 </div>
             </div>
         </section>
 
+        <!-- Group Projects - Spotlight Layout -->
         <section id="group-projects">
-            <h2>Group Projects</h2>
-            <div class="gallery">
-                <div class="project">
+            <div class="section-header">
+                <span class="section-tag">03</span>
+                <h2>Group Projects</h2>
+            </div>
+
+            <div class="spotlight-project">
+                <div class="spotlight-visual">
                     <a href="https://oasis-2025-mudle.github.io/app/" target="_blank">
                         <img src="./assets/mudle.png" alt="MUDLE Project">
+                        <div class="play-overlay">
+                            <span>🎵 Play Now</span>
+                        </div>
                     </a>
-                    <div class="project-text">
-                        <h3>MUDLE: Music Wordle-Inspired Web Game</h3>
-                        <p>MUDLE was an eight-week collaborative project developed with four other
-                            students from my university club, blending our shared passions for music
-                            and interactive design. Inspired by the popular game Wordle, we created a
-                            web-based game where users guess the correct song based on short audio previews.
-                            I was responsible for designing the user interface and building the "hangman"-style
-                            visual component that visually tracks each guess. We implemented the Spotify API to
-                            fetch track data and audio previews, and integrated a backend database to manage user
-                            progress and game logic. This project was a valuable experience in team collaboration,
-                            full-stack development, and creatively combining technology with music to build an engaging
-                            and playful user experience.</p>
+                </div>
+                <div class="spotlight-info">
+                    <div class="collab-badge">Team of 5</div>
+                    <h3>MUDLE: Music Wordle-Inspired Web Game</h3>
+                    <p>MUDLE was an eight-week collaborative project developed with four other students from my university club, blending our shared passions for music and interactive design. Inspired by the popular game Wordle, we created a web-based game where users guess the correct song based on short audio previews. I was responsible for designing the user interface and building the "hangman"-style visual component that visually tracks each guess. We implemented the Spotify API to fetch track data and audio previews, and integrated a backend database to manage user progress and game logic.</p>
+                    <div class="tech-tags">
+                        <span>React</span>
+                        <span>Spotify API</span>
+                        <span>UI/UX</span>
+                        <span>Database</span>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+
+    <footer>
+        <p>Designed & Built by Sisi Wang • 2025</p>
+    </footer>
 
     <script>
         // Mobile menu toggle
@@ -167,132 +185,44 @@
                 menu.classList.toggle("active");
             });
 
-            // ===== GEOMETRIC SHAPES ANIMATION =====
-            const canvas = document.getElementById('geometricCanvas');
-            const ctx = canvas.getContext('2d');
-            
-            canvas.width = window.innerWidth;
-            canvas.height = document.documentElement.scrollHeight;
-
-            window.addEventListener('resize', () => {
-                canvas.width = window.innerWidth;
-                canvas.height = document.documentElement.scrollHeight;
+            // Interactive gradient follows mouse
+            const bgGradient = document.querySelector('.bg-gradient');
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                bgGradient.style.background = `
+                    radial-gradient(circle at ${x * 100}% ${y * 100}%, 
+                    rgba(255, 182, 203, 0.4) 0%, 
+                    transparent 50%),
+                    radial-gradient(circle at ${100 - x * 100}% ${100 - y * 100}%, 
+                    rgba(135, 206, 250, 0.4) 0%, 
+                    transparent 50%),
+                    linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)
+                `;
             });
 
-            const shapes = [];
-            const shapeCount = 30;
-
-            // Shape class
-            class Shape {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 60 + 30;
-                    this.speedX = (Math.random() - 0.5) * 1.5;
-                    this.speedY = (Math.random() - 0.5) * 1.5;
-                    this.rotation = Math.random() * Math.PI * 2;
-                    this.rotationSpeed = (Math.random() - 0.5) * 0.02;
-                    this.type = Math.floor(Math.random() * 4); // 0: square, 1: circle, 2: triangle, 3: hexagon
-                    this.colors = [
-                        'rgba(255, 182, 193, 0.3)', // Light pink
-                        'rgba(173, 216, 230, 0.3)', // Light blue
-                        'rgba(255, 255, 255, 0.2)', // White
-                        'rgba(221, 160, 221, 0.3)'  // Plum
-                    ];
-                    this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
-                    this.strokeColor = this.color.replace('0.3', '0.6').replace('0.2', '0.5');
-                }
-
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    this.rotation += this.rotationSpeed;
-
-                    // Wrap around screen edges
-                    if (this.x < -this.size) this.x = canvas.width + this.size;
-                    if (this.x > canvas.width + this.size) this.x = -this.size;
-                    if (this.y < -this.size) this.y = canvas.height + this.size;
-                    if (this.y > canvas.height + this.size) this.y = -this.size;
-                }
-
-                draw() {
-                    ctx.save();
-                    ctx.translate(this.x, this.y);
-                    ctx.rotate(this.rotation);
-
-                    ctx.fillStyle = this.color;
-                    ctx.strokeStyle = this.strokeColor;
-                    ctx.lineWidth = 2;
-
-                    switch(this.type) {
-                        case 0: // Square
-                            ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
-                            ctx.strokeRect(-this.size / 2, -this.size / 2, this.size, this.size);
-                            break;
-                        
-                        case 1: // Circle
-                            ctx.beginPath();
-                            ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
-                            ctx.fill();
-                            ctx.stroke();
-                            break;
-                        
-                        case 2: // Triangle
-                            ctx.beginPath();
-                            ctx.moveTo(0, -this.size / 2);
-                            ctx.lineTo(this.size / 2, this.size / 2);
-                            ctx.lineTo(-this.size / 2, this.size / 2);
-                            ctx.closePath();
-                            ctx.fill();
-                            ctx.stroke();
-                            break;
-                        
-                        case 3: // Hexagon
-                            ctx.beginPath();
-                            for (let i = 0; i < 6; i++) {
-                                const angle = (Math.PI / 3) * i;
-                                const x = (this.size / 2) * Math.cos(angle);
-                                const y = (this.size / 2) * Math.sin(angle);
-                                if (i === 0) ctx.moveTo(x, y);
-                                else ctx.lineTo(x, y);
-                            }
-                            ctx.closePath();
-                            ctx.fill();
-                            ctx.stroke();
-                            break;
-                    }
-
-                    ctx.restore();
-                }
-            }
-
-            // Create shapes
-            for (let i = 0; i < shapeCount; i++) {
-                shapes.push(new Shape());
-            }
-
-            // Animation loop
-            function animate() {
-                // Semi-transparent background for trail effect
-                ctx.fillStyle = 'rgba(225, 118, 195, 0.05)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                shapes.forEach(shape => {
-                    shape.update();
-                    shape.draw();
+            // Parallax floating shapes
+            document.addEventListener('mousemove', (e) => {
+                const shapes = document.querySelectorAll('.shape');
+                const x = e.clientX / window.innerWidth - 0.5;
+                const y = e.clientY / window.innerHeight - 0.5;
+                
+                shapes.forEach((shape, index) => {
+                    const speed = (index + 1) * 20;
+                    shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
                 });
-
-                requestAnimationFrame(animate);
-            }
-
-            animate();
-
-            // Update canvas height on scroll
-            window.addEventListener('scroll', () => {
-                if (document.documentElement.scrollHeight !== canvas.height) {
-                    canvas.height = document.documentElement.scrollHeight;
-                }
             });
+
+            // Horizontal scroll with mouse wheel
+            const scrollWrapper = document.querySelector('.horizontal-scroll');
+            if (scrollWrapper) {
+                scrollWrapper.addEventListener('wheel', (e) => {
+                    if (e.deltaY !== 0) {
+                        e.preventDefault();
+                        scrollWrapper.scrollLeft += e.deltaY;
+                    }
+                }, { passive: false });
+            }
         });
     </script>
 </body>
