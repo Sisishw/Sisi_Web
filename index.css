@@ -216,8 +216,8 @@ body {
 /* ===== Profile Image with 3D Halo Rings ===== */
 .about-image-container {
   flex-shrink: 0;
-  width: 280px;
-  height: 280px;
+  width: 360px;
+  height: 360px;
   position: relative;
   display: flex;
   align-items: center;
@@ -226,8 +226,8 @@ body {
 }
 
 .image-placeholder {
-  width: 220px;
-  height: 220px;
+  width: 300px;
+  height: 300px;
   border-radius: 50%;
   overflow: hidden;
   background: linear-gradient(135deg, #FF99BE, #96CBFC);

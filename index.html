@@ -36,23 +36,21 @@
   </header>
 
   <section class="about-section">
-    <canvas id="aboutCanvas"></canvas>
     <div class="about-content fade-in-element">
       <div class="about-image-container">
         <div class="image-placeholder">
           <img src="./assets/Sisi_prof.jpg" alt="Sisi Wang" class="profile-image">
         </div>
-        <div class="halo-ring halo-ring-1"></div>
-        <div class="halo-ring halo-ring-2"></div>
-        <div class="halo-ring halo-ring-3"></div>
       </div>
       <div class="about-text-container">
         <p class="about-text">
-          Hi, I'm Sisi! — a passionate designer and computer science student at Northeastern University.
-          I love exploring the intersection of technology and creativity, especially when it comes to solving
-          real-world problems, improving how people interact with digital tools, and bringing thoughtful ideas to life.
-          I'm always curious, always learning, and excited to create things that make life a little smarter and more
-          beautiful.
+          Hi, I’m Sisi, a Computer Science and Design student at Northeastern University. 
+          I’m interested in interaction design and how thoughtful digital experiences can shape the way people engage with technology.
+          My work focuses on designing intuitive, user-centered interfaces, with an emphasis on interaction flows, usability, and prototyping. 
+          I enjoy bridging design and development to create experiences that are both functional and meaningful.
+          
+          I’m currently seeking opportunities in UI/UX and interaction design where I can continue to learn, contribute,
+           and grow as a designer.
         </p>
       </div>
     </div>
@@ -237,161 +235,6 @@
       }
 
       animate();
-
-      // === About Section — Halo Canvas ===
-      const aboutCanvas = document.getElementById('aboutCanvas');
-      const actx = aboutCanvas.getContext('2d');
-      let aboutW, aboutH;
-
-      function resizeAboutCanvas() {
-        const section = document.querySelector('.about-section');
-        aboutW = aboutCanvas.width = section.offsetWidth;
-        aboutH = aboutCanvas.height = section.offsetHeight;
-      }
-      resizeAboutCanvas();
-      window.addEventListener('resize', resizeAboutCanvas);
-
-      // Floating halo circles
-      class HaloCircle {
-        constructor(x, y, r, color, pulseSpeed, driftRadius) {
-          this.cx = x; this.cy = y;
-          this.r = r;
-          this.color = color;
-          this.pulseSpeed = pulseSpeed;
-          this.driftRadius = driftRadius;
-          this.phase = Math.random() * Math.PI * 2;
-          this.driftPhase = Math.random() * Math.PI * 2;
-          this.driftSpeed = 0.0003 + Math.random() * 0.0004;
-        }
-
-        update(t) {
-          this.x = this.cx + Math.sin(t * this.driftSpeed + this.driftPhase) * this.driftRadius;
-          this.y = this.cy + Math.cos(t * this.driftSpeed * 0.7 + this.driftPhase) * this.driftRadius * 0.6;
-          this.currentR = this.r + Math.sin(t * this.pulseSpeed + this.phase) * this.r * 0.15;
-          this.alpha = 0.12 + Math.sin(t * this.pulseSpeed * 0.8 + this.phase) * 0.06;
-        }
-
-        draw(ctx) {
-          // Outer glow
-          const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.currentR);
-          grad.addColorStop(0, this.color.replace('ALPHA', this.alpha * 1.5 + ''));
-          grad.addColorStop(0.5, this.color.replace('ALPHA', this.alpha * 0.6 + ''));
-          grad.addColorStop(1, this.color.replace('ALPHA', '0'));
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.currentR, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-        }
-      }
-
-      // Expanding ring class
-      class ExpandRing {
-        constructor() { this.reset(); }
-
-        reset() {
-          this.x = Math.random() * aboutW;
-          this.y = Math.random() * aboutH;
-          this.r = 0;
-          this.maxR = 60 + Math.random() * 120;
-          this.speed = 0.3 + Math.random() * 0.4;
-          this.lineWidth = 1 + Math.random() * 2;
-          const ringColors = [
-            'rgba(255,194,217,', 'rgba(255,153,190,',
-            'rgba(194,225,252,', 'rgba(150,203,252,',
-            'rgba(78,139,196,'
-          ];
-          this.color = ringColors[Math.floor(Math.random() * ringColors.length)];
-          this.life = 1;
-        }
-
-        update() {
-          this.r += this.speed;
-          this.life = 1 - (this.r / this.maxR);
-          if (this.r >= this.maxR) this.reset();
-        }
-
-        draw(ctx) {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-          ctx.strokeStyle = this.color + (this.life * 0.25) + ')';
-          ctx.lineWidth = this.lineWidth * this.life;
-          ctx.stroke();
-        }
-      }
-
-      // Solid dot class — gentle floating dots
-      class SoftDot {
-        constructor() {
-          this.x = Math.random() * aboutW;
-          this.y = Math.random() * aboutH;
-          this.r = 3 + Math.random() * 6;
-          this.vx = (Math.random() - 0.5) * 0.3;
-          this.vy = (Math.random() - 0.5) * 0.3;
-          this.phase = Math.random() * Math.PI * 2;
-          const dotColors = [
-            'rgba(255,194,217,', 'rgba(255,153,190,',
-            'rgba(194,225,252,', 'rgba(150,203,252,',
-            'rgba(78,139,196,'
-          ];
-          this.color = dotColors[Math.floor(Math.random() * dotColors.length)];
-        }
-
-        update(t) {
-          this.x += this.vx;
-          this.y += this.vy;
-          this.alpha = 0.2 + Math.sin(t * 0.015 + this.phase) * 0.15;
-          if (this.x < -10) this.x = aboutW + 10;
-          if (this.x > aboutW + 10) this.x = -10;
-          if (this.y < -10) this.y = aboutH + 10;
-          if (this.y > aboutH + 10) this.y = -10;
-        }
-
-        draw(ctx) {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-          ctx.fillStyle = this.color + this.alpha + ')';
-          ctx.fill();
-        }
-      }
-
-      // Create elements
-      const halos = [
-        new HaloCircle(aboutW * 0.15, aboutH * 0.25, 180, 'rgba(255,194,217,ALPHA)', 0.008, 40),
-        new HaloCircle(aboutW * 0.8, aboutH * 0.2, 150, 'rgba(194,225,252,ALPHA)', 0.01, 35),
-        new HaloCircle(aboutW * 0.5, aboutH * 0.75, 200, 'rgba(150,203,252,ALPHA)', 0.007, 50),
-        new HaloCircle(aboutW * 0.85, aboutH * 0.7, 130, 'rgba(255,153,190,ALPHA)', 0.012, 30),
-        new HaloCircle(aboutW * 0.25, aboutH * 0.8, 160, 'rgba(78,139,196,ALPHA)', 0.009, 45),
-        new HaloCircle(aboutW * 0.6, aboutH * 0.35, 120, 'rgba(255,153,190,ALPHA)', 0.011, 25),
-      ];
-
-      const rings = [];
-      for (let i = 0; i < 8; i++) {
-        const ring = new ExpandRing();
-        ring.r = Math.random() * ring.maxR; // stagger start
-        rings.push(ring);
-      }
-
-      const dots = [];
-      for (let i = 0; i < 30; i++) dots.push(new SoftDot());
-
-      let aboutTime = 0;
-      function animateAbout() {
-        aboutTime++;
-        actx.clearRect(0, 0, aboutW, aboutH);
-
-        // Halo circles
-        halos.forEach(h => { h.update(aboutTime); h.draw(actx); });
-
-        // Expanding rings
-        rings.forEach(r => { r.update(); r.draw(actx); });
-
-        // Soft dots
-        dots.forEach(d => { d.update(aboutTime); d.draw(actx); });
-
-        requestAnimationFrame(animateAbout);
-      }
-
-      animateAbout();
     });
   </script>
 </body>
