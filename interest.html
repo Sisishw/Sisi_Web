@@ -1,291 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interest - Sisi Wang</title>
-    <link rel="stylesheet" href="interest.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interest - Sisi Wang</title>
+  <link rel="stylesheet" href="interest.css">
 </head>
 <body>
-    <canvas id="backgroundCanvas"></canvas>
-    
-    <header>
-        <nav class="navbar">
-            <div class="menu-toggle" id="mobile-menu">☰</div>
-            <ul class="nav-list">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="interest.html">Interest</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <div class="container">
-        <div class="row">
-            <img src="./assets/diving.JPG" alt="Interest Image">
-            <div class="description">
-                I'm an advanced certified scuba diver with a deep passion 
-                for the ocean and the natural environment. Being underwater feels like
-                 entering a whole new world, and I love exploring marine life up close. 
-                 Scuba diving perfectly combines my love for outdoor sports and adventure, 
-                 allowing me to stay active while connecting with nature in one of its most 
-                 awe-inspiring forms.</div>
-        </div>
+  <!-- Grid Overlay (visible grid lines — Swiss style) -->
+  <div class="grid-overlay" id="gridOverlay"></div>
 
-        <div class="row">
-            <div class="description">I've grown extremely passionate about expressing myself 
-                through art. In high school, I was part of the school art team and had the 
-                opportunity to exhibit my work internationally. Some of my drawings have even 
-                received awards, which has been incredibly motivating and affirming. Art has
-                 become one of my favorite ways to explore creativity and tell stories visually.
-            </div>
-            <img src="./assets/drawing2.JPG" alt="Interest Image">
-        </div>
+  <!-- Mouse Glow -->
+  <div class="mouse-glow"></div>
 
-        <div class="row">
-            <img src="./assets/tennis.JPG" alt="Interest Image">
-            <div class="description">I started learning tennis when I first entered high school 
-                and quickly fell in love with the sport. Through consistent practice and dedication, 
-                I worked my way up to become a varsity tennis player by the end of high school. 
-                One of my proudest moments was leading our team to win the championship(the first time in 14 years) 
-                marking a memorable highlight in my athletic journey.</div>
-        </div>
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="interest.html">Interest</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        <div class="row">
-            <div class="description">
-                I started playing volleyball in 9th grade, teaching myself the basics out of 
-                pure interest and determination. Over time, my skills improved, and I earned 
-                a spot on my high school's varsity team, where we proudly finished second in a major 
-                tournament. Even now in college, I continue to play volleyball for fun through intramural 
-                games—it's a sport I genuinely enjoy and a great way to stay active and connected with others.
-            </div>
-            <img src="./assets/volleyball.JPG" alt="Interest Image">
-        </div>
-
-        <div class="row">
-            <img src="./assets/tandf.JPEG" alt="Interest Image">
-            <div class="description">Track and field is the sport where I discovered 
-                my natural talent. Without any formal training, I was selected for 
-                my high school team and quickly made my mark by earning first place for 
-                two consecutive years. As I continued to develop my technique and strength,
-                 I became one of the top five throwers throughout the tournament circuit—an 
-                 experience that not only boosted my confidence but also deepened my passion 
-                 for athletics.</div>
-        </div>
-
-        <div class="row">
-            <div class="description">I've been learning Peking Opera since first grade, 
-                and it has become a meaningful part of how I connect with and represent my 
-                culture. Over the years, I've had the honor of performing abroad and on prestigious 
-                stages like the National Theatre. During high school, I continued to share this 
-                traditional art form by performing at international events, proudly representing my
-                 cultural roots and introducing others to the beauty and history of Peking Opera.</div>
-            <img src="./assets/oprea.jpg" alt="Interest Image">
-        </div>
-
-        <div class="row">
-            <img src="./assets/shufa.JPG" alt="Interest Image">
-            <div class="description">Chinese calligraphy has been another meaningful way for 
-                me to express and share my culture. I began learning it in first grade and later 
-                earned certification. In high school, I actively supported the Chinese Culture Club, 
-                especially during Lunar New Year celebrations, by showcasing calligraphy to help 
-                spread cultural awareness. Through these experiences, I've been able to connect with 
-                both my heritage and the local community, using art to build cultural understanding and appreciation.</div>
-        </div>
-
-        <div class="row">
-            <div class="description">Crochet is a light but meaningful hobby I discovered during 
-                my last year of high school. I taught myself everything through curiosity and trial and error,
-                 picking it up during my free time as a way to unwind. It quickly became more than just a 
-                 pastime—crocheting helps me calm my mind, stay focused, and find moments of peace in busy days.
-                  It's a simple yet deeply personal form of self-care and creativity.</div>
-            <img src="./assets/crochet.JPG" alt="Interest Image">
-        </div>
-
-        <div class="row">
-            <img src="./assets/piano.JPG" alt="Interest Image">
-            <div class="description">I've been learning the piano since I was five, 
-                and although I had performance experiences before high school, I eventually 
-                took a break from playing. However, my passion reignited once I entered high school.
-                 I challenged myself by self-learning difficult classical piano pieces and auditioned for 
-                 the school's music team. After two years of perseverance, I finally earned a spot in my 
-                 senior year. Through this, I had the incredible opportunity to represent my school and connect 
-                 with musicians from other schools in different countries, deepening my love for music and performance.</div>
-        </div>
-
+  <!-- =============================================
+       HERO — Kinetic Typography
+       Title scales dramatically on scroll
+       ============================================= -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow">BEYOND THE SCREEN</span>
+      <div class="hero-title-wrap">
+        <h1 class="hero-title" id="heroTitle">Interests</h1>
+      </div>
+      <p class="hero-counter"><span id="counterNum">9</span> passions &middot; 1 person</p>
     </div>
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
 
-    <script>
-        // Mobile menu toggle
-        document.addEventListener("DOMContentLoaded", function () {
-            const menu = document.getElementById("mobile-menu");
-            const navList = document.querySelector(".nav-list");
+  <!-- =============================================
+       SECTIONS — Each interest
+       ============================================= -->
 
-            menu.addEventListener("click", function () {
-                navList.classList.toggle("active");
-                menu.classList.toggle("active");
-            });
+  <!-- 01 · SCUBA DIVING -->
+  <section class="interest-section" data-bg="#C2E1FC" data-accent="#4E8BC4" id="sec-1">
+    <div class="section-inner layout-left">
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/diving.JPG" alt="Scuba Diving">
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="content-meta reveal-slide-right">
+          <span class="meta-num">01</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">SCUBA DIVING</span>
+        </div>
+        <h2 class="content-title reveal-slide-right" data-delay="100">
+          Beneath<br>the Surface
+        </h2>
+        <p class="content-body reveal-slide-right" data-delay="200">
+          I'm an advanced certified scuba diver with a deep passion for the ocean
+          and the natural environment. Being underwater feels like entering a whole
+          new world, and I love exploring marine life up close. Scuba diving perfectly
+          combines my love for outdoor sports and adventure, allowing me to stay active
+          while connecting with nature in one of its most awe-inspiring forms.
+        </p>
+      </div>
+    </div>
+    <div class="section-big-num" aria-hidden="true">01</div>
+  </section>
 
-            // ===== COMPLEX ANIMATED BACKGROUND =====
-            const canvas = document.getElementById('backgroundCanvas');
-            const ctx = canvas.getContext('2d');
-            
-            canvas.width = window.innerWidth;
-            canvas.height = document.documentElement.scrollHeight;
+  <!-- 02 · ART -->
+  <section class="interest-section" data-bg="#FFC2D9" data-accent="#FF99BE" id="sec-2">
+    <div class="section-inner layout-right">
+      <div class="section-content">
+        <div class="content-meta reveal-slide-left">
+          <span class="meta-num">02</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">ART & DRAWING</span>
+        </div>
+        <h2 class="content-title reveal-slide-left" data-delay="100">
+          Stories<br>in Strokes
+        </h2>
+        <p class="content-body reveal-slide-left" data-delay="200">
+          I've grown extremely passionate about expressing myself through art.
+          In high school, I was part of the school art team and had the opportunity
+          to exhibit my work internationally. Some of my drawings have even received
+          awards, which has been incredibly motivating and affirming. Art has become
+          one of my favorite ways to explore creativity and tell stories visually.
+        </p>
+      </div>
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/drawing2.JPG" alt="Art & Drawing">
+        </div>
+      </div>
+    </div>
+    <div class="section-big-num right" aria-hidden="true">02</div>
+  </section>
 
-            window.addEventListener('resize', () => {
-                canvas.width = window.innerWidth;
-                canvas.height = document.documentElement.scrollHeight;
-            });
+  <!-- 03 · TENNIS -->
+  <section class="interest-section" data-bg="#96CBFC" data-accent="#4E8BC4" id="sec-3">
+    <div class="section-inner layout-left">
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/tennis.JPG" alt="Tennis">
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="content-meta reveal-slide-right">
+          <span class="meta-num">03</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">TENNIS</span>
+        </div>
+        <h2 class="content-title reveal-slide-right" data-delay="100">
+          Court<br>Champion
+        </h2>
+        <p class="content-body reveal-slide-right" data-delay="200">
+          I started learning tennis when I first entered high school and quickly
+          fell in love with the sport. Through consistent practice and dedication,
+          I worked my way up to become a varsity tennis player by the end of high
+          school. One of my proudest moments was leading our team to win the
+          championship (the first time in 14 years) marking a memorable highlight
+          in my athletic journey.
+        </p>
+      </div>
+    </div>
+    <div class="section-big-num" aria-hidden="true">03</div>
+  </section>
 
-            const particles = [];
-            const particleCount = 100;
-            const connectionDistance = 150;
-            const waves = [];
-            let hue = 0;
+  <!-- 04 · VOLLEYBALL -->
+  <section class="interest-section" data-bg="#FFC2D9" data-accent="#FF99BE" id="sec-4">
+    <div class="section-inner layout-right">
+      <div class="section-content">
+        <div class="content-meta reveal-slide-left">
+          <span class="meta-num">04</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">VOLLEYBALL</span>
+        </div>
+        <h2 class="content-title reveal-slide-left" data-delay="100">
+          Team<br>Spirit
+        </h2>
+        <p class="content-body reveal-slide-left" data-delay="200">
+          I started playing volleyball in 9th grade, teaching myself the basics
+          out of pure interest and determination. Over time, my skills improved,
+          and I earned a spot on my high school's varsity team, where we proudly
+          finished second in a major tournament. Even now in college, I continue
+          to play volleyball for fun through intramural games — it's a sport I
+          genuinely enjoy and a great way to stay active and connected with others.
+        </p>
+      </div>
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/volleyball.JPG" alt="Volleyball">
+        </div>
+      </div>
+    </div>
+    <div class="section-big-num right" aria-hidden="true">04</div>
+  </section>
 
-            // Particle class
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 3 + 1;
-                    this.speedX = (Math.random() - 0.5) * 2;
-                    this.speedY = (Math.random() - 0.5) * 2;
-                    this.hue = Math.random() * 60 + 180; // Blue to purple range
-                }
+  <!-- 05 · TRACK AND FIELD -->
+  <section class="interest-section" data-bg="#C2E1FC" data-accent="#4E8BC4" id="sec-5">
+    <div class="section-inner layout-left">
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/tandf.JPEG" alt="Track and Field">
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="content-meta reveal-slide-right">
+          <span class="meta-num">05</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">TRACK & FIELD</span>
+        </div>
+        <h2 class="content-title reveal-slide-right" data-delay="100">
+          Natural<br>Talent
+        </h2>
+        <p class="content-body reveal-slide-right" data-delay="200">
+          Track and field is the sport where I discovered my natural talent.
+          Without any formal training, I was selected for my high school team
+          and quickly made my mark by earning first place for two consecutive
+          years. As I continued to develop my technique and strength, I became
+          one of the top five throwers throughout the tournament circuit — an
+          experience that not only boosted my confidence but also deepened my
+          passion for athletics.
+        </p>
+      </div>
+    </div>
+    <div class="section-big-num" aria-hidden="true">05</div>
+  </section>
 
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
+  <!-- 06 · PEKING OPERA -->
+  <section class="interest-section" data-bg="#FF99BE" data-accent="#FFC2D9" id="sec-6">
+    <div class="section-inner layout-right">
+      <div class="section-content">
+        <div class="content-meta reveal-slide-left">
+          <span class="meta-num">06</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">PEKING OPERA</span>
+        </div>
+        <h2 class="content-title reveal-slide-left" data-delay="100">
+          Cultural<br>Roots
+        </h2>
+        <p class="content-body reveal-slide-left" data-delay="200">
+          I've been learning Peking Opera since first grade, and it has become
+          a meaningful part of how I connect with and represent my culture.
+          Over the years, I've had the honor of performing abroad and on
+          prestigious stages like the National Theatre. During high school, I
+          continued to share this traditional art form by performing at
+          international events, proudly representing my cultural roots and
+          introducing others to the beauty and history of Peking Opera.
+        </p>
+      </div>
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/oprea.jpg" alt="Peking Opera">
+        </div>
+      </div>
+    </div>
+    <div class="section-big-num right" aria-hidden="true">06</div>
+  </section>
 
-                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-                }
+  <!-- 07 · CALLIGRAPHY -->
+  <section class="interest-section" data-bg="#96CBFC" data-accent="#4E8BC4" id="sec-7">
+    <div class="section-inner layout-left">
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/shufa.JPG" alt="Chinese Calligraphy">
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="content-meta reveal-slide-right">
+          <span class="meta-num">07</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">CALLIGRAPHY</span>
+        </div>
+        <h2 class="content-title reveal-slide-right" data-delay="100">
+          Ink &<br>Heritage
+        </h2>
+        <p class="content-body reveal-slide-right" data-delay="200">
+          Chinese calligraphy has been another meaningful way for me to express
+          and share my culture. I began learning it in first grade and later
+          earned certification. In high school, I actively supported the Chinese
+          Culture Club, especially during Lunar New Year celebrations, by
+          showcasing calligraphy to help spread cultural awareness. Through these
+          experiences, I've been able to connect with both my heritage and the
+          local community, using art to build cultural understanding and appreciation.
+        </p>
+      </div>
+    </div>
+    <div class="section-big-num" aria-hidden="true">07</div>
+  </section>
 
-                draw() {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fillStyle = `hsla(${this.hue}, 70%, 60%, 0.8)`;
-                    ctx.fill();
-                }
-            }
+  <!-- 08 · CROCHET -->
+  <section class="interest-section" data-bg="#FFC2D9" data-accent="#FF99BE" id="sec-8">
+    <div class="section-inner layout-right">
+      <div class="section-content">
+        <div class="content-meta reveal-slide-left">
+          <span class="meta-num">08</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">CROCHET</span>
+        </div>
+        <h2 class="content-title reveal-slide-left" data-delay="100">
+          Quiet<br>Creativity
+        </h2>
+        <p class="content-body reveal-slide-left" data-delay="200">
+          Crochet is a light but meaningful hobby I discovered during my last
+          year of high school. I taught myself everything through curiosity and
+          trial and error, picking it up during my free time as a way to unwind.
+          It quickly became more than just a pastime — crocheting helps me calm
+          my mind, stay focused, and find moments of peace in busy days. It's a
+          simple yet deeply personal form of self-care and creativity.
+        </p>
+      </div>
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/crochet.JPG" alt="Crochet">
+        </div>
+      </div>
+    </div>
+    <div class="section-big-num right" aria-hidden="true">08</div>
+  </section>
 
-            // Wave class for flowing background waves
-            class Wave {
-                constructor(y, amplitude, frequency, speed, color) {
-                    this.y = y;
-                    this.amplitude = amplitude;
-                    this.frequency = frequency;
-                    this.speed = speed;
-                    this.color = color;
-                    this.offset = 0;
-                }
+  <!-- 09 · PIANO -->
+  <section class="interest-section" data-bg="#C2E1FC" data-accent="#4E8BC4" id="sec-9">
+    <div class="section-inner layout-left">
+      <div class="section-media reveal-scale">
+        <div class="media-frame">
+          <img src="./assets/piano.JPG" alt="Piano">
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="content-meta reveal-slide-right">
+          <span class="meta-num">09</span>
+          <span class="meta-line"></span>
+          <span class="meta-label">PIANO</span>
+        </div>
+        <h2 class="content-title reveal-slide-right" data-delay="100">
+          Keys to<br>Connection
+        </h2>
+        <p class="content-body reveal-slide-right" data-delay="200">
+          I've been learning the piano since I was five, and although I had
+          performance experiences before high school, I eventually took a break
+          from playing. However, my passion reignited once I entered high school.
+          I challenged myself by self-learning difficult classical piano pieces
+          and auditioned for the school's music team. After two years of
+          perseverance, I finally earned a spot in my senior year — representing
+          my school and connecting with musicians from other schools in different
+          countries, deepening my love for music and performance.
+        </p>
+      </div>
+    </div>
+    <div class="section-big-num" aria-hidden="true">09</div>
+  </section>
 
-                update() {
-                    this.offset += this.speed;
-                }
+  <!-- Dot Navigation -->
+  <nav class="dot-nav" id="dotNav">
+    <a href="#sec-1" class="dot active" data-label="Diving"><span></span></a>
+    <a href="#sec-2" class="dot" data-label="Art"><span></span></a>
+    <a href="#sec-3" class="dot" data-label="Tennis"><span></span></a>
+    <a href="#sec-4" class="dot" data-label="Volleyball"><span></span></a>
+    <a href="#sec-5" class="dot" data-label="Track"><span></span></a>
+    <a href="#sec-6" class="dot" data-label="Opera"><span></span></a>
+    <a href="#sec-7" class="dot" data-label="Calligraphy"><span></span></a>
+    <a href="#sec-8" class="dot" data-label="Crochet"><span></span></a>
+    <a href="#sec-9" class="dot" data-label="Piano"><span></span></a>
+  </nav>
 
-                draw() {
-                    ctx.beginPath();
-                    ctx.moveTo(0, this.y);
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+    <p>Designed & Developed by <span class="footer-name">Sisi Wang</span></p>
+    <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+  </footer>
 
-                    for (let x = 0; x < canvas.width; x++) {
-                        const y = this.y + Math.sin(x * this.frequency + this.offset) * this.amplitude;
-                        ctx.lineTo(x, y);
-                    }
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
 
-                    ctx.lineTo(canvas.width, canvas.height);
-                    ctx.lineTo(0, canvas.height);
-                    ctx.closePath();
+      /* ===== Mobile Menu ===== */
+      const menu = document.getElementById("mobile-menu");
+      const navList = document.querySelector(".nav-list");
+      menu.addEventListener("click", () => {
+        navList.classList.toggle("active");
+        menu.classList.toggle("active");
+      });
 
-                    const gradient = ctx.createLinearGradient(0, this.y - this.amplitude, 0, canvas.height);
-                    gradient.addColorStop(0, this.color + '0.1)');
-                    gradient.addColorStop(1, this.color + '0.05)');
-                    ctx.fillStyle = gradient;
-                    ctx.fill();
-                }
-            }
+      /* ===== Mouse Glow ===== */
+      const glow = document.querySelector(".mouse-glow");
+      let mx = -500, my = -500;
+      document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+      (function moveGlow() {
+        glow.style.transform = `translate(${mx - 175}px, ${my - 175}px)`;
+        requestAnimationFrame(moveGlow);
+      })();
 
-            // Create particles
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
+      /* ===== Grid Overlay — draw grid lines ===== */
+      const overlay = document.getElementById("gridOverlay");
+      const cols = 12;
+      for (let i = 1; i < cols; i++) {
+        const line = document.createElement("div");
+        line.className = "grid-line";
+        line.style.left = (i / cols * 100) + "%";
+        overlay.appendChild(line);
+      }
 
-            // Create multiple waves
-            waves.push(new Wave(100, 50, 0.01, 0.02, 'rgba(173, 216, 230, '));
-            waves.push(new Wave(200, 40, 0.015, 0.015, 'rgba(255, 182, 193, '));
-            waves.push(new Wave(300, 60, 0.008, 0.025, 'rgba(221, 160, 221, '));
+      /* ===== Hero Kinetic Title — scales down on scroll ===== */
+      const heroTitle = document.getElementById("heroTitle");
+      const hero = document.getElementById("hero");
+      const heroH = hero.offsetHeight;
 
-            // Connect particles with lines
-            function connectParticles() {
-                for (let i = 0; i < particles.length; i++) {
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const dx = particles[i].x - particles[j].x;
-                        const dy = particles[i].y - particles[j].y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
+      /* ===== Scroll-driven background + kinetic title + big-num parallax ===== */
+      const sections = document.querySelectorAll(".interest-section");
+      const bigNums = document.querySelectorAll(".section-big-num");
 
-                        if (distance < connectionDistance) {
-                            const opacity = 1 - distance / connectionDistance;
-                            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.3})`;
-                            ctx.lineWidth = 1;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[i].x, particles[i].y);
-                            ctx.lineTo(particles[j].x, particles[j].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
+      function onScroll() {
+        const scrollY = window.scrollY;
 
-            // Gradient background that shifts
-            function drawGradientBackground() {
-                hue += 0.2;
-                if (hue > 360) hue = 0;
+        // Hero title: scale from 1 → 0.25, translate up, and fade
+        const heroProgress = Math.min(scrollY / (heroH * 0.7), 1);
+        const scale = 1 - heroProgress * 0.75;
+        const yShift = heroProgress * -80;
+        heroTitle.style.transform = `scale(${scale}) translateY(${yShift}px)`;
+        heroTitle.style.opacity = 1 - heroProgress;
 
-                const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-                gradient.addColorStop(0, `hsla(${hue + 200}, 60%, 40%, 1)`);
-                gradient.addColorStop(0.5, `hsla(${hue + 280}, 50%, 30%, 1)`);
-                gradient.addColorStop(1, `hsla(${hue + 320}, 40%, 20%, 1)`);
-                
-                ctx.fillStyle = gradient;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-            }
+        // Grid overlay fade based on scroll
+        overlay.style.opacity = 0.3 + heroProgress * 0.4;
 
-            // Animation loop
-            function animate() {
-                drawGradientBackground();
+        // Big number parallax + scale per section
+        sections.forEach((sec, i) => {
+          const rect = sec.getBoundingClientRect();
+          const viewH = window.innerHeight;
+          const progress = 1 - (rect.top / viewH); // 0 = at bottom, 1 = at top
 
-                // Draw and update waves
-                waves.forEach(wave => {
-                    wave.update();
-                    wave.draw();
-                });
+          const bn = sec.querySelector(".section-big-num");
+          if (bn) {
+            const pxShift = (progress - 0.5) * -120;
+            const numScale = 0.7 + Math.min(Math.max(progress, 0), 1) * 0.5;
+            const numOp = Math.min(Math.max(progress * 0.6, 0), 0.12);
+            bn.style.transform = `translateY(${pxShift}px) scale(${numScale})`;
+            bn.style.opacity = numOp;
+          }
 
-                // Draw and update particles
-                particles.forEach(particle => {
-                    particle.update();
-                    particle.draw();
-                });
-
-                // Connect particles
-                connectParticles();
-
-                requestAnimationFrame(animate);
-            }
-
-            animate();
-
-            // Update canvas height on scroll
-            window.addEventListener('scroll', () => {
-                if (document.documentElement.scrollHeight !== canvas.height) {
-                    canvas.height = document.documentElement.scrollHeight;
-                }
-            });
+          // Image parallax
+          const img = sec.querySelector(".section-media img");
+          if (img) {
+            const imgShift = (rect.top / viewH - 0.5) * 60;
+            img.style.transform = `translateY(${imgShift}px)`;
+          }
         });
-    </script>
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* ===== Background color transition via IntersectionObserver ===== */
+      const bgObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const bg = entry.target.getAttribute("data-bg");
+            const accent = entry.target.getAttribute("data-accent");
+            document.body.style.backgroundColor = bg;
+
+            // Update grid line color
+            document.querySelectorAll(".grid-line").forEach(l => {
+              l.style.borderColor = accent;
+            });
+
+            // Update dot nav
+            const id = entry.target.id;
+            document.querySelectorAll(".dot").forEach(d => {
+              d.classList.toggle("active", d.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      }, { threshold: 0.35 });
+      sections.forEach(s => bgObserver.observe(s));
+
+      /* ===== Scroll Reveal — staggered ===== */
+      const revealEls = document.querySelectorAll(
+        ".reveal-slide-right, .reveal-slide-left, .reveal-scale"
+      );
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.getAttribute("data-delay") || 0;
+            setTimeout(() => entry.target.classList.add("visible"), +delay);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(r => revealObs.observe(r));
+
+      /* ===== Dot Nav Smooth Scroll ===== */
+      document.querySelectorAll(".dot").forEach(dot => {
+        dot.addEventListener("click", e => {
+          e.preventDefault();
+          document.querySelector(dot.getAttribute("href"))
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      /* ===== Image hover tilt (subtle) ===== */
+      document.querySelectorAll(".media-frame").forEach(frame => {
+        frame.addEventListener("mousemove", e => {
+          const rect = frame.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          frame.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+        });
+        frame.addEventListener("mouseleave", () => {
+          frame.style.transform = "perspective(800px) rotateY(0) rotateX(0)";
+        });
+      });
+    });
+  </script>
+
 </body>
 </html>
