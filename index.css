@@ -334,6 +334,36 @@ body {
   transform: translateY(0);
 }
 
+/* ===== Footer ===== */
+.site-footer {
+  text-align: center;
+  padding: 40px 20px 50px;
+  color: #FF99BE;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  position: relative;
+}
+
+.footer-line {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #FF99BE, #4E8BC4);
+  margin: 0 auto 24px;
+  border-radius: 2px;
+}
+
+.footer-name {
+  font-weight: bold;
+  color: #FF99BE;
+}
+
+.footer-year {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+
 /* ===== Responsive Design ===== */
 @media (max-width: 1024px) {
   .hero-title { font-size: 56px; }

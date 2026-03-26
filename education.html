@@ -1,290 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Education - Sisi Wang</title>
-    <link rel="stylesheet" href="education.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education - Sisi Wang</title>
+  <link rel="stylesheet" href="education.css">
 </head>
+<body>
 
-<body class="education-page">
-    <header>
-        <nav class="navbar">
-            <div class="menu-toggle" id="mobile-menu">☰</div>
-            <ul class="nav-list">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="interest.html">Interest</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
 
-        <div class="hero-section">
-            <h1 class="hero-title">MY EDUCATION JOURNEY</h1>
+  <!-- Custom Cursor -->
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Background -->
+  <div class="bg-section" id="bgSection"></div>
+
+  <!-- Parallax Dots -->
+  <div class="dot-field" id="dotField"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="menu-toggle" id="mobileMenu">&#9776;</div>
+    <ul class="nav-list" id="navList">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="interest.html">Interest</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <h1 class="hero-title">MY EDUCATION JOURNEY</h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">Where I've been learning</p>
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section class="education-word">
+    <h2>Where have I been learning?</h2>
+  </section>
+
+  <!-- Timeline with SVG Path -->
+  <div class="timeline" id="timeline">
+    <svg class="timeline-path-svg" id="timelineSvg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="pathGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF99BE" />
+          <stop offset="50%" stop-color="#C2E1FC" />
+          <stop offset="100%" stop-color="#4E8BC4" />
+        </linearGradient>
+      </defs>
+      <path id="timelineBgPath" class="timeline-bg-path" />
+      <path id="timelineActivePath" class="timeline-active-path" />
+    </svg>
+
+    <!-- Traveling dot -->
+    <div class="timeline-dot" id="timelineDot"></div>
+
+    <div class="container left">
+      <div class="text-box">
+        <div class="card-header">
+          <img src="./assets/aidi.png" alt="AIDI Beijing" class="card-logo-img">
+          <div class="card-meta">
+            <h2>AIDI Beijing</h2>
+            <span class="card-year">2016 — 2019</span>
+          </div>
         </div>
-
-        <div class="wave-wrapper">
-            <div class="wave wave1"></div>
-            <div class="wave wave2"></div>
-            <div class="wave wave3"></div>
-        </div>
-
-        <canvas id="particleCanvas"></canvas>
-    </header>
-    
-    <section class="education-word">
-        <h2>Where have I been learning?</h2>
-    </section>
-
-    <div class="timeline">
-        <div class="container left">
-            <img src="./assets/aidi.png" alt="AIDI Beijing">
-            <div class="text-box">
-                <h2>AIDI Beijing</h2>
-                <large>2016-2019</large>
-                <p>I spent four enriching years (fifth grade - eighth grade) at AIDI school, where I not only focused on academics
-                    but also built personal interests and skills. I had the unique opportunity to study abroad at different countries,
-                    which broadened my horizons and gave me a global perspective. During my time at AIDI, I explored the world of Peking Opera, 
-                    learning and performing this traditional art form. One of my proudest moments was performing at a national 
-                    theater to raise money for a charitable cause, combining my passion for performance with giving back to the community.</p>
-                <span class="left-arrow"></span>
-            </div>
-        </div>
-
-        <div class="container right">
-            <img src="./assets/isb.jpg" alt="International School Bangkok">
-            <div class="text-box">
-                <h2>International School Bangkok</h2>
-                <large>2019-2024</large>
-                <p>My time at ISB was transformative, marked by both challenges and growth. 
-                    Moving to a new country and adapting to a completely different language 
-                    environment during the COVID-19 pandemic was initially daunting, but it pushed me 
-                    to become more resilient and resourceful. I developed my personal interests further, 
-                    joining various activities both inside and outside of school, including being part 
-                    of different school teams and becoming a member of IASAS. I also took on leadership roles,
-                    leading the art club and serving on school councils, where I was able to contribute and 
-                    help guide initiatives. Additionally, I dedicated time to service work, assisting local 
-                    students and giving back to the community, which was deeply rewarding and helped me develop 
-                    a stronger sense of social responsibility.</p>
-                <span class="right-arrow"></span>
-            </div>
-        </div>
-
-        <div class="container left">
-            <img src="./assets/neu.png" alt="Northeastern University">
-            <div class="text-box">
-                <h2>Northeastern University</h2>
-                <large>2024-2028 (expected)</large>
-                <p>As I embark on the next four years at Northeastern University, I am excited to 
-                    immerse myself in the dynamic intersection of computer science and design. 
-                    I look forward to gaining a deeper understanding of both fields, expanding 
-                    my technical skills, and honing my design abilities to create innovative solutions 
-                    that blend functionality with creativity. I am eager to collaborate with like-minded individuals,
-                    engage in hands-on experiences through co-ops, and participate in design and tech-related projects
-                    that challenge my thinking and push me to grow. Above all, I'm excited to take full advantage 
-                    of the opportunities to contribute to the university community and further develop as both a leader and a creator.</p>
-                <span class="left-arrow"></span>
-            </div>
-        </div>
+        <p>I spent four enriching years (fifth grade - eighth grade) at AIDI school, where I not only focused on academics
+          but also built personal interests and skills. I had the unique opportunity to study abroad at different countries,
+          which broadened my horizons and gave me a global perspective. During my time at AIDI, I explored the world of Peking Opera,
+          learning and performing this traditional art form. One of my proudest moments was performing at a national
+          theater to raise money for a charitable cause, combining my passion for performance with giving back to the community.</p>
+      </div>
     </div>
 
-    <script>
-        // Mobile menu toggle
-        document.addEventListener("DOMContentLoaded", function () {
-            const menu = document.getElementById("mobile-menu");
-            const navList = document.querySelector(".nav-list");
+    <div class="container right">
+      <div class="text-box">
+        <div class="card-header">
+          <img src="./assets/isb.jpg" alt="International School Bangkok" class="card-logo-img">
+          <div class="card-meta">
+            <h2>International School Bangkok</h2>
+            <span class="card-year">2019 — 2024</span>
+          </div>
+        </div>
+        <p>My time at ISB was transformative, marked by both challenges and growth.
+          Moving to a new country and adapting to a completely different language
+          environment during the COVID-19 pandemic was initially daunting, but it pushed me
+          to become more resilient and resourceful. I developed my personal interests further,
+          joining various activities both inside and outside of school, including being part
+          of different school teams and becoming a member of IASAS. I also took on leadership roles,
+          leading the art club and serving on school councils, where I was able to contribute and
+          help guide initiatives. Additionally, I dedicated time to service work, assisting local
+          students and giving back to the community, which was deeply rewarding and helped me develop
+          a stronger sense of social responsibility.</p>
+      </div>
+    </div>
 
-            menu.addEventListener("click", function () {
-                navList.classList.toggle("active");
-                menu.classList.toggle("active");
-            });
+    <div class="container left">
+      <div class="text-box">
+        <div class="card-header">
+          <img src="./assets/neu.png" alt="Northeastern University" class="card-logo-img">
+          <div class="card-meta">
+            <h2>Northeastern University</h2>
+            <span class="card-year">2024 — 2028 (expected)</span>
+          </div>
+        </div>
+        <p>As I embark on the next four years at Northeastern University, I am excited to
+          immerse myself in the dynamic intersection of computer science and design.
+          I look forward to gaining a deeper understanding of both fields, expanding
+          my technical skills, and honing my design abilities to create innovative solutions
+          that blend functionality with creativity. I am eager to collaborate with like-minded individuals,
+          engage in hands-on experiences through co-ops, and participate in design and tech-related projects
+          that challenge my thinking and push me to grow. Above all, I'm excited to take full advantage
+          of the opportunities to contribute to the university community and further develop as both a leader and a creator.</p>
+      </div>
+    </div>
+  </div>
 
-            // ===== PARTICLE CONSTELLATION ANIMATION =====
-            const canvas = document.getElementById('particleCanvas');
-            const ctx = canvas.getContext('2d');
-            
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+    <p>Designed & Developed by <span class="footer-name">Sisi Wang</span></p>
+    <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+  </footer>
+  <script>
+    // ===== Mobile Menu =====
+    document.getElementById('mobileMenu').addEventListener('click', () => {
+      document.getElementById('navList').classList.toggle('active');
+    });
 
-            window.addEventListener('resize', () => {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            });
+    // ===== Custom Cursor =====
+    const ring = document.getElementById('cursorRing');
+    let ringX = 0, ringY = 0, mx = 0, my = 0;
 
-            const particles = [];
-            const particleCount = 80;
-            let mouseX = canvas.width / 2;
-            let mouseY = canvas.height / 2;
-            let mouseDown = false;
+    document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
 
-            // Mouse tracking
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-            });
+    function animateCursor() {
+      ringX += (mx - ringX) * 0.12;
+      ringY += (my - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
 
-            // Mouse down/up for attraction effect
-            canvas.addEventListener('mousedown', () => {
-                mouseDown = true;
-            });
+    document.querySelectorAll('a, button, .text-box').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+    });
 
-            canvas.addEventListener('mouseup', () => {
-                mouseDown = false;
-            });
+    // ===== Scroll Progress Bar =====
+    const progressBar = document.getElementById('progressBar');
 
-            // Touch support
-            canvas.addEventListener('touchstart', (e) => {
-                mouseDown = true;
-                const touch = e.touches[0];
-                mouseX = touch.clientX;
-                mouseY = touch.clientY;
-            });
+    // ===== Background Color Shift =====
+    const bgSection = document.getElementById('bgSection');
+    const bgColors = ['#FFC2D9', '#FFD6E6', '#E8D8F0', '#C2E1FC', '#96CBFC'];
 
-            canvas.addEventListener('touchmove', (e) => {
-                const touch = e.touches[0];
-                mouseX = touch.clientX;
-                mouseY = touch.clientY;
-            });
+    function hexToRgb(hex) {
+      const r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return r ? { r: parseInt(r[1], 16), g: parseInt(r[2], 16), b: parseInt(r[3], 16) } : { r: 0, g: 0, b: 0 };
+    }
 
-            canvas.addEventListener('touchend', () => {
-                mouseDown = false;
-            });
+    window.addEventListener('scroll', () => {
+      const sT = window.scrollY;
+      const dH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = sT / dH;
+      progressBar.style.width = (pct * 100) + '%';
 
-            // Particle class
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 3 + 1;
-                    this.baseX = this.x;
-                    this.baseY = this.y;
-                    this.density = (Math.random() * 30) + 1;
-                    this.vx = (Math.random() - 0.5) * 0.5;
-                    this.vy = (Math.random() - 0.5) * 0.5;
-                    this.colors = [
-                        'rgba(255, 255, 255,',
-                        'rgba(173, 216, 230,',
-                        'rgba(255, 182, 193,',
-                        'rgba(221, 160, 221,',
-                        'rgba(176, 224, 230,'
-                    ];
-                    this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
-                    this.pulse = Math.random() * Math.PI * 2;
-                }
+      const idx = Math.min(Math.floor(pct * (bgColors.length - 1)), bgColors.length - 2);
+      const lr = (pct * (bgColors.length - 1)) - idx;
+      const c1 = hexToRgb(bgColors[idx]), c2 = hexToRgb(bgColors[idx + 1]);
+      bgSection.style.background = `rgb(${Math.round(c1.r + (c2.r - c1.r) * lr)},${Math.round(c1.g + (c2.g - c1.g) * lr)},${Math.round(c1.b + (c2.b - c1.b) * lr)})`;
+    });
 
-                update() {
-                    this.pulse += 0.05;
-                    
-                    // Mouse interaction
-                    let dx = mouseX - this.x;
-                    let dy = mouseY - this.y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-                    let forceDirectionX = dx / distance;
-                    let forceDirectionY = dy / distance;
-                    let maxDistance = 150;
-                    let force = (maxDistance - distance) / maxDistance;
-                    
-                    if (mouseDown && distance < maxDistance) {
-                        // Attract to mouse when clicked
-                        let directionX = forceDirectionX * force * this.density * 0.3;
-                        let directionY = forceDirectionY * force * this.density * 0.3;
-                        this.x += directionX;
-                        this.y += directionY;
-                    } else if (distance < maxDistance) {
-                        // Repel from mouse normally
-                        let directionX = forceDirectionX * force * this.density * -0.2;
-                        let directionY = forceDirectionY * force * this.density * -0.2;
-                        this.x += directionX;
-                        this.y += directionY;
-                    } else {
-                        // Return to base position
-                        if (this.x !== this.baseX) {
-                            let dx = this.x - this.baseX;
-                            this.x -= dx / 20;
-                        }
-                        if (this.y !== this.baseY) {
-                            let dy = this.y - this.baseY;
-                            this.y -= dy / 20;
-                        }
-                    }
-                    
-                    // Gentle floating motion
-                    this.x += this.vx;
-                    this.y += this.vy;
-                    
-                    // Keep particles within canvas
-                    if (this.x < 0 || this.x > canvas.width) {
-                        this.vx *= -1;
-                    }
-                    if (this.y < 0 || this.y > canvas.height) {
-                        this.vy *= -1;
-                    }
-                }
+    // ===== Parallax Dot Field =====
+    const dotField = document.getElementById('dotField');
+    for (let i = 0; i < 50; i++) {
+      const d = document.createElement('span');
+      d.style.left = Math.random() * 100 + '%';
+      d.style.top = Math.random() * 300 + '%';
+      const s = (Math.random() * 4 + 2) + 'px';
+      d.style.width = s; d.style.height = s;
+      d.style.opacity = Math.random() * 0.3 + 0.05;
+      d.dataset.speed = (Math.random() * 0.3 + 0.05).toFixed(3);
+      dotField.appendChild(d);
+    }
 
-                draw() {
-                    // Pulsing glow effect
-                    let glowSize = this.size + Math.sin(this.pulse) * 1;
-                    let opacity = 0.6 + Math.sin(this.pulse) * 0.2;
-                    
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, glowSize, 0, Math.PI * 2);
-                    ctx.fillStyle = this.color + opacity + ')';
-                    ctx.fill();
-                    
-                    // Inner bright core
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, glowSize / 2, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(255, 255, 255, ' + (opacity + 0.3) + ')';
-                    ctx.fill();
-                }
-            }
+    window.addEventListener('scroll', () => {
+      const sY = window.scrollY;
+      dotField.querySelectorAll('span').forEach(d => {
+        d.style.transform = `translateY(${-sY * parseFloat(d.dataset.speed)}px)`;
+      });
+    });
 
-            // Create particles
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
+    // ===== Scroll Reveal for Cards =====
+    const containers = document.querySelectorAll('.container');
+    const eduHeading = document.querySelector('.education-word');
 
-            // Connect particles with lines
-            function connect() {
-                for (let a = 0; a < particles.length; a++) {
-                    for (let b = a + 1; b < particles.length; b++) {
-                        let dx = particles[a].x - particles[b].x;
-                        let dy = particles[a].y - particles[b].y;
-                        let distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 120) {
-                            let opacity = 1 - (distance / 120);
-                            ctx.strokeStyle = 'rgba(255, 255, 255, ' + (opacity * 0.3) + ')';
-                            ctx.lineWidth = 1;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[a].x, particles[a].y);
-                            ctx.lineTo(particles[b].x, particles[b].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
 
-            // Animation loop
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                // Update and draw particles
-                for (let i = 0; i < particles.length; i++) {
-                    particles[i].update();
-                    particles[i].draw();
-                }
-                
-                // Draw connections
-                connect();
-                
-                requestAnimationFrame(animate);
-            }
+    containers.forEach(c => obs.observe(c));
+    obs.observe(eduHeading);
 
-            animate();
-        });
-    </script>
+    // ===== Curvy Timeline Path =====
+    const svg = document.getElementById('timelineSvg');
+    const bgPath = document.getElementById('timelineBgPath');
+    const activePath = document.getElementById('timelineActivePath');
+    const dot = document.getElementById('timelineDot');
+    const timeline = document.getElementById('timeline');
+
+    function buildPath() {
+      const tRect = timeline.getBoundingClientRect();
+      const w = tRect.width;
+      const h = timeline.scrollHeight;
+
+      svg.setAttribute('width', w);
+      svg.setAttribute('height', h);
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+      const centerX = w / 2;
+      const amplitude = Math.min(120, w * 0.12);
+
+      // Build a smooth S-curve path down the center
+      const d = `M ${centerX} 0
+        C ${centerX + amplitude} ${h * 0.08}, ${centerX + amplitude} ${h * 0.15}, ${centerX} ${h * 0.22}
+        S ${centerX - amplitude} ${h * 0.35}, ${centerX} ${h * 0.42}
+        S ${centerX + amplitude} ${h * 0.55}, ${centerX} ${h * 0.62}
+        S ${centerX - amplitude} ${h * 0.75}, ${centerX} ${h * 0.82}
+        S ${centerX + amplitude} ${h * 0.92}, ${centerX} ${h}`;
+
+      bgPath.setAttribute('d', d);
+      activePath.setAttribute('d', d);
+
+      const len = activePath.getTotalLength();
+      activePath.style.strokeDasharray = len;
+      activePath.style.strokeDashoffset = len;
+
+      return len;
+    }
+
+    let pathLen = 0;
+
+    function updateTimeline() {
+      const tRect = timeline.getBoundingClientRect();
+      const tTop = tRect.top + window.scrollY;
+      const tH = timeline.scrollHeight;
+      const scrolled = window.scrollY + window.innerHeight * 0.6;
+      const progress = Math.max(0, Math.min(1, (scrolled - tTop) / tH));
+
+      activePath.style.strokeDashoffset = pathLen * (1 - progress);
+
+      // Move the dot along the path
+      if (pathLen > 0) {
+        const point = activePath.getPointAtLength(progress * pathLen);
+        const svgRect = svg.getBoundingClientRect();
+        const tlRect = timeline.getBoundingClientRect();
+        dot.style.left = (point.x + tlRect.left - tlRect.left) + 'px';
+        dot.style.top = point.y + 'px';
+        dot.style.opacity = progress > 0.01 ? 1 : 0;
+      }
+    }
+
+    function initTimeline() {
+      pathLen = buildPath();
+      updateTimeline();
+    }
+
+    window.addEventListener('load', initTimeline);
+    window.addEventListener('resize', () => { pathLen = buildPath(); updateTimeline(); });
+    window.addEventListener('scroll', updateTimeline);
+  </script>
 </body>
 </html>
