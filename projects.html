@@ -9,17 +9,19 @@
 </head>
 
 <body>
-    <!-- Interactive Background -->
-    <div class="bg-gradient"></div>
-    <div class="floating-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
-        <div class="shape shape-4"></div>
-        <div class="shape shape-5"></div>
-        <div class="shape shape-6"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="grain"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Aurora background (replaces waveform canvas) -->
+    <div class="aurora" id="aurora">
+        <div class="aurora-orb orb-pink"></div>
+        <div class="aurora-orb orb-blue"></div>
+        <div class="aurora-orb orb-sky"></div>
+        <div class="aurora-orb orb-deep"></div>
     </div>
 
+    <!-- Nav -->
     <header>
         <nav class="navbar">
             <div class="menu-toggle" id="mobile-menu">☰</div>
@@ -34,131 +36,101 @@
         </nav>
     </header>
 
-    <main>
-        <!-- Page Title -->
-        <div class="page-header">
-            <h1>My Projects</h1>
-            <p class="subtitle">A collection of work from courses, personal exploration, and collaboration</p>
+    <!-- Hero -->
+    <section class="hero">
+        <h1>My <span class="thin">Projects</span></h1>
+        <p class="hero-sub">A collection of work from courses, personal exploration, and collaboration</p>
+        <div class="scroll-cue">
+            <span>Scroll</span>
+            <div class="scroll-cue-dot"></div>
+        </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ===== 01 Course Work — Interactive Browser ===== -->
+    <section class="proj-section" id="sec1">
+        <div class="sec-meta reveal-meta">
+            <div class="sec-num">01 — Course Work</div>
+            <h2>Learning Through <span class="light">Making</span></h2>
+            <p class="sec-desc">Projects born from classroom challenges. Click any project to explore it.</p>
+            <div class="sec-accent"></div>
         </div>
 
-        <!-- Course Projects - Horizontal Scroll Cards -->
-        <section id="class-projects">
-            <div class="section-header">
-                <span class="section-tag">01</span>
-                <h2>Course Projects</h2>
+        <div class="browser reveal-browser">
+            <div class="browser-tabs" id="browserTabs">
+                <!-- Populated by JS -->
             </div>
+            <div class="browser-panel" id="browserPanel">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
 
-            <div class="horizontal-scroll-wrapper">
-                <div class="horizontal-scroll">
-                    <div class="project course-card">
-                        <a href="type.html" target="_blank">
-                            <img src="./assets/type.png" alt="Sisi's typography page">
-                        </a>
-                        <div class="project-text">
-                            <h3>Typographic System - Fall 2025</h3>
-                            <p>Visit my course projects web (click on the logo)</p>
-                        </div>
-                    </div>
+    <div class="hr"></div>
 
-                    <div class="project course-card">
-                        <a href="prototype.html" target="_blank">
-                            <img src="./assets/prototype.png" alt="Sisi's prototype page">
-                        </a>
-                        <div class="project-text">
-                            <h3>Prototyping with code - Fall 2025</h3>
-                            <p>Visit my course projects web (click on the logo)</p>
-                        </div>
-                    </div>
+    <!-- ===== 02 Personal & Collaborative ===== -->
+    <section class="proj-section" id="sec2">
+        <div class="sec-meta reveal-meta">
+            <div class="sec-num">02 — Personal & Collaborative</div>
+            <h2>Beyond the <span class="light">Classroom</span></h2>
+            <p class="sec-desc">Self-initiated explorations and team-built products — driven by curiosity and shared passion.</p>
+            <div class="sec-accent"></div>
+        </div>
 
-                    <div class="project course-card">
-                        <a href="1250page.html" target="_blank">
-                            <img src="./assets/sisi.png" alt="Sisi's Portfolio">
-                        </a>
-                        <div class="project-text">
-                            <h3>Designing Interactive Experiences - Fall 2025</h3>
-                            <p>Visit my course projects web (click on the logo)</p>
-                        </div>
-                    </div>
+        <div class="proj-cards">
 
-                    <div class="project course-card">
-                        <video controls width="250">
-                            <source src="./assets/final.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <div class="project-text">
-                            <h3>Lyric Video - Spring 2024</h3>
-                            <p>As part of my first-year design course, I created a lyric video that focused on conveying emotional depth through visual storytelling. This project marked my first experience using Adobe After Effects.</p>
+            <!-- Work Portfolio -->
+            <div class="proj-card reveal-card">
+                <div class="card-visual portfolio-bg">
+                    <div class="portfolio-art">
+                        <div class="pa-frame">
+                            <div class="pa-bar"></div>
+                            <div class="pa-row">
+                                <div class="pa-block pb-tall pb-pink"></div>
+                                <div class="pa-col">
+                                    <div class="pa-block pb-pink"></div>
+                                    <div class="pa-block pb-blue"></div>
+                                </div>
+                            </div>
+                            <div class="pa-block pb-wide pb-blue"></div>
                         </div>
-                    </div>
-
-                    <div class="project course-card">
-                        <img src="./assets/element.JPG" alt="visual-representation">
-                        <div class="project-text">
-                            <h3>Visual Representation Drawings - Spring 2024</h3>
-                            <p>Explored how to create compelling visual compositions using a limited set of tools, focusing on the fundamental building blocks of design.</p>
-                        </div>
-                    </div>
-
-                    <div class="project course-card">
-                        <video controls width="250">
-                            <source src="./assets/library.MOV" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <div class="project-text">
-                            <h3>Library Notification App - 2023</h3>
-                            <p>Collaborated with the school library to build an automatic email notification app designed to remind students to return their borrowed books on time.</p>
-                        </div>
+                        <div class="pa-cursor">&#9670;</div>
                     </div>
                 </div>
-            </div>
-            <div class="scroll-hint">← Scroll horizontally →</div>
-        </section>
-
-        <!-- Personal Projects - Featured Layout -->
-        <section id="personal-projects">
-            <div class="section-header">
-                <span class="section-tag">02</span>
-                <h2>Personal Projects</h2>
-            </div>
-
-            <div class="featured-project">
-                <div class="featured-badge">In Progress</div>
-                <div class="featured-content">
-                    <div class="featured-icon">📱</div>
-                    <div class="project-text">
-                        <h3>iOS Weather App Development</h3>
-                        <p>As a personal project, I developed an iOS weather app from scratch, teaching myself Swift and Xcode along the way. This project was a blend of both my technical and creative interests—I not only handled the coding and functionality but also designed and illustrated custom GIFs and icons to visually represent different weather conditions. Each visual element was thoughtfully crafted to enhance user experience and bring personality to the app's interface. This experience deepened my understanding of mobile development and user-centered design, and it inspired me to continue creating apps that are both functional and visually engaging.</p>
-                    </div>
-                </div>
-                <div class="tech-tags">
-                    <span>Swift</span>
-                    <span>Xcode</span>
-                    <span>UI Design</span>
-                    <span>Animation</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Group Projects - Spotlight Layout -->
-        <section id="group-projects">
-            <div class="section-header">
-                <span class="section-tag">03</span>
-                <h2>Group Projects</h2>
-            </div>
-
-            <div class="spotlight-project">
-                <div class="spotlight-visual">
-                    <a href="https://oasis-2025-mudle.github.io/app/" target="_blank">
-                        <img src="./assets/mudle.png" alt="MUDLE Project">
-                        <div class="play-overlay">
-                            <span>🎵 Play Now</span>
-                        </div>
+                <div class="card-content">
+                    <div class="badge badge-pink">Figma</div>
+                    <h3>Work Portfolio</h3>
+                    <p>A curated collection of UX/UI design work — spanning interaction design, visual systems, and prototyping. Explore the full portfolio as an interactive Figma prototype.</p>
+                    <a href="https://www.figma.com/proto/qrhfCXBjFuvpCmn823AVGP/Sisi_Portfolio?node-id=21-2&p=f&t=BdyTqnepDmtVhULz-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" class="card-link-btn">
+                        View Portfolio <span class="btn-arrow">&#8599;</span>
                     </a>
+                    <div class="tech-tags">
+                        <span>Figma</span>
+                        <span>UI/UX</span>
+                        <span>Interaction Design</span>
+                        <span>Prototyping</span>
+                    </div>
                 </div>
-                <div class="spotlight-info">
-                    <div class="collab-badge">Team of 5</div>
-                    <h3>MUDLE: Music Wordle-Inspired Web Game</h3>
-                    <p>MUDLE was an eight-week collaborative project developed with four other students from my university club, blending our shared passions for music and interactive design. Inspired by the popular game Wordle, we created a web-based game where users guess the correct song based on short audio previews. I was responsible for designing the user interface and building the "hangman"-style visual component that visually tracks each guess. We implemented the Spotify API to fetch track data and audio previews, and integrated a backend database to manage user progress and game logic.</p>
+            </div>
+
+            <!-- MUDLE -->
+            <div class="proj-card reveal-card">
+                <div class="card-visual mudle-bg">
+                    <div class="mudle-art">
+                        <div class="mudle-bars" id="mudleBars">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="mudle-wordmark">MUDLE</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="badge badge-outline">Team of 5</div>
+                    <h3>MUDLE: Music Wordle Game</h3>
+                    <p>An 8-week collaborative web game — players guess songs from short audio previews. I designed the UI and built the hangman-style visual guess tracker, powered by the Spotify API.</p>
+                    <a href="https://oasis-2025-mudle.github.io/app/" target="_blank" class="card-link-btn">
+                        Play Now <span class="btn-arrow">&#8599;</span>
+                    </a>
                     <div class="tech-tags">
                         <span>React</span>
                         <span>Spotify API</span>
@@ -167,63 +139,223 @@
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
 
-    <footer>
-        <p>Designed & Built by Sisi Wang • 2025</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-line"></div>
+        <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span></p>
+        <p class="footer-year">&copy; 2026 All Rights Reserved</p>
     </footer>
 
     <script>
-        // Mobile menu toggle
-        document.addEventListener("DOMContentLoaded", function () {
-            const menu = document.getElementById("mobile-menu");
-            const navList = document.querySelector(".nav-list");
+    document.addEventListener("DOMContentLoaded", function () {
 
-            menu.addEventListener("click", function () {
-                navList.classList.toggle("active");
-                menu.classList.toggle("active");
+        // ===== Mobile menu =====
+        const menuBtn = document.getElementById("mobile-menu");
+        const navList = document.querySelector(".nav-list");
+        menuBtn.addEventListener("click", () => navList.classList.toggle("active"));
+
+        // ===== Progress bar =====
+        const bar = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const d = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = d > 0 ? ((window.scrollY / d) * 100) + '%' : '0%';
+        });
+
+        // ===== Scroll cue fade =====
+        const cue = document.querySelector('.scroll-cue');
+        window.addEventListener('scroll', () => {
+            if (cue) cue.style.opacity = window.scrollY > 100 ? '0' : '1';
+        });
+
+        // ===== Cursor ring =====
+        const ring = document.getElementById('cursorRing');
+        document.addEventListener('mousemove', e => {
+            ring.style.left = e.clientX + 'px';
+            ring.style.top = e.clientY + 'px';
+        });
+        function addHoverRing(selector) {
+            document.querySelectorAll(selector).forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
             });
+        }
+        addHoverRing('a, button, .proj-card, .proj-tab');
 
-            // Interactive gradient follows mouse
-            const bgGradient = document.querySelector('.bg-gradient');
-            document.addEventListener('mousemove', (e) => {
-                const x = e.clientX / window.innerWidth;
-                const y = e.clientY / window.innerHeight;
-                bgGradient.style.background = `
-                    radial-gradient(circle at ${x * 100}% ${y * 100}%, 
-                    rgba(255, 182, 203, 0.4) 0%, 
-                    transparent 50%),
-                    radial-gradient(circle at ${100 - x * 100}% ${100 - y * 100}%, 
-                    rgba(135, 206, 250, 0.4) 0%, 
-                    transparent 50%),
-                    linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)
-                `;
+        // ===== Aurora scroll parallax =====
+        const orbs = document.querySelectorAll('.aurora-orb');
+        const parallaxFactors = [0.14, -0.09, 0.07, -0.11];
+        window.addEventListener('scroll', () => {
+            const sy = window.scrollY;
+            orbs.forEach((orb, i) => {
+                orb.style.transform = `translateY(${sy * parallaxFactors[i]}px)`;
             });
+        }, { passive: true });
 
-            // Parallax floating shapes
-            document.addEventListener('mousemove', (e) => {
-                const shapes = document.querySelectorAll('.shape');
-                const x = e.clientX / window.innerWidth - 0.5;
-                const y = e.clientY / window.innerHeight - 0.5;
-                
-                shapes.forEach((shape, index) => {
-                    const speed = (index + 1) * 20;
-                    shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+        // ===== Course project data =====
+        const projects = [
+            {
+                num: '01', year: 'Fall 2025', title: 'Typographic System',
+                desc: 'Explored grid-based typographic layouts and hierarchies through systematic design — understanding how type guides attention, creates rhythm, and communicates mood.',
+                tags: ['Typography', 'Grid Systems', 'Visual Hierarchy'],
+                link: { href: 'type.html', label: 'View Project' }
+            },
+            {
+                num: '02', year: 'Fall 2025', title: 'Prototyping with Code',
+                desc: 'Bridging design and development through hands-on coding prototypes and interactive experiments. Using the browser itself as a design tool.',
+                tags: ['HTML/CSS', 'JavaScript', 'Interaction Design'],
+                link: { href: 'prototype.html', label: 'View Project' }
+            },
+            {
+                num: '03', year: 'Fall 2025', title: 'Designing Interactive Experiences',
+                desc: 'A deep dive into crafting engaging digital experiences from concept to code — exploring what makes a digital moment feel alive and worth returning to.',
+                tags: ['UX Design', 'Prototyping', 'User Research'],
+                link: { href: '1250page.html', label: 'View Project' }
+            },
+            {
+                num: '04', year: 'Spring 2024', title: 'Lyric Video',
+                desc: 'Created a lyric video focused on conveying emotional depth through visual storytelling. My first experience with Adobe After Effects — learning motion design from scratch.',
+                tags: ['After Effects', 'Motion Design', 'Storytelling'],
+                video: './assets/final.mp4', videoLabel: 'View Preview'
+            },
+            {
+                num: '05', year: 'Spring 2024', title: 'Visual Representation Drawings',
+                desc: 'Explored compelling visual compositions using a limited set of tools — focusing on fundamental design building blocks like shape, contrast, balance, and texture.',
+                tags: ['Visual Design', 'Composition', 'Drawing'],
+                image: './assets/element.JPG', imageLabel: 'View Image'
+            },
+            {
+                num: '06', year: '2023', title: 'Library Notification App',
+                desc: 'Collaborated with the school library to build an automatic email notification system reminding students to return borrowed books on time.',
+                tags: ['App Development', 'Automation', 'Email'],
+                video: './assets/library.MOV', videoLabel: 'View Demo'
+            }
+        ];
+
+        // Render tab list
+        const tabsContainer = document.getElementById('browserTabs');
+        projects.forEach((p, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'proj-tab' + (i === 0 ? ' active' : '');
+            btn.dataset.idx = i;
+            btn.innerHTML = `
+                <span class="tab-num">${p.num}</span>
+                <div class="tab-info">
+                    <span class="tab-title">${p.title}</span>
+                    <span class="tab-year">${p.year}</span>
+                </div>
+                <span class="tab-arr">&#8594;</span>
+            `;
+            tabsContainer.appendChild(btn);
+        });
+
+        // Render panel
+        function renderPanel(idx) {
+            const p = projects[idx];
+            const panel = document.getElementById('browserPanel');
+
+            let actionHTML = '';
+            if (p.link) {
+                actionHTML = `<a href="${p.link.href}" target="_blank" class="panel-open-btn">${p.link.label} <span>&#8599;</span></a>`;
+            } else if (p.video) {
+                actionHTML = `
+                    <button class="media-toggle" data-media-id="panel-media-reveal" data-orig-label="${p.videoLabel}">
+                        <span class="toggle-icon">+</span> ${p.videoLabel}
+                    </button>
+                    <div class="media-reveal" id="panel-media-reveal">
+                        <video controls preload="metadata"><source src="${p.video}" type="video/mp4"></video>
+                    </div>`;
+            } else if (p.image) {
+                actionHTML = `
+                    <button class="media-toggle" data-media-id="panel-media-reveal" data-orig-label="${p.imageLabel}">
+                        <span class="toggle-icon">+</span> ${p.imageLabel}
+                    </button>
+                    <div class="media-reveal" id="panel-media-reveal">
+                        <img src="${p.image}" alt="${p.title}">
+                    </div>`;
+            }
+
+            const tagsHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+
+            panel.innerHTML = `
+                <div class="panel-inner">
+                    <div class="panel-header">
+                        <span class="panel-num">${p.num}</span>
+                        <span class="panel-year">${p.year}</span>
+                    </div>
+                    <h3 class="panel-title">${p.title}</h3>
+                    <p class="panel-desc">${p.desc}</p>
+                    <div class="tech-tags">${tagsHTML}</div>
+                    <div class="panel-action">${actionHTML}</div>
+                </div>
+            `;
+
+            // Bind media toggle inside panel
+            panel.querySelectorAll('.media-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.dataset.mediaId);
+                    const isOpen = target.classList.contains('open');
+                    target.classList.toggle('open');
+                    btn.classList.toggle('open');
+                    btn.innerHTML = isOpen
+                        ? `<span class="toggle-icon">+</span> ${btn.dataset.origLabel}`
+                        : `<span class="toggle-icon">&times;</span> Close`;
                 });
             });
 
-            // Horizontal scroll with mouse wheel
-            const scrollWrapper = document.querySelector('.horizontal-scroll');
-            if (scrollWrapper) {
-                scrollWrapper.addEventListener('wheel', (e) => {
-                    if (e.deltaY !== 0) {
-                        e.preventDefault();
-                        scrollWrapper.scrollLeft += e.deltaY;
-                    }
-                }, { passive: false });
-            }
+            // Extend cursor ring to new links/buttons
+            panel.querySelectorAll('a, button').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+            });
+        }
+
+        renderPanel(0);
+
+        // Tab click handler
+        tabsContainer.addEventListener('click', e => {
+            const tab = e.target.closest('.proj-tab');
+            if (!tab) return;
+            document.querySelectorAll('.proj-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            renderPanel(parseInt(tab.dataset.idx));
         });
+
+        // ===== Scroll reveal =====
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal-meta, .reveal-browser, .reveal-card').forEach(el => obs.observe(el));
+
+        // ===== 3D card tilt =====
+        document.querySelectorAll('.proj-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-8px)`;
+                card.style.transition = 'box-shadow 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.transition = 'transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s ease, opacity 0.6s ease';
+            });
+        });
+
+        // ===== MUDLE bars randomized animation =====
+        const mudleSpans = document.querySelectorAll('#mudleBars span');
+        if (mudleSpans.length) {
+            setInterval(() => {
+                mudleSpans.forEach(s => {
+                    s.style.height = (12 + Math.random() * 52) + 'px';
+                });
+            }, 380);
+        }
+
+    });
     </script>
 </body>
 
