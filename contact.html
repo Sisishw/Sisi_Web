@@ -9,11 +9,14 @@
 </head>
 
 <body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-cross" id="cursorCross"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
     <canvas id="contactCanvas"></canvas>
 
     <header>
         <nav class="navbar">
-            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <div class="menu-toggle" id="mobile-menu">&#9776;</div>
             <ul class="nav-list">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="education.html">Education</a></li>
@@ -23,228 +26,567 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
-    </header>
 
-    <main>
-        <div class="contact-card">
-            <h2>Contact Information</h2>
-            <div class="info">
-                <p>📧 Email: <a href="mailto:shuhanwangsisi@gmail.com">shuhanwangsisi@gmail.com</a></p>
-                <p>💼 Resume: <a
-                        href="https://drive.google.com/file/d/1BE1S0GnHe8gi7QuQlQkSdOU61F_WF9zy/view?usp=sharing"
-                        target="_blank">Resume Link</a>
-                </p>
-                <p>📖 Portfolio: <a
-                        href="https://drive.google.com/file/d/1Kwtv63Mu_xjbRfqgCyiX_z9XhobhFirA/view?usp=sharing"
-                        target="_blank">Portfolio Link</a></p>
-                <p>📍 Location: Boston, MA</p>
+        <div class="hero-section">
+            <h1 class="hero-title">LET'S CONNECT</h1>
+            <div class="typewriter-line">
+                <span id="typewriter"></span><span class="cursor"></span>
+            </div>
+            <div class="scroll-indicator" onclick="document.querySelector('.contact-info-section').scrollIntoView({behavior:'smooth'})">
+                <span>&darr;</span>
             </div>
         </div>
+    </header>
 
-        <form class="contact-form" id="contactForm">
-            <h2>Send a Message</h2>
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" rows="5" placeholder="Your Message..." required></textarea>
-            <button type="submit" id="submitBtn">Send</button>
+    <!-- ===== Contact Info ===== -->
+    <section class="contact-info-section">
+        <div class="fade-in-element">
+            <div class="section-header">
+                <p class="section-label">Reach Out</p>
+                <h2 class="section-title">Contact Information</h2>
+            </div>
+            <div class="info-row">
+                <div class="info-tile clickable" data-delay="0" data-href="mailto:shuhanwangsisi@gmail.com">
+                    <a class="tile-link-overlay" href="mailto:shuhanwangsisi@gmail.com"></a>
+                    <div class="tile-line"></div>
+                    <p class="tile-label">Email</p>
+                    <p class="tile-value">shuhanwangsisi@gmail.com</p>
+                </div>
+                <div class="info-tile clickable" data-delay="100" data-href="https://drive.google.com/file/d/1BE1S0GnHe8gi7QuQlQkSdOU61F_WF9zy/view?usp=sharing">
+                    <a class="tile-link-overlay" href="https://drive.google.com/file/d/1BE1S0GnHe8gi7QuQlQkSdOU61F_WF9zy/view?usp=sharing" target="_blank"></a>
+                    <div class="tile-line"></div>
+                    <p class="tile-label">Resume</p>
+                    <p class="tile-value">View Resume</p>
+                </div>
+                <div class="info-tile clickable" data-delay="200" data-href="https://drive.google.com/file/d/1Kwtv63Mu_xjbRfqgCyiX_z9XhobhFirA/view?usp=sharing">
+                    <a class="tile-link-overlay" href="https://drive.google.com/file/d/1Kwtv63Mu_xjbRfqgCyiX_z9XhobhFirA/view?usp=sharing" target="_blank"></a>
+                    <div class="tile-line"></div>
+                    <p class="tile-label">Portfolio</p>
+                    <p class="tile-value">View Portfolio</p>
+                </div>
+                <div class="info-tile" data-delay="300">
+                    <div class="tile-line"></div>
+                    <p class="tile-label">Location</p>
+                    <p class="tile-value">Boston, MA</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <div id="responseMessage" class="response-message"></div>
-        </form>
-    </main>
+    <!-- ===== Message Builder ===== -->
+    <section class="message-builder-section">
+        <div class="builder-container">
+            <div class="builder-wrapper fade-in-element">
+                <div class="corner-accent tl"></div>
+                <div class="corner-accent tr"></div>
+                <div class="corner-accent bl"></div>
+                <div class="corner-accent br"></div>
+
+                <div class="builder-top">
+                    <div class="section-header">
+                        <p class="section-label">Get in Touch</p>
+                        <h2 class="section-title">Build Your Message</h2>
+                    </div>
+                    <p class="builder-hint">Drag or click topics, then compose</p>
+                </div>
+
+                <div class="builder-layout">
+                    <div class="topic-pool" id="topicPool">
+                        <h4>Topics</h4>
+                        <div class="topic-chip" draggable="true" data-topic="Job Opportunity">Job Opportunity</div>
+                        <div class="topic-chip" draggable="true" data-topic="Freelance Project">Freelance Project</div>
+                        <div class="topic-chip" draggable="true" data-topic="Collaboration">Collaboration</div>
+                        <div class="topic-chip" draggable="true" data-topic="Portfolio Feedback">Portfolio Feedback</div>
+                        <div class="topic-chip" draggable="true" data-topic="Networking">Networking</div>
+                        <div class="topic-chip" draggable="true" data-topic="Coffee Chat">Coffee Chat</div>
+                        <div class="topic-chip" draggable="true" data-topic="Just Saying Hi">Just Saying Hi</div>
+                        <div class="topic-chip" draggable="true" data-topic="Other">Other</div>
+                    </div>
+                    <div class="message-compose">
+                        <h4>Compose</h4>
+                        <div class="drop-zone" id="dropZone">
+                            <span class="placeholder-text">Drop topics here...</span>
+                        </div>
+                        <div class="compose-fields">
+                            <input type="text" id="builderName" placeholder="Your Name">
+                            <input type="email" id="builderEmail" placeholder="Your Email">
+                        </div>
+                        <textarea id="builderMessage" placeholder="Tell me more..."></textarea>
+                        <button class="send-builder-btn" id="sendBuilderBtn">Send Message</button>
+                        <div id="builderResponse" class="response-message"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <div class="footer-line"></div>
+        <p>Designed & Developed by <span class="footer-name">Sisi Wang</span></p>
+        <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+    </footer>
+
+    <!-- ===== Fun Fact Widget ===== -->
+    <div class="funfact-widget" id="funfactWidget">
+        <button class="funfact-toggle" id="funfactToggle">
+            ?
+            <span class="btn-label">Fun Facts About Sisi</span>
+        </button>
+        <div class="funfact-panel">
+            <div class="funfact-inner">
+                <div class="dice-area">
+                    <div class="dice" id="dice">?</div>
+                </div>
+                <p class="dice-label">Roll for a fun fact</p>
+                <div class="fact-display">
+                    <p id="funfactText" class="fact-placeholder">Hit roll to discover something about Sisi</p>
+                </div>
+                <button class="roll-btn" id="rollBtn">Roll</button>
+            </div>
+        </div>
+    </div>
 
     <script>
-        // Mobile menu toggle
         document.addEventListener("DOMContentLoaded", function () {
-            const menu = document.getElementById("mobile-menu");
-            const navList = document.querySelector(".nav-list");
 
-            menu.addEventListener("click", function () {
-                navList.classList.toggle("active");
-                menu.classList.toggle("active");
+            // ===== CUSTOM CURSOR =====
+            const dot = document.getElementById('cursorDot');
+            const cross = document.getElementById('cursorCross');
+            let cx = -100, cy = -100, rx = -100, ry = -100;
+            let onSection = false;
+
+            document.addEventListener('mousemove', (e) => {
+                cx = e.clientX;
+                cy = e.clientY;
             });
 
-            // ===== RIPPLE CIRCLES ANIMATION =====
+            function animateCursor() {
+                dot.style.left = cx + 'px';
+                dot.style.top = cy + 'px';
+                rx += (cx - rx) * 0.1;
+                ry += (cy - ry) * 0.1;
+                cross.style.left = rx + 'px';
+                cross.style.top = ry + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // Hover expand on interactive elements
+            document.querySelectorAll('a, button, .topic-chip, input, textarea, .tile-link-overlay').forEach(el => {
+                el.addEventListener('mouseenter', () => cross.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cross.classList.remove('hover'));
+            });
+
+            // Switch to big dot on content sections, crosshair on background
+            const sectionEls = document.querySelectorAll('.contact-info-section, .message-builder-section, .builder-wrapper, .info-tile, .funfact-panel');
+            sectionEls.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    dot.classList.add('on-section');
+                    cross.classList.add('on-section');
+                });
+                el.addEventListener('mouseleave', () => {
+                    dot.classList.remove('on-section');
+                    cross.classList.remove('on-section');
+                });
+            });
+
+            // ===== SCROLL PROGRESS =====
+            const progressBar = document.getElementById('scrollProgress');
+            window.addEventListener('scroll', () => {
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docH > 0 ? Math.min(window.scrollY / docH, 1) : 0;
+                progressBar.style.width = (progress * 100) + '%';
+            });
+
+            // ===== SCROLL BACKGROUND COLOR =====
+            const bgColors = [
+                { r: 248, g: 244, b: 241 }, // #f8f4f1 warm white
+                { r: 243, g: 239, b: 245 }, // light lavender
+                { r: 237, g: 243, b: 248 }, // light blue
+                { r: 245, g: 240, b: 242 }, // blush
+                { r: 240, g: 245, b: 243 }, // mint
+            ];
+
+            function lerpC(a, b, t) {
+                return { r: Math.round(a.r + (b.r - a.r) * t), g: Math.round(a.g + (b.g - a.g) * t), b: Math.round(a.b + (b.b - a.b) * t) };
+            }
+
+            window.addEventListener('scroll', () => {
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                const p = docH > 0 ? Math.min(window.scrollY / docH, 1) : 0;
+                const seg = 1 / (bgColors.length - 1);
+                const i = Math.min(Math.floor(p / seg), bgColors.length - 2);
+                const t = (p - i * seg) / seg;
+                const c = lerpC(bgColors[i], bgColors[i + 1], t);
+                document.body.style.backgroundColor = 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')';
+            });
+
+            // ===== SCROLL INDICATOR FADE =====
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            window.addEventListener('scroll', () => {
+                scrollIndicator.style.opacity = window.scrollY > 100 ? '0' : '1';
+            });
+
+            // ===== PARALLAX HERO =====
+            const heroTitle = document.querySelector('.hero-title');
+            window.addEventListener('scroll', () => {
+                const s = window.scrollY;
+                heroTitle.style.transform = 'translateY(' + (s * 0.4) + 'px)';
+                heroTitle.style.opacity = 1 - (s / 500);
+            });
+
+            // ===== MOBILE MENU =====
+            document.getElementById('mobile-menu').addEventListener('click', () => {
+                document.querySelector('.nav-list').classList.toggle('active');
+            });
+
+            // ===== FADE-IN OBSERVER =====
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.fade-in-element').forEach(el => obs.observe(el));
+
+            // ===== STAGGERED TILE REVEAL =====
+            const tileObs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.delay) || 0);
+                    }
+                });
+            }, { threshold: 0.2 });
+            document.querySelectorAll('.info-tile').forEach(el => tileObs.observe(el));
+
+            // ===== BUILDER REVEAL =====
+            const bObs = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.topic-pool, .message-compose').forEach(el => bObs.observe(el));
+
+            // ===== MAGNETIC TILT ON TILES =====
+            document.querySelectorAll('.info-tile').forEach(tile => {
+                tile.addEventListener('mousemove', (e) => {
+                    const rect = tile.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    tile.style.transform = 'perspective(600px) rotateX(' + (-(y / rect.height) * 6) + 'deg) rotateY(' + ((x / rect.width) * 6) + 'deg) translateY(-4px)';
+                });
+                tile.addEventListener('mouseleave', () => {
+                    tile.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
+                });
+            });
+
+            // ===== INTERACTIVE BACKGROUND: Morphing Mesh =====
+            // A grid of points connected by lines that breathe and
+            // warp around the cursor — organic, living mesh
             const canvas = document.getElementById('contactCanvas');
             const ctx = canvas.getContext('2d');
-            
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
 
-            window.addEventListener('resize', () => {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            });
+            let cw, ch, cols, rows;
+            const SPACING = 50;
+            const MOUSE_R = 160;
+            let points = [];
+            let time = 0;
 
-            const ripples = [];
+            function initMesh() {
+                cw = canvas.width = window.innerWidth;
+                ch = canvas.height = window.innerHeight;
+                cols = Math.ceil(cw / SPACING) + 2;
+                rows = Math.ceil(ch / SPACING) + 2;
+                points = [];
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        points.push({
+                            ox: c * SPACING - SPACING / 2,
+                            oy: r * SPACING - SPACING / 2,
+                            x: c * SPACING - SPACING / 2,
+                            y: r * SPACING - SPACING / 2,
+                            col: c,
+                            row: r,
+                        });
+                    }
+                }
+            }
+            initMesh();
+            window.addEventListener('resize', initMesh);
 
-            // Ripple class
-            class Ripple {
-                constructor(x, y) {
-                    this.x = x;
-                    this.y = y;
-                    this.radius = 0;
-                    this.maxRadius = Math.random() * 100 + 150;
-                    this.speed = Math.random() * 2 + 1;
-                    this.opacity = 1;
-                    this.colors = [
-                        'rgba(255, 182, 193,', // Light pink
-                        'rgba(173, 216, 230,', // Light blue
-                        'rgba(255, 255, 255,', // White
-                        'rgba(221, 160, 221,'  // Plum
-                    ];
-                    this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+            function animateCanvas() {
+                ctx.clearRect(0, 0, cw, ch);
+                time += 0.008;
+
+                // Update points
+                for (let i = 0; i < points.length; i++) {
+                    const p = points[i];
+
+                    // Ambient breathing
+                    const breathX = Math.sin(time + p.ox * 0.01 + p.oy * 0.008) * 3;
+                    const breathY = Math.cos(time * 0.9 + p.oy * 0.01 + p.ox * 0.006) * 3;
+
+                    // Mouse warp
+                    const dx = cx - p.ox;
+                    const dy = cy - p.oy;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    let warpX = 0, warpY = 0;
+
+                    if (dist < MOUSE_R && dist > 0) {
+                        const force = (MOUSE_R - dist) / MOUSE_R;
+                        const angle = Math.atan2(dy, dx);
+                        // Pull toward cursor slightly
+                        warpX = Math.cos(angle) * force * 20;
+                        warpY = Math.sin(angle) * force * 20;
+                    }
+
+                    p.x += ((p.ox + breathX + warpX) - p.x) * 0.08;
+                    p.y += ((p.oy + breathY + warpY) - p.y) * 0.08;
                 }
 
-                update() {
-                    this.radius += this.speed;
-                    this.opacity = 1 - (this.radius / this.maxRadius);
-                }
+                // Draw lines
+                for (let i = 0; i < points.length; i++) {
+                    const p = points[i];
+                    const c = p.col;
+                    const r = p.row;
 
-                draw() {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                    ctx.strokeStyle = this.color + this.opacity + ')';
-                    ctx.lineWidth = 3;
-                    ctx.stroke();
+                    // Distance to mouse for alpha
+                    const dm = Math.sqrt((cx - p.x) * (cx - p.x) + (cy - p.y) * (cy - p.y));
+                    const nearMouse = dm < MOUSE_R;
+                    const baseAlpha = nearMouse ? 0.06 + ((MOUSE_R - dm) / MOUSE_R) * 0.12 : 0.04;
 
-                    // Inner ripple
-                    if (this.radius > 20) {
+                    // Right neighbor
+                    if (c < cols - 1) {
+                        const right = points[i + 1];
                         ctx.beginPath();
-                        ctx.arc(this.x, this.y, this.radius - 20, 0, Math.PI * 2);
-                        ctx.strokeStyle = this.color + (this.opacity * 0.5) + ')';
-                        ctx.lineWidth = 2;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(right.x, right.y);
+                        if (nearMouse) {
+                            const pinkAmt = (MOUSE_R - dm) / MOUSE_R;
+                            const rr = Math.round(78 + (255 - 78) * pinkAmt * 0.5);
+                            const gg = Math.round(139 + (153 - 139) * pinkAmt * 0.5);
+                            const bb = Math.round(196 + (190 - 196) * pinkAmt * 0.5);
+                            ctx.strokeStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + baseAlpha + ')';
+                        } else {
+                            ctx.strokeStyle = 'rgba(78, 139, 196, ' + baseAlpha + ')';
+                        }
+                        ctx.lineWidth = 0.6;
                         ctx.stroke();
                     }
-                }
 
-                isDead() {
-                    return this.radius >= this.maxRadius;
-                }
-            }
+                    // Bottom neighbor
+                    if (r < rows - 1) {
+                        const bottom = points[i + cols];
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(bottom.x, bottom.y);
+                        if (nearMouse) {
+                            const pinkAmt = (MOUSE_R - dm) / MOUSE_R;
+                            const rr = Math.round(78 + (255 - 78) * pinkAmt * 0.5);
+                            const gg = Math.round(139 + (153 - 139) * pinkAmt * 0.5);
+                            const bb = Math.round(196 + (190 - 196) * pinkAmt * 0.5);
+                            ctx.strokeStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + baseAlpha + ')';
+                        } else {
+                            ctx.strokeStyle = 'rgba(78, 139, 196, ' + baseAlpha + ')';
+                        }
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
 
-            // Create ripples automatically
-            function createAutoRipple() {
-                const x = Math.random() * canvas.width;
-                const y = Math.random() * canvas.height;
-                ripples.push(new Ripple(x, y));
-            }
-
-            // Create ripples every 800ms
-            setInterval(createAutoRipple, 800);
-
-            // Create ripple on click
-            canvas.addEventListener('click', (e) => {
-                ripples.push(new Ripple(e.clientX, e.clientY));
-            });
-
-            // Animation loop
-            function animate() {
-                ctx.fillStyle = 'rgba(78, 151, 226, 0.1)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                for (let i = ripples.length - 1; i >= 0; i--) {
-                    ripples[i].update();
-                    ripples[i].draw();
-
-                    if (ripples[i].isDead()) {
-                        ripples.splice(i, 1);
+                    // Draw vertex dot near cursor
+                    if (nearMouse) {
+                        const f = (MOUSE_R - dm) / MOUSE_R;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 1 + f * 2.5, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(255, 153, 190, ' + (f * 0.35) + ')';
+                        ctx.fill();
                     }
                 }
 
-                requestAnimationFrame(animate);
+                requestAnimationFrame(animateCanvas);
             }
+            animateCanvas();
 
-            animate();
-        });
+            // ===== TYPEWRITER =====
+            const prompts = [
+                "Why are you reaching out today?",
+                "Let's keep in touch.",
+                "Got a project in mind?",
+                "Let's create something together.",
+                "Ready to collaborate?",
+                "What brings you here today?",
+                "Looking for a designer?",
+                "Let's start a conversation."
+            ];
 
-        // Form submission
-        const SCRIPT_URL =
-            'https://script.google.com/macros/s/AKfycby-v1B2iXJBbNdhnW3luyFuLWygphiaszn1LyyiCzwvW46qxysiIcTgS0vo64dJY048/exec';
+            const typeEl = document.getElementById('typewriter');
+            let promptIdx = Math.floor(Math.random() * prompts.length);
+            let charIdx = 0;
+            let isDeleting = false;
+            let typeSpeed = 80;
 
-        document.getElementById('contactForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const form = e.target;
-            const submitBtn = document.getElementById('submitBtn');
-            const responseMessage = document.getElementById('responseMessage');
-
-            const formData = new FormData(form);
-            const data = {
-                name: formData.get('name').trim(),
-                email: formData.get('email').trim(),
-                message: formData.get('message').trim()
-            };
-
-            // Validation
-            if (!data.name || !data.email || !data.message) {
-                showMessage('Please fill in all fields.', 'error');
-                return;
-            }
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(data.email)) {
-                showMessage('Please enter a valid email address.', 'error');
-                return;
-            }
-
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-            hideMessage();
-
-            try {
-                const response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    body: new URLSearchParams(data)
-                });
-
-                if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
-
-                const result = await response.json();
-
-                if (result.status === 'success') {
-                    showMessage('Thank you! Your message has been sent successfully. I\'ll get back to you soon!', 'success');
-                    form.reset();
-
-                    // Auto-hide success message after 5 seconds
-                    setTimeout(() => {
-                        hideMessage();
-                    }, 5000);
+            function typewrite() {
+                const current = prompts[promptIdx];
+                if (!isDeleting) {
+                    typeEl.textContent = current.substring(0, charIdx + 1);
+                    charIdx++;
+                    if (charIdx === current.length) { isDeleting = true; typeSpeed = 2200; }
+                    else { typeSpeed = 55 + Math.random() * 35; }
                 } else {
-                    showMessage('Failed to send message. Please try again or contact me directly.', 'error');
+                    typeEl.textContent = current.substring(0, charIdx - 1);
+                    charIdx--;
+                    if (charIdx === 0) { isDeleting = false; promptIdx = (promptIdx + 1) % prompts.length; typeSpeed = 500; }
+                    else { typeSpeed = 25; }
                 }
-            } catch (err) {
-                showMessage('Network error: Please check your connection and try again.', 'error');
-                console.error('Error details:', err);
-            } finally {
-                submitBtn.textContent = 'Send';
-                submitBtn.disabled = false;
+                setTimeout(typewrite, typeSpeed);
             }
+            typewrite();
+
+            // ===== DRAG & DROP =====
+            const dropZone = document.getElementById('dropZone');
+            const selectedTopics = [];
+
+            document.querySelectorAll('.topic-chip').forEach(chip => {
+                chip.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', chip.dataset.topic); chip.style.opacity = '0.4'; });
+                chip.addEventListener('dragend', () => { chip.style.opacity = '1'; });
+                chip.addEventListener('click', () => { addTopic(chip.dataset.topic); });
+            });
+
+            dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+            dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('drag-over'); });
+            dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('drag-over'); addTopic(e.dataTransfer.getData('text/plain')); });
+
+            function addTopic(topic) {
+                if (selectedTopics.includes(topic)) return;
+                selectedTopics.push(topic);
+                updateDropZone();
+            }
+
+            function removeTopic(topic) {
+                const idx = selectedTopics.indexOf(topic);
+                if (idx > -1) selectedTopics.splice(idx, 1);
+                updateDropZone();
+            }
+
+            function updateDropZone() {
+                const ph = dropZone.querySelector('.placeholder-text');
+                if (ph) ph.style.display = selectedTopics.length ? 'none' : 'block';
+                dropZone.querySelectorAll('.dropped-chip').forEach(c => c.remove());
+                selectedTopics.forEach(topic => {
+                    const chip = document.createElement('div');
+                    chip.className = 'dropped-chip';
+                    chip.innerHTML = topic + ' <span class="remove-chip">&times;</span>';
+                    chip.querySelector('.remove-chip').addEventListener('click', () => removeTopic(topic));
+                    dropZone.appendChild(chip);
+                });
+            }
+
+            // ===== BUILDER SEND =====
+            const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-v1B2iXJBbNdhnW3luyFuLWygphiaszn1LyyiCzwvW46qxysiIcTgS0vo64dJY048/exec';
+
+            document.getElementById('sendBuilderBtn').addEventListener('click', async () => {
+                const name = document.getElementById('builderName').value.trim();
+                const email = document.getElementById('builderEmail').value.trim();
+                const msg = document.getElementById('builderMessage').value.trim();
+                const btn = document.getElementById('sendBuilderBtn');
+
+                if (!name || !email) { showBuilderMsg('Please enter your name and email.', 'error'); return; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showBuilderMsg('Please enter a valid email.', 'error'); return; }
+                if (selectedTopics.length === 0 && !msg) { showBuilderMsg('Please select a topic or add a message.', 'error'); return; }
+
+                btn.textContent = 'Sending...';
+                btn.disabled = true;
+
+                try {
+                    const response = await fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams({ name: name, email: email, message: '[Topics: ' + selectedTopics.join(', ') + '] ' + msg }) });
+                    if (!response.ok) throw new Error('HTTP error');
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        showBuilderMsg('Sent. I will get back to you soon.', 'success');
+                        selectedTopics.length = 0; updateDropZone();
+                        document.getElementById('builderMessage').value = '';
+                        document.getElementById('builderName').value = '';
+                        document.getElementById('builderEmail').value = '';
+                    } else { showBuilderMsg('Failed to send. Please try again.', 'error'); }
+                } catch (err) { showBuilderMsg('Network error. Please try again.', 'error'); }
+                finally { btn.textContent = 'Send Message'; btn.disabled = false; }
+            });
+
+            function showBuilderMsg(msg, type) {
+                const el = document.getElementById('builderResponse');
+                el.textContent = msg;
+                el.className = 'response-message ' + type;
+                el.style.display = 'block';
+                setTimeout(() => el.classList.add('show'), 10);
+                if (type === 'success') setTimeout(() => { el.classList.remove('show'); setTimeout(() => { el.style.display = 'none'; }, 400); }, 4000);
+            }
+
+            // ===== FUN FACT WIDGET — DICE ROLL =====
+            const funFacts = [
+                "Sisi can spend hours perfecting a single pixel alignment.",
+                "Her favorite design tool is Figma — she practically lives there.",
+                "She believes good design is invisible: you notice it when it's missing.",
+                "She once redesigned her own birthday card five times before sending it.",
+                "Her design philosophy: less is more, but make it memorable.",
+                "She draws inspiration from architecture, nature, and late-night walks.",
+                "Sisi has a secret talent for mood boards that spark joy.",
+                "She always keeps a sketchbook on hand, even at coffee shops.",
+                "Sisi is a Computer Science and Design student at Northeastern University.",
+                "She is based in Boston and open to both local and remote work."
+            ];
+
+            const widget = document.getElementById('funfactWidget');
+            const dice = document.getElementById('dice');
+            const factText = document.getElementById('funfactText');
+            const rollBtn = document.getElementById('rollBtn');
+            let isRolling = false;
+
+            document.getElementById('funfactToggle').addEventListener('click', (e) => {
+                e.stopPropagation();
+                widget.classList.toggle('open');
+            });
+
+            rollBtn.addEventListener('click', () => {
+                if (isRolling) return;
+                isRolling = true;
+                rollBtn.disabled = true;
+
+                // Hide current fact
+                factText.classList.add('hidden');
+
+                // Dice rolling animation — cycle through random numbers
+                let rollCount = 0;
+                const totalRolls = 12;
+                const rollInterval = setInterval(() => {
+                    dice.textContent = Math.floor(Math.random() * funFacts.length) + 1;
+                    rollCount++;
+                    if (rollCount >= totalRolls) {
+                        clearInterval(rollInterval);
+
+                        // Pick final random fact
+                        const picked = Math.floor(Math.random() * funFacts.length);
+                        dice.textContent = picked + 1;
+
+                        // Trigger the spin animation
+                        dice.classList.remove('rolling');
+                        void dice.offsetWidth; // force reflow
+                        dice.classList.add('rolling');
+
+                        // Show fact after animation
+                        setTimeout(() => {
+                            factText.classList.remove('fact-placeholder');
+                            factText.textContent = funFacts[picked];
+                            factText.classList.remove('hidden');
+                            isRolling = false;
+                            rollBtn.disabled = false;
+                        }, 650);
+                    }
+                }, 60);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!widget.contains(e.target) && widget.classList.contains('open')) {
+                    widget.classList.remove('open');
+                }
+            });
         });
-
-        function showMessage(msg, type) {
-            const responseMessage = document.getElementById('responseMessage');
-            responseMessage.textContent = msg;
-            responseMessage.className = `response-message ${type}`;
-            responseMessage.style.display = 'block';
-
-            // Trigger the animation
-            setTimeout(() => {
-                responseMessage.classList.add('show');
-            }, 10);
-        }
-
-        function hideMessage() {
-            const responseMessage = document.getElementById('responseMessage');
-            responseMessage.classList.remove('show');
-
-            // Clear the message after animation completes
-            setTimeout(() => {
-                responseMessage.textContent = '';
-                responseMessage.className = 'response-message';
-                responseMessage.style.display = 'none';
-            }, 400);
-        }
     </script>
-
 </body>
 
 </html>
