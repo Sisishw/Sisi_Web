@@ -698,7 +698,13 @@ body {
   }
 
   .card-visual {
-    height: 200px;
+    height: auto;
+  }
+
+  .card-img-wrap img {
+    object-fit: contain;
+    height: auto;
+    max-height: 280px;
   }
 
   .card-accent {
@@ -745,7 +751,11 @@ body {
   .card-title { font-size: 20px; }
   .card-body { font-size: 13px; }
   .card-number { font-size: 45px; }
-  .card-visual { height: 170px; }
+  .card-visual { height: auto; }
+
+  .card-img-wrap img {
+    max-height: 240px;
+  }
   .card-accent { height: 150px; }
 
   .pq-text { font-size: 20px; }
