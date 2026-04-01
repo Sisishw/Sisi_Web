@@ -18,10 +18,10 @@
       <div class="menu-toggle" id="mobile-menu">&#9776;</div>
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="education.html">Education</a></li>
         <li><a href="experience.html">Experience</a></li>
-        <li><a href="interest.html">Interest</a></li>
         <li><a href="projects.html">Projects</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="interest.html">Interest</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -140,6 +140,12 @@
         <!-- Card 4: Multicultural (NO image — globe/map accent) -->
         <article class="hscroll-card" id="sec-multicultural" data-bg="#D0E0F5">
           <div class="card-inner card-inner--wide">
+            <div class="card-text card-text--full">
+              <span class="card-number">04</span>
+              <span class="card-tag">Global Perspective</span>
+              <h3 class="card-title">Multicultural Education</h3>
+              <p class="card-body">My multicultural education has been shaped by a life lived across borders. Before high school, I lived in China, where I built a strong foundation in language, tradition, and community values. My love for traveling has taken me to nearly 20 different countries, where each journey offered unique learning opportunities. Moving to Thailand for high school introduced me to a truly international environment. Now, continuing my education in the United States, I bring with me a global mindset shaped by these cross-cultural interactions. Diversity is not just something to be appreciated — it's something to be lived, learned from, and woven into the way we connect, create, and grow.</p>
+            </div>
             <!-- Abstract side accent -->
             <div class="card-accent accent-globe">
               <svg viewBox="0 0 300 400" class="accent-svg">
@@ -156,12 +162,6 @@
                 <circle cx="150" cy="270" r="4" fill="#FFC2D9" opacity="0.6"/>
                 <text x="150" y="340" text-anchor="middle" fill="#4E8BC4" font-size="12" font-family="Times New Roman, serif" opacity="0.5">~20 Countries</text>
               </svg>
-            </div>
-            <div class="card-text card-text--full">
-              <span class="card-number">04</span>
-              <span class="card-tag">Global Perspective</span>
-              <h3 class="card-title">Multicultural Education</h3>
-              <p class="card-body">My multicultural education has been shaped by a life lived across borders. Before high school, I lived in China, where I built a strong foundation in language, tradition, and community values. My love for traveling has taken me to nearly 20 different countries, where each journey offered unique learning opportunities. Moving to Thailand for high school introduced me to a truly international environment. Now, continuing my education in the United States, I bring with me a global mindset shaped by these cross-cultural interactions. Diversity is not just something to be appreciated — it's something to be lived, learned from, and woven into the way we connect, create, and grow.</p>
             </div>
           </div>
         </article>
@@ -208,7 +208,7 @@
   <!-- ==================== PULL QUOTE ==================== -->
   <section class="pull-quote" data-bg="#B8D8FC">
     <div class="pq-text reveal-up">
-      Growth happens when you <em>embrace the discomfort</em> — and keep moving forward.
+      - Keep Moving Forward -
     </div>
   </section>
 
@@ -458,6 +458,16 @@
       requestAnimationFrame(drawGrid);
     }
     drawGrid();
+
+    // === Navbar fade on scroll ===
+    (function () {
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        const opacity = Math.max(0, 1 - window.scrollY / 150);
+        navbar.style.opacity = opacity;
+        navbar.style.pointerEvents = opacity < 0.05 ? 'none' : '';
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>

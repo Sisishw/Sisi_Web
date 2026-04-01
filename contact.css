@@ -83,7 +83,7 @@ body {
 
 .cursor-cross.hover::before,
 .cursor-cross.hover::after {
-    background: #FF99BE;
+    background: #96CBFC;
 }
 
 /* Hide crosshair on sections, show bigger dot only */

@@ -10,9 +10,11 @@
 </head>
 
 <body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-cross" id="cursorCross"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
+    <canvas id="projCanvas"></canvas>
     <div class="grain"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
 
     <!-- Aurora background (replaces waveform canvas) -->
     <div class="aurora" id="aurora">
@@ -28,10 +30,10 @@
             <div class="menu-toggle" id="mobile-menu">☰</div>
             <ul class="nav-list">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="education.html">Education</a></li>
                 <li><a href="experience.html">Experience</a></li>
-                <li><a href="interest.html">Interest</a></li>
                 <li><a href="projects.html">Projects</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="interest.html">Interest</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -39,11 +41,12 @@
 
     <!-- Hero -->
     <section class="hero">
-        <h1>My <span class="thin">Projects</span></h1>
-        <p class="hero-sub">A collection of work from courses, personal exploration, and collaboration</p>
-        <div class="scroll-cue">
-            <span>Scroll</span>
-            <div class="scroll-cue-dot"></div>
+        <h1 class="hero-title">Projects</h1>
+        <div class="typewriter-line">
+            <span id="typewriter"></span>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator">
+            <span>&darr;</span>
         </div>
     </section>
 
@@ -54,7 +57,7 @@
         <div class="sec-meta reveal-meta">
             <div class="sec-num">01 — Course Work</div>
             <h2>Learning Through <span class="light">Making</span></h2>
-            <p class="sec-desc">Projects born from classroom challenges. Click any project to explore it.</p>
+            <p class="sec-desc"> Click any project to explore it.</p>
             <div class="sec-accent"></div>
         </div>
 
@@ -166,25 +169,157 @@
             bar.style.width = d > 0 ? ((window.scrollY / d) * 100) + '%' : '0%';
         });
 
-        // ===== Scroll cue fade =====
-        const cue = document.querySelector('.scroll-cue');
-        window.addEventListener('scroll', () => {
-            if (cue) cue.style.opacity = window.scrollY > 100 ? '0' : '1';
+        // ===== Custom Cursor (matches contact page) =====
+        const dot = document.getElementById('cursorDot');
+        const cross = document.getElementById('cursorCross');
+        let cx = -100, cy = -100, rx = -100, ry = -100;
+
+        document.addEventListener('mousemove', (e) => { cx = e.clientX; cy = e.clientY; });
+
+        function animateCursor() {
+            dot.style.left = cx + 'px';
+            dot.style.top = cy + 'px';
+            rx += (cx - rx) * 0.1;
+            ry += (cy - ry) * 0.1;
+            cross.style.left = rx + 'px';
+            cross.style.top = ry + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        document.querySelectorAll('a, button, .proj-tab').forEach(el => {
+            el.addEventListener('mouseenter', () => cross.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cross.classList.remove('hover'));
         });
 
-        // ===== Cursor ring =====
-        const ring = document.getElementById('cursorRing');
-        document.addEventListener('mousemove', e => {
-            ring.style.left = e.clientX + 'px';
-            ring.style.top = e.clientY + 'px';
-        });
-        function addHoverRing(selector) {
-            document.querySelectorAll(selector).forEach(el => {
-                el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-                el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+        const sectionEls = document.querySelectorAll('.proj-section, .browser, .proj-card');
+        sectionEls.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                dot.classList.add('on-section');
+                cross.classList.add('on-section');
             });
+            el.addEventListener('mouseleave', () => {
+                dot.classList.remove('on-section');
+                cross.classList.remove('on-section');
+            });
+        });
+
+        // ===== Morphing Mesh Canvas (matches contact page) =====
+        const projCanvas = document.getElementById('projCanvas');
+        const pctx = projCanvas.getContext('2d');
+
+        let cw, ch, cols, rows;
+        const SPACING = 50;
+        const MOUSE_R = 160;
+        let points = [];
+        let time = 0;
+
+        function initMesh() {
+            cw = projCanvas.width = window.innerWidth;
+            ch = projCanvas.height = window.innerHeight;
+            cols = Math.ceil(cw / SPACING) + 2;
+            rows = Math.ceil(ch / SPACING) + 2;
+            points = [];
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    points.push({
+                        ox: c * SPACING - SPACING / 2,
+                        oy: r * SPACING - SPACING / 2,
+                        x:  c * SPACING - SPACING / 2,
+                        y:  r * SPACING - SPACING / 2,
+                        col: c, row: r,
+                    });
+                }
+            }
         }
-        addHoverRing('a, button, .proj-card, .proj-tab');
+        initMesh();
+        window.addEventListener('resize', initMesh);
+
+        function animateMesh() {
+            pctx.clearRect(0, 0, cw, ch);
+            time += 0.008;
+
+            for (let i = 0; i < points.length; i++) {
+                const p = points[i];
+                const breathX = Math.sin(time + p.ox * 0.01 + p.oy * 0.008) * 3;
+                const breathY = Math.cos(time * 0.9 + p.oy * 0.01 + p.ox * 0.006) * 3;
+                const dx = cx - p.ox, dy = cy - p.oy;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                let warpX = 0, warpY = 0;
+                if (dist < MOUSE_R && dist > 0) {
+                    const force = (MOUSE_R - dist) / MOUSE_R;
+                    const angle = Math.atan2(dy, dx);
+                    warpX = Math.cos(angle) * force * 20;
+                    warpY = Math.sin(angle) * force * 20;
+                }
+                p.x += ((p.ox + breathX + warpX) - p.x) * 0.08;
+                p.y += ((p.oy + breathY + warpY) - p.y) * 0.08;
+            }
+
+            for (let i = 0; i < points.length; i++) {
+                const p = points[i];
+                const dm = Math.sqrt((cx - p.x) * (cx - p.x) + (cy - p.y) * (cy - p.y));
+                const nearMouse = dm < MOUSE_R;
+                const baseAlpha = nearMouse ? 0.06 + ((MOUSE_R - dm) / MOUSE_R) * 0.12 : 0.04;
+
+                function drawLine(other) {
+                    pctx.beginPath();
+                    pctx.moveTo(p.x, p.y);
+                    pctx.lineTo(other.x, other.y);
+                    if (nearMouse) {
+                        const f = (MOUSE_R - dm) / MOUSE_R;
+                        pctx.strokeStyle = 'rgba(255,' + Math.round(153 - f * 30) + ',' + Math.round(190 - f * 40) + ',' + baseAlpha + ')';
+                    } else {
+                        pctx.strokeStyle = 'rgba(220, 170, 185, ' + baseAlpha + ')';
+                    }
+                    pctx.lineWidth = 0.6;
+                    pctx.stroke();
+                }
+
+                if (p.col < cols - 1) drawLine(points[i + 1]);
+                if (p.row < rows - 1) drawLine(points[i + cols]);
+
+                if (nearMouse) {
+                    const f = (MOUSE_R - dm) / MOUSE_R;
+                    pctx.beginPath();
+                    pctx.arc(p.x, p.y, 1 + f * 2.5, 0, Math.PI * 2);
+                    pctx.fillStyle = 'rgba(255, 153, 190, ' + (f * 0.4) + ')';
+                    pctx.fill();
+                }
+            }
+
+            requestAnimationFrame(animateMesh);
+        }
+        animateMesh();
+
+        // ===== Scroll indicator fade =====
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        window.addEventListener('scroll', () => {
+            if (scrollIndicator) scrollIndicator.style.opacity = window.scrollY > 100 ? '0' : '1';
+        });
+
+        // ===== Fade-cycle phrases =====
+        const projectPhrases = [
+            "Building things that matter.",
+            "From concept to creation.",
+            "Interactive & Thoughtful",
+            "Data Visualization",
+            "Curious minds build curious things."
+        ];
+        const typeEl = document.getElementById('typewriter');
+        typeEl.style.transition = 'opacity 0.7s ease';
+        let phraseIdx = 0;
+        typeEl.textContent = projectPhrases[phraseIdx];
+        function cyclePhrases() {
+            typeEl.style.opacity = '0';
+            setTimeout(() => {
+                phraseIdx = (phraseIdx + 1) % projectPhrases.length;
+                typeEl.textContent = projectPhrases[phraseIdx];
+                typeEl.style.opacity = '1';
+                setTimeout(cyclePhrases, 3000);
+            }, 700);
+        }
+        setTimeout(cyclePhrases, 3000);
 
         // ===== Aurora scroll parallax =====
         const orbs = document.querySelectorAll('.aurora-orb');
@@ -357,6 +492,16 @@
         }
 
     });
+
+    // === Navbar fade on scroll ===
+    (function () {
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        const opacity = Math.max(0, 1 - window.scrollY / 150);
+        navbar.style.opacity = opacity;
+        navbar.style.pointerEvents = opacity < 0.05 ? 'none' : '';
+      }, { passive: true });
+    })();
     </script>
 </body>
 

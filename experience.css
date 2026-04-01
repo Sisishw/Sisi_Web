@@ -499,7 +499,7 @@ body {
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #FF99BE;
+  color: #E176C3;
   display: block;
   margin-bottom: 10px;
   font-weight: bold;
@@ -508,14 +508,14 @@ body {
 .intern-title {
   font-size: 40px;
   font-weight: bold;
-  color: #E176C3;
+  color: #FF99BE;
   line-height: 1.2;
 }
 
 .intern-role {
   font-size: 14px;
   letter-spacing: 2px;
-  color: #96CBFC;
+  color: #E176C3;
   margin-top: 10px;
   display: block;
 }

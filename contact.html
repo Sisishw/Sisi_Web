@@ -20,10 +20,10 @@
             <div class="menu-toggle" id="mobile-menu">&#9776;</div>
             <ul class="nav-list">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="education.html">Education</a></li>
                 <li><a href="experience.html">Experience</a></li>
-                <li><a href="interest.html">Interest</a></li>
                 <li><a href="projects.html">Projects</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="interest.html">Interest</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -389,7 +389,7 @@
                         const f = (MOUSE_R - dm) / MOUSE_R;
                         ctx.beginPath();
                         ctx.arc(p.x, p.y, 1 + f * 2.5, 0, Math.PI * 2);
-                        ctx.fillStyle = 'rgba(255, 153, 190, ' + (f * 0.35) + ')';
+                        ctx.fillStyle = 'rgba(78, 139, 196, ' + (f * 0.35) + ')';
                         ctx.fill();
                     }
                 }
@@ -581,6 +581,16 @@
                 }
             });
         });
+
+        // === Navbar fade on scroll ===
+        (function () {
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                const opacity = Math.max(0, 1 - window.scrollY / 150);
+                navbar.style.opacity = opacity;
+                navbar.style.pointerEvents = opacity < 0.05 ? 'none' : '';
+            }, { passive: true });
+        })();
     </script>
 </body>
 
