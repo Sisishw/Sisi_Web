@@ -214,10 +214,53 @@
 
   <!-- ==================== INTERNSHIP ==================== -->
   <section class="intern-section" id="sec-intern" data-bg="#C2E1FC">
+    
+    <!-- ==================== COOP ==================== -->
+    <div class="intern-header reveal-up">
+      <span class="intern-tag">Professional Experience</span>
+      <h2 class="intern-title">UX & Design Research Co-op</h2>
+      <span class="intern-role">Center for Design at Northeastern University, MA &mdash; Spring 2026</span>
+    </div>
+
+    <div class="intern-grid">
+      <div class="intern-body">
+        <p class="reveal-up">
+          My co-op experience at the Center for Design has been a formative opportunity to engage with design beyond the classroom, allowing me to understand how research, operations, and communication intersect within a real-world, interdisciplinary environment. In my role, I contributed to a wide range of responsibilities—from administrative work managing the physical design center space to supporting the planning and execution of large-scale hybrid events. Handling day-to-day operations, coordinating logistics, and maintaining an organized, accessible environment for students, researchers, and visitors gave me a deeper appreciation for the often-invisible systems that enable design work to happen effectively.
+        </p>
+        <p class="reveal-up">
+          At the same time, I was involved in event planning and program coordination, collaborating with directors and communications teams to support workshops, conversations, and public-facing initiatives. This included scheduling, stakeholder communication, and ensuring both digital platforms and in-person experiences ran smoothly. Through this process, I developed stronger organizational and cross-functional collaboration skills, learning how to adapt quickly in dynamic situations while maintaining attention to detail.
+        </p>
+        <p class="reveal-up">
+          A particularly impactful aspect of my co-op was engaging in design research and analysis. I supported the organization of research repositories and archives, helping structure information in a way that improves accessibility and usability for future projects. Additionally, I had the opportunity to synthesize interdisciplinary discussions into a published Medium article, translating complex ideas into a clear and compelling narrative. This experience challenged me to think critically about how research insights are communicated and reinforced the importance of storytelling in design.
+        </p>
+        <p class="reveal-up">
+          Balancing these responsibilities alongside my academic coursework also pushed me to grow in time management and self-direction. I learned how to prioritize tasks, navigate ambiguity, and take initiative in both independent and collaborative settings. Overall, this co-op has not only strengthened my practical skills in design research, communication, and operations, but has also shaped my perspective on how thoughtful systems and collaboration can support impactful, human-centered design. It has solidified my interest in pursuing work that integrates design, technology, and research in meaningful ways.
+         </p>
+      </div>
+      <div class="intern-image-wrap reveal-up">
+        <div class="gallery">
+          <div class="gallery-track">
+            <div class="gallery-slide"><img src="./assets/coop1.JPG" alt="Co-op at Center for Design 1"></div>
+            <div class="gallery-slide"><img src="./assets/coop2.JPG" alt="Co-op at Center for Design 2"></div>
+            <div class="gallery-slide"><img src="./assets/coop3.jpg" alt="Co-op at Center for Design 3"></div>
+          </div>
+          <button class="gallery-arrow gallery-prev">&#8592;</button>
+          <button class="gallery-arrow gallery-next">&#8594;</button>
+          <div class="gallery-dots">
+            <button class="gallery-dot active"></button>
+            <button class="gallery-dot"></button>
+            <button class="gallery-dot"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intern-divider"></div>
+
     <div class="intern-header reveal-up">
       <span class="intern-tag">Professional Experience</span>
       <h2 class="intern-title">E-commerce Graphic Design Intern</h2>
-      <span class="intern-role">UBTech, Shenzhen, China &mdash; Summer 2025</span>
+      <span class="intern-role">UBTech Robotics, Shenzhen, China &mdash; Summer 2025</span>
     </div>
 
     <div class="intern-grid">
@@ -250,6 +293,7 @@
     </div>
   </section>
 
+  
   <!-- ==================== CONTINUED ==================== -->
   <div class="continued reveal-up">TO BE CONTINUED...</div>
 
@@ -458,6 +502,37 @@
       requestAnimationFrame(drawGrid);
     }
     drawGrid();
+
+    /* ===== Gallery ===== */
+    document.querySelectorAll('.gallery').forEach(function(galleryEl) {
+      const track  = galleryEl.querySelector('.gallery-track');
+      const slides = galleryEl.querySelectorAll('.gallery-slide');
+      const dots   = galleryEl.querySelectorAll('.gallery-dot');
+      const prev   = galleryEl.querySelector('.gallery-prev');
+      const next   = galleryEl.querySelector('.gallery-next');
+      if (slides.length < 2) {
+        if (prev) prev.style.display = 'none';
+        if (next) next.style.display = 'none';
+        const dotsWrap = galleryEl.querySelector('.gallery-dots');
+        if (dotsWrap) dotsWrap.style.display = 'none';
+        return;
+      }
+      let cur = 0;
+      function goTo(n) {
+        cur = ((n % slides.length) + slides.length) % slides.length;
+        track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === cur); });
+      }
+      prev.addEventListener('click', function() { goTo(cur - 1); });
+      next.addEventListener('click', function() { goTo(cur + 1); });
+      dots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); }); });
+      let touchStartX = 0;
+      track.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', function(e) {
+        const delta = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(delta) > 40) goTo(delta > 0 ? cur + 1 : cur - 1);
+      });
+    });
 
     // === Navbar fade on scroll ===
     (function () {

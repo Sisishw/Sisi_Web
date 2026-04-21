@@ -485,6 +485,86 @@ body {
 
 
 /* ========================================
+   GALLERY (intern image)
+   ======================================== */
+.gallery {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.gallery-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-slide {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.gallery-slide img {
+  width: 100%;
+  display: block;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 153, 190, 0.3);
+  color: #FF99BE;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+  padding: 0;
+  z-index: 2;
+}
+
+.gallery-arrow:hover {
+  background: rgba(255, 153, 190, 0.18);
+  border-color: #E06C9F;
+}
+
+.gallery-prev { left: 12px; }
+.gallery-next { right: 12px; }
+
+.gallery-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 2;
+}
+
+.gallery-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 153, 190, 0.4);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-dot.active {
+  background: #FF99BE;
+  border-color: #FF99BE;
+  transform: scale(1.35);
+}
+
+/* ========================================
    INTERNSHIP
    ======================================== */
 .intern-section {
@@ -508,7 +588,7 @@ body {
 .intern-title {
   font-size: 40px;
   font-weight: bold;
-  color: #FF99BE;
+  color: #000000;
   line-height: 1.2;
 }
 
@@ -546,6 +626,14 @@ body {
 .intern-image-wrap:hover { transform: scale(1.02); }
 
 .intern-image-wrap img { width: 100%; display: block; }
+
+.intern-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #FF99BE, #96CBFC);
+  margin: 70px auto;
+  border-radius: 2px;
+}
 
 
 /* ========================================
