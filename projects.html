@@ -56,7 +56,7 @@
     <section class="proj-section" id="sec1">
         <div class="sec-meta reveal-meta">
             <div class="sec-num">01 — Course Work</div>
-            <h2>Learning Through <span class="light">Making</span></h2>
+            <h2>Learning Through <span class="light">Process</span></h2>
             <p class="sec-desc"> Click any project to explore it.</p>
             <div class="sec-accent"></div>
         </div>
@@ -104,7 +104,7 @@
                 </div>
                 <div class="card-content">
                     <div class="badge badge-pink">Figma</div>
-                    <h3>Work Portfolio</h3>
+                    <h3>Work Portfolio Overview</h3>
                     <p>A curated collection of UX/UI design work — spanning interaction design, visual systems, and prototyping. Explore the full portfolio as an interactive Figma prototype.</p>
                     <a href="https://www.figma.com/proto/qrhfCXBjFuvpCmn823AVGP/Sisi_Portfolio?node-id=21-2&p=f&t=BdyTqnepDmtVhULz-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" class="card-link-btn">
                         View Portfolio <span class="btn-arrow">&#8599;</span>
@@ -140,6 +140,39 @@
                         <span>Spotify API</span>
                         <span>UI/UX</span>
                         <span>Database</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Co-op Article — full-width featured card -->
+            <div class="proj-card article-card reveal-card">
+                <div class="card-visual article-bg">
+                    <div class="article-art">
+                        <div class="aa-rule aar1"></div>
+                        <div class="aa-rule aar2"></div>
+                        <div class="aa-rule aar3"></div>
+                        <div class="aa-dot aad1"></div>
+                        <div class="aa-dot aad2"></div>
+                        <div class="aa-dot aad3"></div>
+                        <div class="aa-content">
+                            <div class="aa-cat">Disability</div>
+                            <div class="aa-x-mark">×</div>
+                            <div class="aa-cat">Fashion</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="badge badge-pink">Spring 2026 Co-op</div>
+                    <h3>Disability x Fashion: Adaptive Clothing for Every Body</h3>
+                    <p>Explored adaptive fashion through an inclusive design lens as part of my co-op at the Northeastern University Center for Design, writing a Medium article to synthesize an interdisciplinary conversation series on design research, co-design, and accessibility in fashion systems.</p>
+                    <a href="https://medium.com/center-for-design/disability-x-fashion-adaptive-clothing-for-every-body-d2d6c1c35dc2" target="_blank" class="card-link-btn">
+                        View Arcticle <span class="btn-arrow">&#8599;</span>
+                    </a>
+                    <div class="tech-tags">
+                        <span>Medium Article</span>
+                        <span>Accessibility</span>
+                        <span>Disability & Design</span>
+                        <span>Inclusive Fashion</span>
                     </div>
                 </div>
             </div>
@@ -333,7 +366,7 @@
 
         // ===== Course project data =====
         const projects = [
-            {
+        {
                 num: '01', year: 'Fall 2025', title: 'Typographic System',
                 desc: 'Explored grid-based typographic layouts and hierarchies through systematic design — understanding how type guides attention, creates rhythm, and communicates mood.',
                 tags: ['Typography', 'Grid Systems', 'Visual Hierarchy'],
@@ -355,13 +388,25 @@
                 num: '04', year: 'Spring 2024', title: 'Lyric Video',
                 desc: 'Created a lyric video focused on conveying emotional depth through visual storytelling. My first experience with Adobe After Effects — learning motion design from scratch.',
                 tags: ['After Effects', 'Motion Design', 'Storytelling'],
-                video: './assets/final.mp4', videoLabel: 'View Preview'
+                video: './assets/final.mp4', videoLabel: 'View Video'
             },
             {
                 num: '05', year: 'Spring 2024', title: 'Visual Representation Drawings',
                 desc: 'Explored compelling visual compositions using a limited set of tools — focusing on fundamental design building blocks like shape, contrast, balance, and texture.',
                 tags: ['Visual Design', 'Composition', 'Drawing'],
-                image: './assets/element.JPG', imageLabel: 'View Image'
+                images: [
+                    './assets/visualRep/IMG_3600.png',
+                    './assets/visualRep/IMG_3608.png',
+                    './assets/visualRep/IMG_3609.png',
+                    './assets/visualRep/IMG_4538.png',
+                    './assets/visualRep/IMG_4688.png',
+                    './assets/visualRep/IMG_4689.png',
+                    './assets/visualRep/IMG_4825.png',
+                    './assets/visualRep/IMG_5385.png',
+                    './assets/visualRep/IMG_5461.png',
+                    './assets/visualRep/IMG_5808%202.png',
+                    './assets/visualRep/IMG_6479%202.png'
+                ], imageLabel: 'View Process'
             },
             {
                 num: '06', year: '2023', title: 'Library Notification App',
@@ -404,6 +449,25 @@
                     <div class="media-reveal" id="panel-media-reveal">
                         <video controls preload="metadata"><source src="${p.video}" type="video/mp4"></video>
                     </div>`;
+            } else if (p.images) {
+                const slides = p.images.map((src, i) =>
+                    `<div class="gallery-slide"><img src="${src}" alt="${p.title} — ${i + 1}"></div>`
+                ).join('');
+                const dotsHTML = p.images.map((_, i) =>
+                    `<button class="gallery-dot${i === 0 ? ' active' : ''}" data-idx="${i}"></button>`
+                ).join('');
+                actionHTML = `
+                    <button class="media-toggle" data-media-id="panel-media-reveal" data-orig-label="${p.imageLabel}">
+                        <span class="toggle-icon">+</span> ${p.imageLabel}
+                    </button>
+                    <div class="media-reveal gallery-reveal" id="panel-media-reveal">
+                        <div class="gallery">
+                            <div class="gallery-track">${slides}</div>
+                            <button class="gallery-arrow gallery-prev">&#8592;</button>
+                            <button class="gallery-arrow gallery-next">&#8594;</button>
+                            <div class="gallery-dots">${dotsHTML}</div>
+                        </div>
+                    </div>`;
             } else if (p.image) {
                 actionHTML = `
                     <button class="media-toggle" data-media-id="panel-media-reveal" data-orig-label="${p.imageLabel}">
@@ -441,6 +505,36 @@
                         : `<span class="toggle-icon">&times;</span> Close`;
                 });
             });
+
+            // Gallery init
+            if (p.images) {
+                const galleryEl = panel.querySelector('.gallery');
+                if (galleryEl) {
+                    const track  = galleryEl.querySelector('.gallery-track');
+                    const slides = galleryEl.querySelectorAll('.gallery-slide');
+                    const gdots  = galleryEl.querySelectorAll('.gallery-dot');
+                    const gPrev  = galleryEl.querySelector('.gallery-prev');
+                    const gNext  = galleryEl.querySelector('.gallery-next');
+                    let cur = 0;
+
+                    function goTo(n) {
+                        cur = ((n % slides.length) + slides.length) % slides.length;
+                        track.style.transform = `translateX(-${cur * 100}%)`;
+                        gdots.forEach((d, i) => d.classList.toggle('active', i === cur));
+                    }
+
+                    gPrev.addEventListener('click', () => goTo(cur - 1));
+                    gNext.addEventListener('click', () => goTo(cur + 1));
+                    gdots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+
+                    let touchStartX = 0;
+                    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+                    track.addEventListener('touchend', e => {
+                        const delta = touchStartX - e.changedTouches[0].clientX;
+                        if (Math.abs(delta) > 40) goTo(delta > 0 ? cur + 1 : cur - 1);
+                    });
+                }
+            }
 
             // Extend cursor ring to new links/buttons
             panel.querySelectorAll('a, button').forEach(el => {
