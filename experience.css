@@ -164,10 +164,10 @@ body {
 
 .timeline-dot-label {
   position: absolute;
-  left: 22px;
+  left: 20px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #4E8BC4;
@@ -176,6 +176,12 @@ body {
   transition: opacity 0.3s;
   pointer-events: none;
   font-weight: bold;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(78, 139, 196, 0.15);
 }
 
 .timeline-dot:hover .timeline-dot-label,
@@ -302,6 +308,46 @@ body {
   color: #4E8BC4;
   font-weight: bold;
   z-index: 10;
+}
+
+.hscroll-scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  white-space: nowrap;
+}
+
+.hscroll-scroll-hint.hidden {
+  opacity: 0;
+}
+
+.hsh-arrow {
+  font-size: 18px;
+  color: #FF99BE;
+  animation: hshBounce 2.2s ease-in-out infinite;
+  display: block;
+  line-height: 1;
+}
+
+.hsh-text {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #4E8BC4;
+  font-weight: bold;
+}
+
+@keyframes hshBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
 }
 
 .hscroll-frame {

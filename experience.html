@@ -69,6 +69,10 @@
   <section class="hscroll-track" id="hscrollTrack">
     <div class="hscroll-sticky">
       <div class="hscroll-label">Highlights</div>
+      <div class="hscroll-scroll-hint" id="hscrollHint">
+        <span class="hsh-arrow">&#8595;</span>
+        <span class="hsh-text">keep scrolling</span>
+      </div>
       <div class="hscroll-frame" id="hscrollFrame">
 
         <!-- Card 1: IASAS (has image) -->
@@ -381,6 +385,9 @@
       const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
       const totalShift = frame.scrollWidth - window.innerWidth;
       frame.style.transform = 'translateX(' + (-progress * totalShift) + 'px)';
+
+      const hint = document.getElementById('hscrollHint');
+      if (hint) hint.classList.toggle('hidden', progress > 0.06);
 
       /* Per-card scale + opacity based on closeness to center */
       const centerX = window.innerWidth / 2;
