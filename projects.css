@@ -1195,6 +1195,97 @@ body {
     );
 }
 
+.notion-bg {
+    background: linear-gradient(
+        135deg,
+        rgba(210, 160, 60, 0.18) 0%,
+        rgba(240, 200, 100, 0.1) 50%,
+        rgba(180, 130, 40, 0.15) 100%
+    );
+}
+
+/* Notion database-row art */
+.notion-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 28px;
+}
+
+.na-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.na-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    border: 1px solid rgba(210, 160, 60, 0.12);
+}
+
+.na-row-active {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(210, 160, 60, 0.3);
+    animation: naFloat 3.5s ease-in-out infinite;
+}
+
+.na-tag {
+    height: 12px;
+    width: 30px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.na-tag-sm { width: 18px; }
+
+.nt-amber { background: rgba(210, 150, 40, 0.45); }
+.nt-blue  { background: rgba(78, 139, 196, 0.4); }
+.nt-pink  { background: rgba(255, 153, 190, 0.45); }
+.nt-green { background: rgba(55, 170, 140, 0.4); }
+
+.na-line {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(42, 42, 42, 0.08);
+}
+
+.na-line.na-short  { max-width: 45%; }
+.na-line.na-medium { max-width: 70%; }
+
+.na-footer {
+    display: flex;
+    gap: 6px;
+    align-self: flex-start;
+    padding-left: 9px;
+}
+
+.na-footer span {
+    width: 22px;
+    height: 7px;
+    border-radius: 10px;
+    background: rgba(210, 150, 40, 0.2);
+    border: 1px solid rgba(210, 150, 40, 0.2);
+}
+
+.na-footer span:nth-child(2) { background: rgba(78, 139, 196, 0.18); border-color: rgba(78, 139, 196, 0.2); }
+.na-footer span:nth-child(3) { background: rgba(55, 170, 140, 0.18); border-color: rgba(55, 170, 140, 0.2); }
+
+@keyframes naFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-3px); }
+}
+
 .wireframe-bg {
     background: linear-gradient(
         135deg,
