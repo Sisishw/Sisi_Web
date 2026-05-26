@@ -1080,6 +1080,28 @@ body {
     transform: translate(3px, -3px);
 }
 
+.card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.card-links .card-link-btn {
+    margin-bottom: 0;
+}
+
+.card-link-btn--secondary {
+    color: rgba(255, 153, 190, 0.55);
+    border-bottom-color: rgba(255, 153, 190, 0.18);
+}
+
+.card-link-btn--secondary:hover {
+    color: #96CBFC;
+    border-color: #96CBFC;
+}
+
 /* ===== Featured Highlight Card (Work Portfolio) ===== */
 .featured-card {
     grid-column: 1 / -1;
