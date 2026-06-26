@@ -154,7 +154,9 @@ body * {
 .lfc-icon svg { width: 100%; height: 100%; display: block; }
 
 .lfc-tag {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  /* Follows the currently-selected site font, so the button labels
+     themselves preview the active typeface and update when it changes. */
+  font-family: var(--site-font, 'Helvetica Neue', Helvetica, Arial, sans-serif) !important;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .5px;
@@ -187,9 +189,55 @@ body * {
   transform: translateY(0);
 }
 
+/* ============================================================
+   RESPONSIVE — keep the controls usable at every screen size
+   ============================================================ */
+
+/* Tablet / collapsed-menu range */
 @media (max-width: 768px) {
-  .lang-font-controls { margin-left: 14px; gap: 8px; }
+  /* On phones the page's hamburger becomes visible. Keep it in the
+     navbar's flex flow (some pages set it position:fixed) so the
+     controls sit neatly beside it instead of overlapping. */
+  .navbar .menu-toggle {
+    position: static !important;
+    order: 2;             /* hamburger LAST = far right, lined up with the
+                             dropdown which opens on the right edge */
+    margin: 0 0 0 4px;
+  }
+  /* Span the usable width so content right-aligns and wraps instead of
+     overflowing off-screen (the navbar is otherwise shrink-to-fit). */
+  .navbar {
+    left: 20px !important;
+    right: 20px !important;   /* matches the dropdown's right edge so the
+                                hamburger lines up with the open menu */
+    width: auto !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    row-gap: 8px;
+  }
+
+  .lang-font-controls { margin-left: 12px; gap: 8px; }
   .lang-font-controls.lfc-floating { top: 18px; right: 18px; }
-  .lfc-btn { height: 32px; min-width: 32px; padding: 0 8px; }
+  .lfc-btn { height: 32px; min-width: 32px; padding: 0 8px; gap: 5px; }
+  .lfc-icon { width: 16px; height: 16px; }
   .lfc-tag { font-size: 11px; }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .lang-font-controls { margin-left: 8px; gap: 6px; }
+  .lang-font-controls.lfc-floating { top: 14px; right: 14px; }
+  .lfc-btn { height: 30px; min-width: 30px; padding: 0 7px; gap: 4px; }
+  .lfc-icon { width: 15px; height: 15px; }
+  .lfc-tag { font-size: 10px; letter-spacing: 0; }
+  /* Tooltip can overflow tiny screens — anchor it to the right edge. */
+  .lfc-btn::after { font-size: 10px; padding: 4px 7px; }
+}
+
+/* Very narrow: drop the text labels, keep the icons (still tappable).
+   The tooltip still shows the language / font names on press-hold. */
+@media (max-width: 360px) {
+  .lfc-tag { display: none; }
+  .lfc-btn { min-width: 34px; padding: 0; justify-content: center; }
 }
