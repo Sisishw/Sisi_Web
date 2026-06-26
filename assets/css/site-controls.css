@@ -1,0 +1,195 @@
+/* ============================================================
+   SITE CONTROLS — Language + Font switcher
+   Shared across every page.
+   Loaded AFTER each page's own stylesheet so it can override.
+   ============================================================ */
+
+/* --- Chonburi (free, Google Fonts) --- */
+@import url('https://fonts.googleapis.com/css2?family=Chonburi&display=swap');
+
+/* --- P22 Mucha (commercial) ---
+   Drop a font file into  assets/fonts/  named one of the below.
+   .woff2 is preferred; .otf / .ttf also work. Until the file
+   exists, font option #3 simply falls back to Chonburi/serif. */
+@font-face {
+  font-family: 'P22 Mucha';
+  src: url('../fonts/P22Mucha.woff2') format('woff2'),
+       url('../fonts/P22Mucha.woff')  format('woff'),
+       url('../fonts/P22Mucha.otf')   format('opentype'),
+       url('../fonts/P22Mucha.ttf')   format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Chinese fonts (used when language = 简体中文) ---
+   Each resolves to an installed font first via local(), then to a
+   file you drop into assets/fonts/. If neither exists it falls
+   through the stacks defined below — nothing breaks.
+   Optional file names:
+     方正楷体     -> assets/fonts/FZKaiti.(woff2|otf|ttf)
+     方正黑体     -> assets/fonts/FZHeiti.(woff2|otf|ttf)
+     杨任东竹石体 -> assets/fonts/YRDZST.(woff2|otf|ttf)   */
+@font-face {
+  font-family: 'SiteCN-Kai';            /* 方正楷体 */
+  src: local('FZKai-Z03'), local('方正楷体'), local('STKaiti'),
+       local('Kaiti SC'), local('KaiTi'),
+       url('../fonts/FZKaiti.woff2') format('woff2'),
+       url('../fonts/FZKaiti.otf')   format('opentype'),
+       url('../fonts/FZKaiti.ttf')   format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SiteCN-Hei';            /* 方正黑体 */
+  src: local('FZHei-B01'), local('方正黑体'), local('STHeiti'),
+       local('Heiti SC'), local('SimHei'),
+       url('../fonts/FZHeiti.woff2') format('woff2'),
+       url('../fonts/FZHeiti.otf')   format('opentype'),
+       url('../fonts/FZHeiti.ttf')   format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SiteCN-Zhushi';         /* 杨任东竹石体 */
+  src: local('杨任东竹石体'), local('YRDZST'),
+       url('../fonts/YRDZST.woff2') format('woff2'),
+       url('../fonts/YRDZST.otf')   format('opentype'),
+       url('../fonts/YRDZST.ttf')   format('truetype');
+  font-display: swap;
+}
+
+/* ============================================================
+   FONT SYSTEM
+   The whole site reads from --site-font. A class on <html>
+   selects the mode; the lang attribute selects English vs Chinese
+   glyphs. Default = English + Helvetica.
+   ============================================================ */
+
+/* English (default language) */
+:root,
+html.font-helvetica {
+  --site-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+html.font-chonburi {
+  --site-font: 'Chonburi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+html.font-mucha {
+  --site-font: 'P22 Mucha', 'Chonburi', Georgia, 'Times New Roman', serif;
+}
+
+/* Simplified Chinese — each mode maps to a Chinese typeface.
+   These rules carry higher specificity (attribute + class), so they
+   override the English rules above whenever <html lang="zh-CN">.
+   Everything, including titles, inherits this. */
+html[lang="zh-CN"].font-helvetica {
+  --site-font: 'SiteCN-Kai', 'STKaiti', 'KaiTi', '楷体', serif;                       /* 方正楷体 */
+}
+html[lang="zh-CN"].font-chonburi {
+  --site-font: 'SiteCN-Hei', 'PingFang SC', 'Microsoft YaHei', 'SimHei', sans-serif;  /* 方正黑体 */
+}
+html[lang="zh-CN"].font-mucha {
+  --site-font: 'SiteCN-Zhushi', 'SiteCN-Kai', 'STKaiti', 'KaiTi', serif;              /* 杨任东竹石体 */
+}
+
+/* Apply to everything so the entire site shares one font.
+   (The control buttons' .lfc-tag re-asserts Helvetica below with
+   higher specificity, so the UI labels stay neutral.) */
+body,
+body * {
+  font-family: var(--site-font) !important;
+}
+
+/* ============================================================
+   CONTROL CLUSTER (injected top-right by site-controls.js)
+   ============================================================ */
+.lang-font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 22px;
+}
+
+/* When no navbar exists (project subpages), it floats top-right. */
+.lang-font-controls.lfc-floating {
+  position: fixed;
+  top: 26px;
+  right: 40px;
+  z-index: 1200;
+  margin-left: 0;
+}
+
+.lfc-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 9px;
+  border: 1.5px solid rgba(78, 139, 196, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #4E8BC4;
+  cursor: pointer;
+  line-height: 1;
+  transition: color .25s ease, border-color .25s ease,
+              background .25s ease, transform .2s ease;
+}
+
+.lfc-btn:hover {
+  color: #FF99BE;
+  border-color: #FF99BE;
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+}
+
+.lfc-icon {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
+}
+.lfc-icon svg { width: 100%; height: 100%; display: block; }
+
+.lfc-tag {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+
+/* Tooltip on hover */
+.lfc-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(40, 60, 90, 0.92);
+  color: #fff;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 5;
+}
+.lfc-btn:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .lang-font-controls { margin-left: 14px; gap: 8px; }
+  .lang-font-controls.lfc-floating { top: 18px; right: 18px; }
+  .lfc-btn { height: 32px; min-width: 32px; padding: 0 8px; }
+  .lfc-tag { font-size: 11px; }
+}
