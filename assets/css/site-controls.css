@@ -7,6 +7,51 @@
 /* --- Chonburi (free, Google Fonts) --- */
 @import url('https://fonts.googleapis.com/css2?family=Chonburi&display=swap');
 
+/* ============================================================
+   GLOBAL SCALE
+   The site was designed a touch small — it reads correctly only
+   when the browser is manually zoomed to ~125%. This bakes that
+   zoom in so it looks right at 100%.
+
+   `zoom` (not transform: scale) scales layout, text, images,
+   spacing AND fixed/absolute-positioned elements proportionally,
+   so nothing shifts out of position. Scoped to laptop/desktop
+   widths — phones/tablets keep their already-tuned sizing.
+
+   Tweak --site-zoom to fine-tune (1.15 = 115%).
+
+   NOTE: full-viewport heights (100vh etc.) don't shrink under `zoom`,
+   so every `Nvh` in the page stylesheets is written as
+   `calc(Nvh / var(--site-zoom))`. That cancels the zoom for vertical
+   viewport units, so a "one screen tall" section stays exactly one
+   real screen and centered heroes stay centered. On phones the var is
+   1, so those calcs collapse back to plain vh.
+   ============================================================ */
+:root { --site-zoom: 1; }          /* mobile/tablet: no scaling */
+
+@media (min-width: 769px) {
+  :root {
+    --site-zoom: 1.2;              /* laptop/desktop: bake in ~120% */
+    zoom: var(--site-zoom);
+  }
+
+  /* Full-screen background layers (canvases, mouse glow) AND the custom
+     cursor followers are positioned by JS from the TRUE viewport
+     (window.innerWidth) and the raw cursor (clientX/Y). Counter-scale
+     them back to native so they cover the whole screen and stay locked
+     to the real cursor instead of drifting with the zoom. */
+  canvas,
+  .mouse-glow,
+  #cursorRing,
+  #cursorDot,
+  #cursorCross,
+  .cursor-ring,
+  .cursor-dot,
+  .cursor-cross {
+    zoom: calc(1 / var(--site-zoom));
+  }
+}
+
 /* --- P22 Mucha (commercial) ---
    Drop a font file into  assets/fonts/  named one of the below.
    .woff2 is preferred; .otf / .ttf also work. Until the file
@@ -126,12 +171,15 @@ body * {
   height: 34px;
   min-width: 34px;
   padding: 0 9px;
-  border: 1.5px solid rgba(78, 139, 196, 0.45);
+  /* Colors follow the page's navbar. Each page can set --lfc-color /
+     --lfc-hover / --lfc-border to match its nav; these fall back to the
+     default blue used by the home/interest/contact navbars. */
+  border: 1.5px solid var(--lfc-border, rgba(78, 139, 196, 0.45));
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: #4E8BC4;
+  color: var(--lfc-color, #4E8BC4);
   cursor: pointer;
   line-height: 1;
   transition: color .25s ease, border-color .25s ease,
@@ -139,8 +187,8 @@ body * {
 }
 
 .lfc-btn:hover {
-  color: #FF99BE;
-  border-color: #FF99BE;
+  color: var(--lfc-hover, #FF99BE);
+  border-color: var(--lfc-hover, #FF99BE);
   background: rgba(255, 255, 255, 0.85);
   transform: translateY(-1px);
 }

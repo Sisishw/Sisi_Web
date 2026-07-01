@@ -69,6 +69,13 @@ body {
   gap: 25px;
 }
 
+/* Language/font buttons match this page's navbar (white, pink hover) */
+:root {
+  --lfc-color: #fff;
+  --lfc-hover: #FFC2D9;
+  --lfc-border: rgba(255, 255, 255, 0.5);
+}
+
 .nav-list li a {
   text-decoration: none;
   color: white;
@@ -192,7 +199,7 @@ body {
    HERO WITH VIDEO
    ======================================== */
 .hero {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--site-zoom));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -284,14 +291,14 @@ body {
    HORIZONTAL SCROLL SECTION
    ======================================== */
 .hscroll-track {
-  height: 500vh;
+  height: calc(500vh / var(--site-zoom));
   position: relative;
 }
 
 .hscroll-sticky {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: calc(100vh / var(--site-zoom));
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -356,14 +363,14 @@ body {
   padding: 0 80px;
   will-change: transform;
   align-items: center;
-  height: 78vh;
+  height: calc(78vh / var(--site-zoom));
 }
 
 /* ===== Card ===== */
 .hscroll-card {
   flex: 0 0 72vw;
   max-width: 980px;
-  height: 68vh;
+  height: calc(68vh / var(--site-zoom));
   border-radius: 20px;
   overflow: hidden;
   background: rgba(255,255,255,0.55);
@@ -511,7 +518,7 @@ body {
    PULL QUOTE
    ======================================== */
 .pull-quote {
-  min-height: 50vh;
+  min-height: calc(50vh / var(--site-zoom));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -859,7 +866,7 @@ body {
 
   /* Pull quote */
   .pq-text { font-size: 24px; }
-  .pull-quote { min-height: 35vh; padding: 60px 24px; }
+  .pull-quote { min-height: calc(35vh / var(--site-zoom)); padding: 60px 24px; }
 
   /* Internship */
   .intern-section { padding: 60px 20px; }

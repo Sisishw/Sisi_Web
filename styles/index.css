@@ -113,7 +113,7 @@ body {
 /* ===== Hero Section ===== */
 .hero-section {
   position: relative;
-  height: 100vh;
+  height: calc(100vh / var(--site-zoom));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -175,7 +175,7 @@ body {
 
 /* ===== About Section ===== */
 .about-section {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--site-zoom));
   display: flex;
   align-items: center;
   justify-content: center;

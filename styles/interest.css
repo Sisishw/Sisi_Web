@@ -14,7 +14,7 @@ body {
   color: #2a2a2a;
   background: #FFC2D9;
   transition: background-color 1s ease;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--site-zoom));
 }
 
 /* ===== Grid Overlay (Swiss-style visible columns) ===== */
@@ -102,7 +102,7 @@ body {
    The word "Interests" starts huge, then shrinks on scroll
    ======================================================= */
 .hero {
-  height: 100vh;
+  height: calc(100vh / var(--site-zoom));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -196,7 +196,7 @@ body {
    INTEREST SECTIONS
    ======================================================= */
 .interest-section {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--site-zoom));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -506,7 +506,7 @@ body {
   .dot-nav { display: none; }
   .grid-overlay { display: none; }
 
-  .hero { height: 85vh; }
+  .hero { height: calc(85vh / var(--site-zoom)); }
   .hero-title { font-size: clamp(50px, 14vw, 120px); }
   .hero-eyebrow { font-size: 9px; letter-spacing: 4px; }
 

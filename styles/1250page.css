@@ -9,7 +9,7 @@ body {
   font-family: 'Times New Roman', Times, serif;
   background-color: #f5f0eb;
   color: #2c2c2c;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--site-zoom));
 }
 
 /* ========== Top Nav ========== */

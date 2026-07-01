@@ -33,6 +33,13 @@ body {
   gap: 25px;
 }
 
+/* Language/font buttons match this page's navbar (white, pink hover) */
+:root {
+  --lfc-color: #fff;
+  --lfc-hover: #FFC2D9;
+  --lfc-border: rgba(255, 255, 255, 0.5);
+}
+
 .nav-list li a {
   text-decoration: none;
   color: #fff;
@@ -74,7 +81,7 @@ body {
 
 /* ===== Hero Section ===== */
 .hero {
-  height: 100vh;
+  height: calc(100vh / var(--site-zoom));
   display: flex;
   flex-direction: column;
   justify-content: center;

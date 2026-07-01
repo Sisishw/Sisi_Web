@@ -10,7 +10,7 @@ body {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   color: #fff;
   line-height: 1.6;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--site-zoom));
   overflow-x: hidden;
 }
 
@@ -54,7 +54,7 @@ h1, h2, h3 {
 
 /* ========== Hero Section ========== */
 .hero {
-  height: 100vh;
+  height: calc(100vh / var(--site-zoom));
   display: flex;
   flex-direction: column;
   justify-content: center;

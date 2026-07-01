@@ -20,7 +20,7 @@ body {
     overflow-x: hidden;
     color: #2a2a2a;
     background: #f8f4f1;
-    min-height: 100vh;
+    min-height: calc(100vh / var(--site-zoom));
     cursor: none;
 }
 
@@ -215,6 +215,13 @@ body {
     gap: 25px;
 }
 
+/* Language/font buttons match this page's navbar (pink, blue hover) */
+:root {
+    --lfc-color: #FF99BE;
+    --lfc-hover: #4E8BC4;
+    --lfc-border: rgba(255, 153, 190, 0.45);
+}
+
 .nav-list li a {
     text-decoration: none;
     color: #FF99BE;
@@ -249,7 +256,7 @@ body {
 
 /* ===== Hero ===== */
 .hero {
-    height: 100vh;
+    height: calc(100vh / var(--site-zoom));
     display: flex;
     flex-direction: column;
     justify-content: center;
