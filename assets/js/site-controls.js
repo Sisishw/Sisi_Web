@@ -37,7 +37,11 @@
   });
 
   /* ---------- state ---------- */
-  var lang = localStorage.getItem(LANG_KEY) === 'zh' ? 'zh' : 'en';
+  /* Pages that opt out of translation (content isn't translatable) set
+     <html data-no-translate>. On those pages we drop the language button and
+     never swap text — only the font control remains. */
+  var I18N_DISABLED = document.documentElement.hasAttribute('data-no-translate');
+  var lang = (!I18N_DISABLED && localStorage.getItem(LANG_KEY) === 'zh') ? 'zh' : 'en';
   var font = localStorage.getItem(FONT_KEY);
   if (FONTS.indexOf(font) === -1) font = 'helvetica';
 
@@ -136,8 +140,10 @@
   }
 
   function refreshButtons(langBtn, fontBtn) {
-    langBtn.querySelector('.lfc-tag').textContent = lang === 'zh' ? '中文' : 'EN';
-    langBtn.setAttribute('data-tip', lang === 'zh' ? 'Switch to English' : '切换为简体中文');
+    if (langBtn) {
+      langBtn.querySelector('.lfc-tag').textContent = lang === 'zh' ? '中文' : 'EN';
+      langBtn.setAttribute('data-tip', lang === 'zh' ? 'Switch to English' : '切换为简体中文');
+    }
 
     fontBtn.querySelector('.lfc-tag').textContent = fontLabel(font);
     var nextFont = FONTS[(FONTS.indexOf(font) + 1) % FONTS.length];
@@ -150,17 +156,19 @@
     wrap.className = 'lang-font-controls';
     wrap.setAttribute('data-no-i18n', '');
 
-    var langBtn = makeBtn('lfcLang', GLOBE_SVG, 'EN');
+    var langBtn = I18N_DISABLED ? null : makeBtn('lfcLang', GLOBE_SVG, 'EN');
     var fontBtn = makeBtn('lfcFont', FONT_SVG, 'Helvetica');
-    wrap.appendChild(langBtn);
+    if (langBtn) wrap.appendChild(langBtn);
     wrap.appendChild(fontBtn);
 
-    langBtn.addEventListener('click', function () {
-      lang = lang === 'zh' ? 'en' : 'zh';
-      localStorage.setItem(LANG_KEY, lang);
-      applyLanguage(document.body);
-      refreshButtons(langBtn, fontBtn);
-    });
+    if (langBtn) {
+      langBtn.addEventListener('click', function () {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        localStorage.setItem(LANG_KEY, lang);
+        applyLanguage(document.body);
+        refreshButtons(langBtn, fontBtn);
+      });
+    }
 
     fontBtn.addEventListener('click', function () {
       font = FONTS[(FONTS.indexOf(font) + 1) % FONTS.length];
@@ -170,7 +178,8 @@
     });
 
     // Place inside the navbar if there is one; otherwise float top-right.
-    var navbar = document.querySelector('.navbar');
+    // Project subpages use a slim `.top-nav` bar (back link) — slot into that too.
+    var navbar = document.querySelector('.navbar') || document.querySelector('.top-nav');
     if (navbar) {
       navbar.appendChild(wrap);
     } else {
@@ -202,13 +211,17 @@
   function init() {
     applyFont();
     buildControls();
-    if (lang === 'zh') applyLanguage(document.body);
-    watchDynamic();
+    if (!I18N_DISABLED) {
+      if (lang === 'zh') applyLanguage(document.body);
+      watchDynamic();
+    }
   }
 
   // Apply font + lang ASAP to avoid a flash; rest after DOM is ready.
   applyFont();
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  if (!I18N_DISABLED) {
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

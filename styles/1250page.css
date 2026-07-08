@@ -39,6 +39,23 @@ body {
   color: #2c2c2c;
 }
 
+/* Font control (injected into .top-nav) — match the back-link style
+   so it reads as part of the dark bar instead of the default blue pill. */
+.top-nav .lfc-btn {
+  height: auto;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid rgba(245, 240, 235, 0.3);
+  border-radius: 4px;
+  color: #f5f0eb;
+}
+.top-nav .lfc-btn:hover {
+  background: #f5f0eb;
+  border-color: #f5f0eb;
+  color: #2c2c2c;
+  transform: none;
+}
+
 .nav-label {
   font-size: 0.8rem;
   letter-spacing: 2px;
