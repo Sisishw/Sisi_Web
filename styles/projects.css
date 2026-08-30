@@ -1109,6 +1109,22 @@ body {
     border-color: #96CBFC;
 }
 
+.card-link-btn--disabled {
+    cursor: not-allowed;
+    color: rgba(42, 42, 42, 0.35);
+    border-bottom-color: rgba(42, 42, 42, 0.15);
+}
+
+.card-link-btn--disabled:hover {
+    color: rgba(42, 42, 42, 0.35);
+    border-color: rgba(42, 42, 42, 0.15);
+    gap: 8px;
+}
+
+.card-link-btn--disabled .btn-arrow {
+    transition: none;
+}
+
 /* ===== Featured Highlight Card (Work Portfolio) ===== */
 .featured-card {
     grid-column: 1 / -1;

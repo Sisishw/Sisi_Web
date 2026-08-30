@@ -1,20 +1,13 @@
 /* ============================================================
    SITE CONTROLS
-   - Two top-right buttons: language toggle + font cycle
-   - Remembers choices in localStorage (persists across pages)
-   - Default: English + Helvetica
+   - Top-right button: language toggle
+   - Remembers choice in localStorage (persists across pages)
+   - Font is fixed: Helvetica (English) / 方正楷体 (Chinese)
    ============================================================ */
 (function () {
   'use strict';
 
   var LANG_KEY = 'siteLang';
-  var FONT_KEY = 'siteFont';
-  var FONTS = ['helvetica', 'chonburi', 'mucha'];
-  var FONT_LABELS = {
-    en: { helvetica: 'Helvetica', chonburi: 'Chonburi', mucha: 'P22 Mucha' },
-    zh: { helvetica: '方正楷体', chonburi: '方正黑体', mucha: '杨任东竹石体' }
-  };
-  function fontLabel(f) { return FONT_LABELS[lang === 'zh' ? 'zh' : 'en'][f]; }
 
   var dict = (window.SITE_I18N && window.SITE_I18N.zh) || {};
 
@@ -38,18 +31,16 @@
 
   /* ---------- state ---------- */
   /* Pages that opt out of translation (content isn't translatable) set
-     <html data-no-translate>. On those pages we drop the language button and
-     never swap text — only the font control remains. */
+     <html data-no-translate>. On those pages we drop the language button
+     entirely and never swap text. */
   var I18N_DISABLED = document.documentElement.hasAttribute('data-no-translate');
   var lang = (!I18N_DISABLED && localStorage.getItem(LANG_KEY) === 'zh') ? 'zh' : 'en';
-  var font = localStorage.getItem(FONT_KEY);
-  if (FONTS.indexOf(font) === -1) font = 'helvetica';
 
   /* ---------- FONT ---------- */
+  /* Always Helvetica — the CSS maps font-helvetica + lang="zh-CN" to
+     方正楷体 automatically, so no per-language branching is needed here. */
   function applyFont() {
-    var html = document.documentElement;
-    html.classList.remove('font-helvetica', 'font-chonburi', 'font-mucha');
-    html.classList.add('font-' + font);
+    document.documentElement.classList.add('font-helvetica');
   }
 
   /* ---------- LANGUAGE ---------- */
@@ -125,9 +116,30 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>' +
     '<path d="M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>';
-  var FONT_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M5 19l5-14 5 14M6.5 14h7"/><path d="M16 19l3-8 3 8M17 16.5h4"/></svg>';
+  var DESKTOP_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="2.5" y="4" width="19" height="13" rx="1.6"/>' +
+    '<path d="M8.5 21h7M12 17v4"/></svg>';
+
+  /* ---------- MOBILE / SMALL-SCREEN GATE ----------
+     The custom cursor, tilt cards, and zoomed desktop layout aren't
+     built for touch or narrow viewports. Rather than ship a broken
+     experience, cover the page with a friendly "come back on a
+     bigger screen" message. Pure-CSS visibility (see the media query
+     in site-controls.css) — this just builds the markup once. */
+  function buildMobileGate() {
+    var gate = document.createElement('div');
+    gate.className = 'desktop-only-gate';
+    gate.setAttribute('data-no-i18n', '');
+    gate.innerHTML =
+      '<div class="dog-inner">' +
+        '<div class="dog-icon">' + DESKTOP_SVG + '</div>' +
+        '<div class="dog-eyebrow">Plot twist</div>' +
+        '<h1 class="dog-title">This one’s a desktop experience.</h1>' +
+        '<p class="dog-text">Custom cursors, tilting cards, animated meshes — built for a mouse and a proper screen. Pull up a laptop and it’ll make a lot more sense.</p>' +
+      '</div>';
+    document.body.appendChild(gate);
+  }
 
   function makeBtn(id, svg, tagText) {
     var btn = document.createElement('button');
@@ -139,42 +151,27 @@
     return btn;
   }
 
-  function refreshButtons(langBtn, fontBtn) {
-    if (langBtn) {
-      langBtn.querySelector('.lfc-tag').textContent = lang === 'zh' ? '中文' : 'EN';
-      langBtn.setAttribute('data-tip', lang === 'zh' ? 'Switch to English' : '切换为简体中文');
-    }
-
-    fontBtn.querySelector('.lfc-tag').textContent = fontLabel(font);
-    var nextFont = FONTS[(FONTS.indexOf(font) + 1) % FONTS.length];
-    var tipPrefix = lang === 'zh' ? '字体：' : 'Font: ';
-    fontBtn.setAttribute('data-tip', tipPrefix + fontLabel(font) + ' → ' + fontLabel(nextFont));
+  function refreshButtons(langBtn) {
+    if (!langBtn) return;
+    langBtn.querySelector('.lfc-tag').textContent = lang === 'zh' ? '中文' : 'EN';
+    langBtn.setAttribute('data-tip', lang === 'zh' ? 'Switch to English' : '切换为简体中文');
   }
 
   function buildControls() {
+    if (I18N_DISABLED) return;
+
     var wrap = document.createElement('div');
     wrap.className = 'lang-font-controls';
     wrap.setAttribute('data-no-i18n', '');
 
-    var langBtn = I18N_DISABLED ? null : makeBtn('lfcLang', GLOBE_SVG, 'EN');
-    var fontBtn = makeBtn('lfcFont', FONT_SVG, 'Helvetica');
-    if (langBtn) wrap.appendChild(langBtn);
-    wrap.appendChild(fontBtn);
+    var langBtn = makeBtn('lfcLang', GLOBE_SVG, 'EN');
+    wrap.appendChild(langBtn);
 
-    if (langBtn) {
-      langBtn.addEventListener('click', function () {
-        lang = lang === 'zh' ? 'en' : 'zh';
-        localStorage.setItem(LANG_KEY, lang);
-        applyLanguage(document.body);
-        refreshButtons(langBtn, fontBtn);
-      });
-    }
-
-    fontBtn.addEventListener('click', function () {
-      font = FONTS[(FONTS.indexOf(font) + 1) % FONTS.length];
-      localStorage.setItem(FONT_KEY, font);
-      applyFont();
-      refreshButtons(langBtn, fontBtn);
+    langBtn.addEventListener('click', function () {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      localStorage.setItem(LANG_KEY, lang);
+      applyLanguage(document.body);
+      refreshButtons(langBtn);
     });
 
     // Place inside the navbar if there is one; otherwise float top-right.
@@ -187,7 +184,7 @@
       document.body.appendChild(wrap);
     }
 
-    refreshButtons(langBtn, fontBtn);
+    refreshButtons(langBtn);
   }
 
   /* ---------- DYNAMIC CONTENT ---------- */
@@ -211,6 +208,7 @@
   function init() {
     applyFont();
     buildControls();
+    buildMobileGate();
     if (!I18N_DISABLED) {
       if (lang === 'zh') applyLanguage(document.body);
       watchDynamic();

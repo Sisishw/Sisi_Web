@@ -289,3 +289,77 @@ body * {
   .lfc-tag { display: none; }
   .lfc-btn { min-width: 34px; padding: 0; justify-content: center; }
 }
+
+/* ============================================================
+   FOOTER CREDIT — tiny, barely-there aside next to the site
+   footer's "Designed & Developed by" line.
+   ============================================================ */
+.footer-credit {
+  font-size: 0.5rem;
+  opacity: 0.32;
+  margin-left: 4px;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   DESKTOP-ONLY GATE
+   This site's interactions (custom cursor, card tilt, mesh
+   canvases, baked-in zoom) only make sense with a mouse and a
+   real viewport. Below the mobile breakpoint, cover the page
+   instead of shipping a compromised version of it.
+   ============================================================ */
+.desktop-only-gate { display: none; }
+
+@media (max-width: 768px) {
+  html, body { overflow: hidden; height: 100%; }
+
+  .desktop-only-gate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    padding: 48px 30px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 22% 15%, rgba(255, 153, 190, 0.30), transparent 55%),
+      radial-gradient(circle at 80% 85%, rgba(150, 203, 252, 0.30), transparent 55%),
+      #f8f4f1;
+  }
+
+  .dog-inner { max-width: 320px; }
+
+  .dog-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 22px;
+    color: #FF99BE;
+  }
+  .dog-icon svg { width: 100%; height: 100%; display: block; }
+
+  .dog-eyebrow {
+    font-family: 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #4E8BC4;
+    margin-bottom: 16px;
+  }
+
+  .dog-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2a2a2a;
+    margin: 0 0 16px;
+    line-height: 1.35;
+  }
+
+  .dog-text {
+    font-family: 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(42, 42, 42, 0.62);
+    margin: 0;
+  }
+}
