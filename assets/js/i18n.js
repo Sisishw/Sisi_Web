@@ -59,11 +59,18 @@ window.SITE_I18N = {
        ==================================================== */
     "Get To Know Sisi Wang": "你好！我是王小鱼:)",
     "Designer · Developer · Creator": "设计 · 开发 · 创作",
-    // Long intro paragraph. NOTE: the key is the FULL paragraph (every
-    // sentence), written on one line. Line breaks, extra spaces, and
+    "About": "关于我",
+    // Intro copy. NOTE: each key is one FULL paragraph as it appears in
+    // the markup, written on one line. Line breaks, extra spaces, and
     // straight vs. curly quotes don't matter — the matcher ignores them.
-    "Hi, I'm Sisi, a Computer Science and Design student at Northeastern University. I'm interested in interaction design and how thoughtful digital experiences can shape the way people engage with technology. My work focuses on designing intuitive, user-centered interfaces, with an emphasis on interaction flows, usability, and prototyping. I enjoy bridging design and development to create experiences that are both functional and meaningful. I'm currently seeking opportunities in UI/UX and interaction design where I can continue to learn, contribute, and grow as a designer.":
-    "你好！欢迎来到我的网站。我是在美国波士顿东北大学的在校大学本科学生，专业是计算机和交互设计。在探索我的职业道路的过程中我很愿意尝试新鲜事物，学到更多的知识。目前为止我很喜欢交互设计给用户带来的探索感，以及深入学习用户视角下的设计过程。可以点击主页的其他项目来了解我的经历和更多！",
+    "Hi, I'm Sisi, a Computer Science and Design student at Northeastern University. I'm interested in interaction design and how thoughtful digital experiences can shape the way people engage with technology.":
+    "你好！欢迎来到我的网站。我是在美国波士顿东北大学的在校大学本科学生，专业是计算机和交互设计。",
+
+    "My work focuses on designing intuitive, user-centered interfaces, with an emphasis on interaction flows, usability, and prototyping. I enjoy bridging design and development to create experiences that are both functional and meaningful.":
+    "在探索我的职业道路的过程中我很愿意尝试新鲜事物，学到更多的知识。目前为止我很喜欢交互设计给用户带来的探索感，以及深入学习用户视角下的设计过程。",
+
+    "I'm currently seeking opportunities in UI/UX and interaction design where I can continue to learn, contribute, and grow as a designer.":
+    "可以点击主页的其他项目来了解我的经历和更多！",
 
     /* ====================================================
        EXPERIENCE (pages/experience.html)

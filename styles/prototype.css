@@ -1,244 +1,31 @@
-/* ========== Base Reset & Typography ========== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ============================================================
+   PROTOTYPING WITH CODE — page specific
+   Base layout/typography comes from assets/css/case-study.css.
+   Everything here is a tweak on top of that shared system.
+   ============================================================ */
+
+/* Processing sketches are square-ish; a slightly taller stage
+   keeps them from floating in empty space while still holding
+   one consistent size across all seven prototypes. */
+.media-stage .frame-body {
+    aspect-ratio: 3 / 2;
+    max-height: calc(72vh / var(--site-zoom));
 }
 
-body {
-  font-family: 'Times New Roman', Times, serif;
-  background-color: #fdf5fb;
-  color: #333;
-  line-height: 1.6;
+/* Slider sits inside the card, so pad it away from the edge. */
+.stage-slider .slider-controls {
+    padding: 12px 0 14px;
+    border-top: 1px solid rgba(42, 42, 42, 0.06);
 }
 
-/* ========== Page Header ========== */
-.page-header {
-  background-color: #E176C3;
-  padding: 40px 40px 50px;
-  text-align: center;
-  color: #fff;
+/* Frame hint belongs to the stage above it, not the next section. */
+.media-stage + .frame-hint {
+    margin: 0 auto;
 }
 
-.back-button {
-  text-align: left;
-  margin-bottom: 24px;
-}
-
-.back-button a {
-  text-decoration: none;
-  color: #E176C3;
-  background: #fff;
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 0.95rem;
-  font-weight: bold;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-.back-button a:hover,
-.back-button a:focus {
-  background: #c1569f;
-  color: #fff;
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-h1 {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 2.4rem;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-}
-
-h1 .subtitle {
-  display: block;
-  font-size: 1.1rem;
-  font-weight: normal;
-  opacity: 0.85;
-  margin-top: 6px;
-  letter-spacing: 1px;
-}
-
-/* ========== Gallery Section ========== */
-.prototype-gallery {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 60px 24px 80px;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px 32px;
-}
-
-/* ========== Gallery Item ========== */
-.item {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 2px 16px rgba(225, 118, 195, 0.1);
-  border: 1px solid #f3d7ec;
-  position: relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 28px rgba(225, 118, 195, 0.18);
-}
-
-/* ========== Item Number Badge ========== */
-.item-number {
-  position: absolute;
-  top: -16px;
-  left: 28px;
-  background: #E176C3;
-  color: #fff;
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 1rem;
-  font-weight: bold;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(225, 118, 195, 0.3);
-}
-
-/* ========== Media ========== */
-.item-media {
-  margin-bottom: 20px;
-}
-
-.item-media img,
-.item-media video {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  display: block;
-}
-
-.item-media.gallery-slider {
-  position: relative;
-}
-
-.slider-track {
-  position: relative;
-  width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #f0e4ec;
-  aspect-ratio: 16 / 10;
-}
-
-.slider-track .slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 10px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.slider-track .slide.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.slider-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.slider-btn {
-  background: #E176C3;
-  color: #fff;
-  border: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  font-size: 1.2rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease;
-  line-height: 1;
-}
-
-.slider-btn:hover {
-  background: #c1569f;
-}
-
-.slider-dots {
-  display: flex;
-  gap: 8px;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #e8c6de;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.dot.active {
-  background: #E176C3;
-  transform: scale(1.25);
-}
-
-.dot:hover {
-  background: #d4a0c8;
-}
-
-/* ========== Description ========== */
-.description h3 {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 1.3rem;
-  font-weight: bold;
-  color: #E176C3;
-  margin-bottom: 10px;
-}
-
-.description p {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 1rem;
-  color: #555;
-  line-height: 1.7;
-}
-
-/* ========== Responsive ========== */
-@media (max-width: 640px) {
-  .page-header {
-    padding: 28px 20px 36px;
-  }
-
-  h1 {
-    font-size: 1.6rem;
-  }
-
-  .prototype-gallery {
-    padding: 40px 16px 60px;
-  }
-
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .item {
-    padding: 20px;
-  }
+@media (max-width: 700px) {
+    .media-stage .frame-body {
+        aspect-ratio: 4 / 3;
+        max-height: none;
+    }
 }

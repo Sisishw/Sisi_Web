@@ -122,11 +122,10 @@
     '<path d="M8.5 21h7M12 17v4"/></svg>';
 
   /* ---------- MOBILE / SMALL-SCREEN GATE ----------
-     The custom cursor, tilt cards, and zoomed desktop layout aren't
-     built for touch or narrow viewports. Rather than ship a broken
-     experience, cover the page with a friendly "come back on a
-     bigger screen" message. Pure-CSS visibility (see the media query
-     in site-controls.css) — this just builds the markup once. */
+     This site is built for a desktop viewport. Below the mobile
+     breakpoint, cover the page with a single, unambiguous message —
+     no caveats, no explanation. Pure-CSS visibility (see the media
+     query in site-controls.css); this just builds the markup once. */
   function buildMobileGate() {
     var gate = document.createElement('div');
     gate.className = 'desktop-only-gate';
@@ -134,9 +133,8 @@
     gate.innerHTML =
       '<div class="dog-inner">' +
         '<div class="dog-icon">' + DESKTOP_SVG + '</div>' +
-        '<div class="dog-eyebrow">Plot twist</div>' +
-        '<h1 class="dog-title">This one’s a desktop experience.</h1>' +
-        '<p class="dog-text">Custom cursors, tilting cards, animated meshes — built for a mouse and a proper screen. Pull up a laptop and it’ll make a lot more sense.</p>' +
+        '<h1 class="dog-title">This website is only available on desktop.</h1>' +
+        '<p class="dog-text">Please open it on a computer.</p>' +
       '</div>';
     document.body.appendChild(gate);
   }

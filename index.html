@@ -12,8 +12,6 @@
 
 <body class="main-page">
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="mouse-glow" id="mouseGlow"></div>
-  <canvas id="particleCanvas"></canvas>
 
   <header>
     <nav class="navbar">
@@ -30,6 +28,7 @@
 
     <div class="hero-section">
       <h1 class="hero-title">Get To Know Sisi Wang</h1>
+      <div class="hero-rule"></div>
       <p class="hero-subtitle">Designer · Developer · Creator</p>
       <div class="scroll-indicator">
         <span>↓</span>
@@ -39,95 +38,72 @@
 
   <section class="about-section">
     <div class="about-content fade-in-element">
-      <div class="about-image-container">
-        <div class="image-placeholder">
-          <img src="./assets/images/Sisi_prof.jpg" alt="Sisi Wang" class="profile-image">
-        </div>
+
+      <figure class="about-portrait">
+        <!-- To change the photo: drop the new file in assets/images/
+             and point this src at it. Any ratio works — it's cropped
+             to fill the 4:5 frame from the centre. -->
+        <img src="./assets/images/Sisi_prof.jpg" alt="Portrait of Sisi Wang">
+      </figure>
+
+      <div class="about-text">
+        <p class="about-label">About</p>
+        <p>Hi, I’m Sisi, a Computer Science and Design student at Northeastern University. I’m interested in interaction design and how thoughtful digital experiences can shape the way people engage with technology.</p>
+        <p>My work focuses on designing intuitive, user-centered interfaces, with an emphasis on interaction flows, usability, and prototyping. I enjoy bridging design and development to create experiences that are both functional and meaningful.</p>
+        <p>I’m currently seeking opportunities in UI/UX and interaction design where I can continue to learn, contribute, and grow as a designer.</p>
       </div>
-      <div class="about-text-container">
-        <p class="about-text">
-          Hi, I’m Sisi, a Computer Science and Design student at Northeastern University. 
-          I’m interested in interaction design and how thoughtful digital experiences can shape the way people engage with technology.
-          My work focuses on designing intuitive, user-centered interfaces, with an emphasis on interaction flows, usability, and prototyping. 
-          I enjoy bridging design and development to create experiences that are both functional and meaningful.
-          
-          I’m currently seeking opportunities in UI/UX and interaction design where I can continue to learn, contribute,
-           and grow as a designer.
-        </p>
-      </div>
+
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-line"></div>
-    <p>Designed & Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
+    <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
     <p class="footer-year">&copy; 2026 All Rights Reserved</p>
   </footer>
+
   <script>
-    
     document.addEventListener("DOMContentLoaded", function () {
-      // === Color palette for scroll transition ===
-      const colors = [
-        { r: 255, g: 194, b: 217 }, // #FFC2D9
-        { r: 255, g: 153, b: 190 }, // #FF99BE
-        { r: 194, g: 225, b: 252 }, // #C2E1FC
-        { r: 150, g: 203, b: 252 }, // #96CBFC
-        { r: 78,  g: 139, b: 196 }, // #4E8BC4
+
+      const progressBar = document.getElementById('scrollProgress');
+      const scrollIndicator = document.querySelector('.scroll-indicator');
+      const heroTitle = document.querySelector('.hero-title');
+
+      /* === Background: one solid colour per section ===
+         The page is two full-height sections, so the colour is tied to
+         whichever one you've landed on rather than to a scroll
+         percentage. CSS eases the swap, so the jump from Hero to About
+         carries a smooth pink → blue transition with it. */
+      const SECTION_COLORS = [
+        ['.hero-section', '#FFE0EC'],
+        ['.about-section', '#C2E1FC']
       ];
 
-      function lerpColor(a, b, t) {
-        return {
-          r: Math.round(a.r + (b.r - a.r) * t),
-          g: Math.round(a.g + (b.g - a.g) * t),
-          b: Math.round(a.b + (b.b - a.b) * t),
-        };
-      }
+      const bgObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) document.body.style.backgroundColor = e.target.dataset.bg;
+        });
+      }, { threshold: 0.5 });
 
-      function getScrollColor(progress) {
-        const seg = 1 / (colors.length - 1);
-        const i = Math.min(Math.floor(progress / seg), colors.length - 2);
-        const t = (progress - i * seg) / seg;
-        return lerpColor(colors[i], colors[i + 1], t);
-      }
+      SECTION_COLORS.forEach(([sel, color]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        el.dataset.bg = color;
+        bgObs.observe(el);
+      });
 
-      // === Scroll-driven background color + progress bar ===
-      const progressBar = document.getElementById('scrollProgress');
-
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
+      function onScroll() {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = Math.min(scrollTop / docH, 1);
+        const progress = docH > 0 ? Math.min(window.scrollY / docH, 1) : 0;
 
-        const c = getScrollColor(progress);
-        document.body.style.backgroundColor = `rgb(${c.r},${c.g},${c.b})`;
         progressBar.style.width = (progress * 100) + '%';
-      });
-
-      // === Mouse glow follower ===
-      const glow = document.getElementById('mouseGlow');
-      let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-
-      document.addEventListener('mousemove', (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        glow.style.left = mx + 'px';
-        glow.style.top = my + 'px';
-      });
-
-      // === Scroll indicator fade ===
-      const scrollIndicator = document.querySelector('.scroll-indicator');
-      window.addEventListener('scroll', () => {
         scrollIndicator.style.opacity = window.scrollY > 100 ? '0' : '1';
-      });
+        heroTitle.style.opacity = Math.max(0, 1 - window.scrollY / 420);
+      }
 
-      // === Parallax hero title ===
-      const heroTitle = document.querySelector('.hero-title');
-      window.addEventListener('scroll', () => {
-        const s = window.scrollY;
-        heroTitle.style.transform = `translateY(${s * 0.4}px)`;
-        heroTitle.style.opacity = 1 - (s / 500);
-      });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
       // === Fade-in observer ===
       const obs = new IntersectionObserver((entries) => {
@@ -137,7 +113,7 @@
       }, { threshold: 0.15 });
 
       document.querySelectorAll('.fade-in-element').forEach(el => obs.observe(el));
-      
+
       // === Mobile menu ===
       const menu = document.getElementById('mobile-menu');
       const navList = document.querySelector('.nav-list');
@@ -145,105 +121,6 @@
         navList.classList.toggle('active');
         menu.classList.toggle('active');
       });
-
-      // === Interactive Particle System ===
-      const canvas = document.getElementById('particleCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      window.addEventListener('resize', () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      });
-
-      const particles = [];
-      const PARTICLE_COUNT = 60;
-      const CONNECTION_DIST = 140;
-      const MOUSE_RADIUS = 180;
-
-      class Particle {
-        constructor() {
-          this.x = Math.random() * canvas.width;
-          this.y = Math.random() * canvas.height;
-          this.vx = (Math.random() - 0.5) * 0.6;
-          this.vy = (Math.random() - 0.5) * 0.6;
-          this.r = Math.random() * 3 + 1.5;
-          this.baseAlpha = Math.random() * 0.4 + 0.2;
-        }
-
-        update() {
-          const dx = mx - this.x;
-          const dy = my - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < MOUSE_RADIUS && dist > 0) {
-            const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS * 0.015;
-            this.vx += (dx / dist) * force;
-            this.vy += (dy / dist) * force;
-          }
-
-          this.vx *= 0.995;
-          this.vy *= 0.995;
-          this.x += this.vx;
-          this.y += this.vy;
-
-          if (this.x < 0) this.x = canvas.width;
-          if (this.x > canvas.width) this.x = 0;
-          if (this.y < 0) this.y = canvas.height;
-          if (this.y > canvas.height) this.y = 0;
-        }
-
-        draw() {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(78, 139, 196, ${this.baseAlpha})`;
-          ctx.fill();
-        }
-      }
-
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push(new Particle());
-      }
-
-      function drawConnections() {
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const d = Math.sqrt(dx * dx + dy * dy);
-            if (d < CONNECTION_DIST) {
-              const alpha = (1 - d / CONNECTION_DIST) * 0.15;
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = `rgba(78, 139, 196, ${alpha})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
-          }
-          const dmx = particles[i].x - mx;
-          const dmy = particles[i].y - my;
-          const dm = Math.sqrt(dmx * dmx + dmy * dmy);
-          if (dm < MOUSE_RADIUS) {
-            const alpha = (1 - dm / MOUSE_RADIUS) * 0.25;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(mx, my);
-            ctx.strokeStyle = `rgba(255, 153, 190, ${alpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => { p.update(); p.draw(); });
-        drawConnections();
-        requestAnimationFrame(animate);
-      }
-
-      animate();
     });
 
     // === Navbar fade on scroll ===

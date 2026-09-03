@@ -30,7 +30,8 @@ body {
     pointer-events: none;
     z-index: 9998;
     transform: translate(-50%, -50%);
-    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, margin 0.3s ease;
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease,
+                margin 0.3s ease, box-shadow 0.3s ease;
 }
 
 .cursor-dot.on-section {
@@ -39,56 +40,34 @@ body {
     background: rgba(78, 139, 196, 0.35);
 }
 
-.cursor-cross {
-    position: fixed;
+/* The dot is the whole cursor, so it carries the hover feedback —
+   it grows and gains a ring when the pointer is over something
+   clickable, including buttons inside a panel. */
+.cursor-dot.hover {
+    width: 16px;
+    height: 16px;
+    background: #96CBFC;
+    box-shadow: 0 0 0 1.5px rgba(78, 139, 196, 0.55);
+}
+
+.cursor-dot.on-section.hover {
     width: 32px;
     height: 32px;
-    pointer-events: none;
-    z-index: 9997;
-    transform: translate(-50%, -50%);
-    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-    opacity: 0.4;
+    background: rgba(150, 203, 252, 0.45);
+    box-shadow: 0 0 0 1.5px #4E8BC4;
 }
 
-.cursor-cross::before,
-.cursor-cross::after {
-    content: '';
-    position: absolute;
-    background: #4E8BC4;
-    border-radius: 1px;
-    transition: all 0.3s ease;
-}
-
-.cursor-cross::before {
-    width: 1.5px;
-    height: 100%;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-}
-
-.cursor-cross::after {
-    width: 100%;
-    height: 1.5px;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-}
-
-.cursor-cross.hover {
-    width: 48px;
-    height: 48px;
-    opacity: 0.7;
-}
-
-.cursor-cross.hover::before,
-.cursor-cross.hover::after {
-    background: #96CBFC;
-}
-
-/* Hide crosshair on sections, show bigger dot only */
-.cursor-cross.on-section {
-    opacity: 0;
+/* ===== Cursor consistency for nav chrome =====
+   This page hides the OS pointer and draws its own. Anything that sets
+   `cursor: pointer` — nav links, the burger, the language toggle that
+   site-controls.js injects — would otherwise show both pointers at
+   once. `body` prefix out-specifies site-controls.css, which loads
+   after this file. */
+body .nav-list li a,
+body .menu-toggle,
+body .lang-font-controls,
+body .lfc-btn {
+    cursor: none;
 }
 
 /* ===== Scroll Progress Bar ===== */
@@ -101,17 +80,6 @@ body {
     z-index: 9999;
     width: 0%;
     transition: width 0.1s linear;
-}
-
-/* ===== Background Canvas ===== */
-#contactCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
 }
 
 /* ===== Navigation ===== */
@@ -843,7 +811,7 @@ body {
 
 @media (max-width: 768px) {
     body { cursor: auto; }
-    .cursor-dot, .cursor-cross { display: none; }
+    .cursor-dot { display: none; }
     * { cursor: auto !important; }
 
     .navbar { top: 20px; right: 20px; }

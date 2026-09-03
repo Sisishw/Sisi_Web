@@ -4,201 +4,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery Page</title>
+    <title>Prototyping With Code | Sisi Wang</title>
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <link rel="stylesheet" href="../assets/css/case-study.css">
     <link rel="stylesheet" href="../styles/prototype.css">
     <link rel="stylesheet" href="../assets/css/site-controls.css">
 </head>
 
 <body>
-    <header class="page-header">
-        <div class="back-button">
-            <a href="projects.html">← Back</a>
+
+    <!-- Back Button -->
+    <div class="back-button">
+        <a href="projects.html">&larr; Back to Projects</a>
+    </div>
+
+    <!-- Hero -->
+    <header class="case-hero">
+        <p class="case-kicker">Course Work &middot; ARTG2262</p>
+        <h1 class="case-title">Prototyping <em>With Code</em></h1>
+        <p class="case-subtitle">Seven prototypes built in Processing with Python &mdash; from a static drawing to interaction, animation, simulation, APIs, and data.</p>
+
+        <div class="case-meta">
+            <div class="meta-item">
+                <span class="meta-label">Course</span>
+                <span class="meta-value">ARTG2262</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Role</span>
+                <span class="meta-value">Design &amp; Code</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Tools</span>
+                <span class="meta-value">Processing &middot; Python</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Scope</span>
+                <span class="meta-value">7 Prototypes</span>
+            </div>
         </div>
-        <h1>ARTG2262 - Prototyping With Code <span class="subtitle">Processing — Python</span></h1>
     </header>
 
-    <section class="prototype-gallery">
-        <div class="gallery">
+    <!-- Jump Nav -->
+    <nav class="case-jumpnav" aria-label="Section navigation">
+        <a href="#p01">Landscape</a>
+        <a href="#p02">If-Else</a>
+        <a href="#p03">Loop</a>
+        <a href="#p04">Simulation</a>
+        <a href="#p05">Interactive Fiction</a>
+        <a href="#p06">APIs</a>
+        <a href="#p07">Data Queries</a>
+    </nav>
 
-            <div class="item">
-                <div class="item-number">01</div>
-                <div class="item-media">
-                    <img src="../assets/images/prototype_1.png" alt="prototype_1">
-                </div>
-                <div class="description">
-                    <h3>Prototype 1 — Landscape Drawing</h3>
-                    <p>For my first project in Prototyping with Code, I drew a landscape using Processing in Python,
-                        which was completely new to me. I used lots of small and simple shapes to build
-                        up the overall structure, like rectangles and ellipses to form the buildings, circles
-                        and ovals for the clouds, and layered shapes to create the sunset. I even experimented
-                        with shadow effects to give more depth to the scene. At first it was strange to
-                        "draw" with code instead of by hand, but I really enjoyed the process of combining
-                        simple shapes into a full image. It showed me that even with very basic tools, coding
-                        can create surprisingly expressive visuals.</p>
-                </div>
+    <main class="case-sections">
+
+        <!-- 01 -->
+        <section class="case-section" id="p01">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2>Landscape Drawing</h2>
+                <span class="section-tag">Still Image</span>
             </div>
+            <p class="section-intro">For my first project in Prototyping with Code, I drew a landscape using Processing in Python,
+                which was completely new to me. I used lots of small and simple shapes to build
+                up the overall structure, like rectangles and ellipses to form the buildings, circles
+                and ovals for the clouds, and layered shapes to create the sunset. I even experimented
+                with shadow effects to give more depth to the scene. At first it was strange to
+                &ldquo;draw&rdquo; with code instead of by hand, but I really enjoyed the process of combining
+                simple shapes into a full image. It showed me that even with very basic tools, coding
+                can create surprisingly expressive visuals.</p>
+            <div class="media-stage">
+                <span class="frame-body"><img src="../assets/images/prototype_1.png" alt="Prototype 1 — landscape drawn with simple shapes in Processing" loading="lazy"></span>
+            </div>
+            <p class="frame-hint">Click to enlarge</p>
+        </section>
 
-            <div class="item">
-                <div class="item-number">02</div>
-                <div class="item-media">
-                    <video class="video" autoplay muted loop>
+        <!-- 02 -->
+        <section class="case-section" id="p02">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2>If-Else Statement</h2>
+                <span class="section-tag">Interaction</span>
+            </div>
+            <p class="section-intro">My second program is a little extension based on the first project we did about landscape,
+                by adding the if-else statement of the mouse cordinates(changing the sunset and the clouds),
+                key interaction(image appear by pressing/holding the space), and holding the mouse will change
+                to the night from day. The purpose of this program is to show how simple interactions can
+                influence an environment. It encourages users to experiment with input to see how their actions
+                cause immediate visual changes, highlighting the power of user control and cause-and-effect in
+                programming.</p>
+            <div class="media-stage">
+                <span class="frame-body">
+                    <video class="video" autoplay muted loop playsinline controls preload="metadata">
                         <source src="../assets/videos/prototype_ex2.mov" type="video/mp4">
                     </video>
-                </div>
-                <div class="description">
-                    <h3>Prototype 2 — If-Else Statement</h3>
-                    <p>My second program is a little extension based on the first project we did about landscape,
-                        by adding the if-else statement of the mouse cordinates(changing the sunset and the clouds),
-                        key interaction(image appear by pressing/holding the space), and holding the mouse will change
-                        to the night from day. The purpose of this program is to show how simple interactions can
-                        influence an environment. It encourages users to experiment with input to see how their actions
-                        cause immediate visual changes, highlighting the power of user control and cause-and-effect in
-                        programming.</p>
-                </div>
+                </span>
             </div>
+        </section>
 
-            <div class="item">
-                <div class="item-number">03</div>
-                <div class="item-media">
-                    <video class="video" autoplay muted loop>
+        <!-- 03 -->
+        <section class="case-section" id="p03">
+            <div class="section-head">
+                <span class="section-num">03</span>
+                <h2>Controlling Time with Loop</h2>
+                <span class="section-tag">Animation</span>
+            </div>
+            <p class="section-intro">My third project (animation) shows a shape that moves across the screen with the
+                arrow keys. As it moves, the shape cycles between a circle, a square, and a triangle.
+                While moving, it also changes color, pulses in size, and rotates. The background has
+                loating bubbles, and a faint trail effect follows the moving shape.</p>
+            <div class="media-stage">
+                <span class="frame-body">
+                    <video class="video" autoplay muted loop playsinline controls preload="metadata">
                         <source src="../assets/videos/prototype_3.mov" type="video/mp4">
                     </video>
-                </div>
-                <div class="description">
-                    <h3>Prototype 3 — Controlling Time with Loop</h3>
-                    <p>My third project (animation) shows a shape that moves across the screen with the
-                        arrow keys. As it moves, the shape cycles between a circle, a square, and a triangle.
-                        While moving, it also changes color, pulses in size, and rotates. The background has
-                        loating bubbles, and a faint trail effect follows the moving shape.</p>
-                </div>
+                </span>
             </div>
+        </section>
 
-            <div class="item">
-                <div class="item-number">04</div>
-                <div class="item-media">
-                    <video class="video" autoplay muted loop>
+        <!-- 04 -->
+        <section class="case-section" id="p04">
+            <div class="section-head">
+                <span class="section-num">04</span>
+                <h2>Object-Oriented Simulation</h2>
+                <span class="section-tag">Simulation</span>
+            </div>
+            <p class="section-intro">To reflect my 4th program in this course about object-oriented simulation. At first, I imagined a very simple simulation:
+                a shark moving with arrow keys and eating plain fish shapes.
+                In reality, once I built the basics, I added animations, directions, and counters to make it feel more alive.
+                The result turned out more like a small interactive game than the minimal version I first pictured,
+                which made it both more fun and more complex than I expected.</p>
+            <div class="media-stage">
+                <span class="frame-body">
+                    <video class="video" autoplay muted loop playsinline controls preload="metadata">
                         <source src="../assets/videos/prototype_ex4.mov" type="video/mp4">
                     </video>
-                </div>
-                <div class="description">
-                    <h3>Prototype 4 — Object-Oriented Simulation</h3>
-                    <p>To reflect my 4th program in this course about object-oriented simulation. At first, I imagined a very simple simulation:
-                        a shark moving with arrow keys and eating plain fish shapes.
-                        In reality, once I built the basics, I added animations, directions, and counters to make it feel more alive.
-                        The result turned out more like a small interactive game than the minimal version I first pictured,
-                        which made it both more fun and more complex than I expected.</p>
+                </span>
+            </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="case-section" id="p05">
+            <div class="section-head">
+                <span class="section-num">05</span>
+                <h2>Interactive Fiction</h2>
+                <span class="section-tag">Narrative</span>
+            </div>
+            <p class="section-intro">My interactive fiction story is a darkly humorous &ldquo;dinner survival game&rdquo;
+                called &ldquo;Choose Your Dinner Wisely.&rdquo; The theme revolves around the everyday
+                struggle of hungry college students trying to find food late at night &mdash; except
+                one wrong choice could lead to food poisoning and death. The player interacts by
+                typing their name and then choosing from nine different meal options, each
+                leading to a unique, story-like outcome. Most dishes end with the player
+                surviving (barely), but one choice results in their untimely demise.</p>
+            <div class="media-stage stage-slider">
+                <span class="frame-body">
+                    <img src="../assets/images/intFic1.png" alt="Interactive fiction — screen 1" class="slide active">
+                    <img src="../assets/images/IntFic2.png" alt="Interactive fiction — screen 2" class="slide" loading="lazy">
+                    <img src="../assets/images/intFic3.png" alt="Interactive fiction — screen 3" class="slide" loading="lazy">
+                </span>
+                <div class="slider-controls">
+                    <button class="slider-btn prev" aria-label="Previous image">&lsaquo;</button>
+                    <div class="slider-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="slider-btn next" aria-label="Next image">&rsaquo;</button>
                 </div>
             </div>
+            <p class="frame-hint">3 screens &middot; click to enlarge</p>
+        </section>
 
-            <div class="item">
-                <div class="item-number">05</div>
-                <div class="item-media gallery-slider">
-                    <div class="slider-track">
-                        <img src="../assets/images/intFic1.png" alt="prototype_51" class="slide active">
-                        <img src="../assets/images/IntFic2.png" alt="prototype_52" class="slide">
-                        <img src="../assets/images/intFic3.png" alt="prototype_53" class="slide">
-                    </div>
-                    <div class="slider-controls">
-                        <button class="slider-btn prev" aria-label="Previous image">‹</button>
-                        <div class="slider-dots">
-                            <span class="dot active"></span>
-                            <span class="dot"></span>
-                            <span class="dot"></span>
-                        </div>
-                        <button class="slider-btn next" aria-label="Next image">›</button>
-                    </div>
-                </div>
-                <div class="description">
-                    <h3>Prototype 5 — Interactive Fiction</h3>
-                    <p>My interactive fiction story is a darkly humorous "dinner survival game"
-                        called "Choose Your Dinner Wisely." The theme revolves around the everyday
-                        struggle of hungry college students trying to find food late at night — except
-                        one wrong choice could lead to food poisoning and death. The player interacts by
-                        typing their name and then choosing from nine different meal options, each
-                        leading to a unique, story-like outcome. Most dishes end with the player
-                        surviving (barely), but one choice results in their untimely demise.</p>
-                </div>
+        <!-- 06 -->
+        <section class="case-section" id="p06">
+            <div class="section-head">
+                <span class="section-num">06</span>
+                <h2>Assemblage with APIs Discussion</h2>
+                <span class="section-tag">Live Data</span>
             </div>
-
-            <div class="item">
-                <div class="item-number">06</div>
-                <div class="item-media">
-                    <video class="video" autoplay muted loop>
+            <p class="section-intro">My project forecast of a student mind uses live weather data from the
+                Open-Meteo API to generate short poetic stories about college life.
+                Each story blends real-time weather conditions with the emotions, routines,
+                and reflections of students&mdash;showing how the sky and our moods often mirror
+                each other.</p>
+            <div class="media-stage">
+                <span class="frame-body">
+                    <video class="video" autoplay muted loop playsinline controls preload="metadata">
                         <source src="../assets/videos/weatherPrototype6.mov" type="video/mp4">
                     </video>
-                </div>
-                <div class="description">
-                    <h3>Prototype 6 — Assemblage with APIs Discussion</h3>
-                    <p>My project forecast of a student mind uses live weather data from the
-                        Open-Meteo API to generate short poetic stories about college life.
-                        Each story blends real-time weather conditions with the emotions, routines,
-                        and reflections of students—showing how the sky and our moods often mirror
-                        each other.</p>
+                </span>
+            </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="case-section" id="p07">
+            <div class="section-head">
+                <span class="section-num">07</span>
+                <h2>Data Queries in Python</h2>
+                <span class="section-tag">Data</span>
+            </div>
+            <p class="section-intro">In this project, I used the Pandas library to explore and analyze the Netflix Movies and
+                TV Shows dataset. I asked five questions about the data, such as the number of movies
+                versus TV shows and which countries produce the most content. I also created two new
+                DataFrames focusing on recent movies and U.S. titles, then combined them to generate a
+                new dataset. Through this process, I practiced data cleaning, filtering, and merging
+                in Pandas, which helped me better understand how to extract meaningful insights from large
+                datasets using Python.</p>
+            <div class="media-stage stage-slider">
+                <span class="frame-body">
+                    <img src="../assets/images/prot71.png" alt="Data queries — output 1" class="slide active" loading="lazy">
+                    <img src="../assets/images/proto72.png" alt="Data queries — output 2" class="slide" loading="lazy">
+                </span>
+                <div class="slider-controls">
+                    <button class="slider-btn prev" aria-label="Previous image">&lsaquo;</button>
+                    <div class="slider-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="slider-btn next" aria-label="Next image">&rsaquo;</button>
                 </div>
             </div>
+            <p class="frame-hint">2 screens &middot; click to enlarge</p>
+        </section>
 
-            <div class="item">
-                <div class="item-number">07</div>
-                <div class="item-media gallery-slider">
-                    <div class="slider-track">
-                        <img src="../assets/images/prot71.png" alt="prototype_71" class="slide active">
-                        <img src="../assets/images/proto72.png" alt="prototype_72" class="slide">
-                    </div>
-                    <div class="slider-controls">
-                        <button class="slider-btn prev" aria-label="Previous image">‹</button>
-                        <div class="slider-dots">
-                            <span class="dot active"></span>
-                            <span class="dot"></span>
-                        </div>
-                        <button class="slider-btn next" aria-label="Next image">›</button>
-                    </div>
-                </div>
-                <div class="description">
-                    <h3>Prototype 7 — Data Queries in Python</h3>
-                    <p>In this project, I used the Pandas library to explore and analyze the Netflix Movies and
-                        TV Shows dataset. I asked five questions about the data, such as the number of movies
-                        versus TV shows and which countries produce the most content. I also created two new
-                        DataFrames focusing on recent movies and U.S. titles, then combined them to generate a
-                        new dataset. Through this process, I practiced data cleaning, filtering, and merging
-                        in Pandas, which helped me better understand how to extract meaningful insights from large
-                        datasets using Python.</p>
-                </div>
-            </div>
+    </main>
 
-        </div>
-    </section>
 
-    <script>
-        document.querySelectorAll('.gallery-slider').forEach(function (slider) {
-            var slides = slider.querySelectorAll('.slide');
-            var dots = slider.querySelectorAll('.dot');
-            var current = 0;
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-line"></div>
+        <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
+        <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+    </footer>
 
-            function goTo(index) {
-                slides[current].classList.remove('active');
-                dots[current].classList.remove('active');
-                current = (index + slides.length) % slides.length;
-                slides[current].classList.add('active');
-                dots[current].classList.add('active');
-            }
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
 
-            slider.querySelector('.prev').addEventListener('click', function () {
-                goTo(current - 1);
-            });
-
-            slider.querySelector('.next').addEventListener('click', function () {
-                goTo(current + 1);
-            });
-
-            dots.forEach(function (dot, i) {
-                dot.addEventListener('click', function () {
-                    goTo(i);
-                });
-            });
-        });
-    </script>
-
+    <script src="../assets/js/case-study.js"></script>
     <script src="../assets/js/site-controls.js"></script>
 </body>
 

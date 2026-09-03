@@ -12,9 +12,7 @@
 
 <body>
     <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-cross" id="cursorCross"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
-    <canvas id="contactCanvas"></canvas>
 
     <header>
         <nav class="navbar">
@@ -153,10 +151,10 @@
         document.addEventListener("DOMContentLoaded", function () {
 
             // ===== CUSTOM CURSOR =====
+            // A single dot follows the pointer — the trailing crosshair
+            // layer was removed along with the animated background.
             const dot = document.getElementById('cursorDot');
-            const cross = document.getElementById('cursorCross');
-            let cx = -100, cy = -100, rx = -100, ry = -100;
-            let onSection = false;
+            let cx = -100, cy = -100;
 
             document.addEventListener('mousemove', (e) => {
                 cx = e.clientX;
@@ -166,31 +164,34 @@
             function animateCursor() {
                 dot.style.left = cx + 'px';
                 dot.style.top = cy + 'px';
-                rx += (cx - rx) * 0.1;
-                ry += (cy - ry) * 0.1;
-                cross.style.left = rx + 'px';
-                cross.style.top = ry + 'px';
                 requestAnimationFrame(animateCursor);
             }
             animateCursor();
 
-            // Hover expand on interactive elements
-            document.querySelectorAll('a, button, .topic-chip, input, textarea, .tile-link-overlay').forEach(el => {
-                el.addEventListener('mouseenter', () => cross.classList.add('hover'));
-                el.addEventListener('mouseleave', () => cross.classList.remove('hover'));
+            // Hover expand on interactive elements.
+            // Delegated from the document rather than bound element-by-element,
+            // so controls added after load are covered too — the language
+            // toggle is injected into the navbar by site-controls.js.
+            const INTERACTIVE = 'a, button, .topic-chip, input, textarea, .tile-link-overlay, .lfc-btn, .menu-toggle, [role="button"]';
+            let hovered = null;
+
+            document.addEventListener('mouseover', (e) => {
+                const el = e.target instanceof Element ? e.target.closest(INTERACTIVE) : null;
+                if (el === hovered) return;
+                hovered = el;
+                dot.classList.toggle('hover', !!el);
             });
 
-            // Switch to big dot on content sections, crosshair on background
+            document.documentElement.addEventListener('mouseleave', () => {
+                hovered = null;
+                dot.classList.remove('hover');
+            });
+
+            // Grow the dot over content sections
             const sectionEls = document.querySelectorAll('.contact-info-section, .message-builder-section, .builder-wrapper, .info-tile, .funfact-panel');
             sectionEls.forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    dot.classList.add('on-section');
-                    cross.classList.add('on-section');
-                });
-                el.addEventListener('mouseleave', () => {
-                    dot.classList.remove('on-section');
-                    cross.classList.remove('on-section');
-                });
+                el.addEventListener('mouseenter', () => dot.classList.add('on-section'));
+                el.addEventListener('mouseleave', () => dot.classList.remove('on-section'));
             });
 
             // ===== SCROLL PROGRESS =====
@@ -199,29 +200,6 @@
                 const docH = document.documentElement.scrollHeight - window.innerHeight;
                 const progress = docH > 0 ? Math.min(window.scrollY / docH, 1) : 0;
                 progressBar.style.width = (progress * 100) + '%';
-            });
-
-            // ===== SCROLL BACKGROUND COLOR =====
-            const bgColors = [
-                { r: 248, g: 244, b: 241 }, // #f8f4f1 warm white
-                { r: 243, g: 239, b: 245 }, // light lavender
-                { r: 237, g: 243, b: 248 }, // light blue
-                { r: 245, g: 240, b: 242 }, // blush
-                { r: 240, g: 245, b: 243 }, // mint
-            ];
-
-            function lerpC(a, b, t) {
-                return { r: Math.round(a.r + (b.r - a.r) * t), g: Math.round(a.g + (b.g - a.g) * t), b: Math.round(a.b + (b.b - a.b) * t) };
-            }
-
-            window.addEventListener('scroll', () => {
-                const docH = document.documentElement.scrollHeight - window.innerHeight;
-                const p = docH > 0 ? Math.min(window.scrollY / docH, 1) : 0;
-                const seg = 1 / (bgColors.length - 1);
-                const i = Math.min(Math.floor(p / seg), bgColors.length - 2);
-                const t = (p - i * seg) / seg;
-                const c = lerpC(bgColors[i], bgColors[i + 1], t);
-                document.body.style.backgroundColor = 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')';
             });
 
             // ===== SCROLL INDICATOR FADE =====
@@ -277,133 +255,6 @@
                     tile.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
                 });
             });
-
-            // ===== INTERACTIVE BACKGROUND: Morphing Mesh =====
-            // A grid of points connected by lines that breathe and
-            // warp around the cursor — organic, living mesh
-            const canvas = document.getElementById('contactCanvas');
-            const ctx = canvas.getContext('2d');
-
-            let cw, ch, cols, rows;
-            const SPACING = 50;
-            const MOUSE_R = 160;
-            let points = [];
-            let time = 0;
-
-            function initMesh() {
-                cw = canvas.width = window.innerWidth;
-                ch = canvas.height = window.innerHeight;
-                cols = Math.ceil(cw / SPACING) + 2;
-                rows = Math.ceil(ch / SPACING) + 2;
-                points = [];
-                for (let r = 0; r < rows; r++) {
-                    for (let c = 0; c < cols; c++) {
-                        points.push({
-                            ox: c * SPACING - SPACING / 2,
-                            oy: r * SPACING - SPACING / 2,
-                            x: c * SPACING - SPACING / 2,
-                            y: r * SPACING - SPACING / 2,
-                            col: c,
-                            row: r,
-                        });
-                    }
-                }
-            }
-            initMesh();
-            window.addEventListener('resize', initMesh);
-
-            function animateCanvas() {
-                ctx.clearRect(0, 0, cw, ch);
-                time += 0.008;
-
-                // Update points
-                for (let i = 0; i < points.length; i++) {
-                    const p = points[i];
-
-                    // Ambient breathing
-                    const breathX = Math.sin(time + p.ox * 0.01 + p.oy * 0.008) * 3;
-                    const breathY = Math.cos(time * 0.9 + p.oy * 0.01 + p.ox * 0.006) * 3;
-
-                    // Mouse warp
-                    const dx = cx - p.ox;
-                    const dy = cy - p.oy;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    let warpX = 0, warpY = 0;
-
-                    if (dist < MOUSE_R && dist > 0) {
-                        const force = (MOUSE_R - dist) / MOUSE_R;
-                        const angle = Math.atan2(dy, dx);
-                        // Pull toward cursor slightly
-                        warpX = Math.cos(angle) * force * 20;
-                        warpY = Math.sin(angle) * force * 20;
-                    }
-
-                    p.x += ((p.ox + breathX + warpX) - p.x) * 0.08;
-                    p.y += ((p.oy + breathY + warpY) - p.y) * 0.08;
-                }
-
-                // Draw lines
-                for (let i = 0; i < points.length; i++) {
-                    const p = points[i];
-                    const c = p.col;
-                    const r = p.row;
-
-                    // Distance to mouse for alpha
-                    const dm = Math.sqrt((cx - p.x) * (cx - p.x) + (cy - p.y) * (cy - p.y));
-                    const nearMouse = dm < MOUSE_R;
-                    const baseAlpha = nearMouse ? 0.06 + ((MOUSE_R - dm) / MOUSE_R) * 0.12 : 0.04;
-
-                    // Right neighbor
-                    if (c < cols - 1) {
-                        const right = points[i + 1];
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(right.x, right.y);
-                        if (nearMouse) {
-                            const pinkAmt = (MOUSE_R - dm) / MOUSE_R;
-                            const rr = Math.round(78 + (255 - 78) * pinkAmt * 0.5);
-                            const gg = Math.round(139 + (153 - 139) * pinkAmt * 0.5);
-                            const bb = Math.round(196 + (190 - 196) * pinkAmt * 0.5);
-                            ctx.strokeStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + baseAlpha + ')';
-                        } else {
-                            ctx.strokeStyle = 'rgba(78, 139, 196, ' + baseAlpha + ')';
-                        }
-                        ctx.lineWidth = 0.6;
-                        ctx.stroke();
-                    }
-
-                    // Bottom neighbor
-                    if (r < rows - 1) {
-                        const bottom = points[i + cols];
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(bottom.x, bottom.y);
-                        if (nearMouse) {
-                            const pinkAmt = (MOUSE_R - dm) / MOUSE_R;
-                            const rr = Math.round(78 + (255 - 78) * pinkAmt * 0.5);
-                            const gg = Math.round(139 + (153 - 139) * pinkAmt * 0.5);
-                            const bb = Math.round(196 + (190 - 196) * pinkAmt * 0.5);
-                            ctx.strokeStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + baseAlpha + ')';
-                        } else {
-                            ctx.strokeStyle = 'rgba(78, 139, 196, ' + baseAlpha + ')';
-                        }
-                        ctx.lineWidth = 0.6;
-                        ctx.stroke();
-                    }
-
-                    // Draw vertex dot near cursor
-                    if (nearMouse) {
-                        const f = (MOUSE_R - dm) / MOUSE_R;
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, 1 + f * 2.5, 0, Math.PI * 2);
-                        ctx.fillStyle = 'rgba(78, 139, 196, ' + (f * 0.35) + ')';
-                        ctx.fill();
-                    }
-                }
-
-                requestAnimationFrame(animateCanvas);
-            }
-            animateCanvas();
 
             // ===== TYPEWRITER =====
             const prompts = [

@@ -160,9 +160,22 @@
     }
     animateCursor();
 
-    document.querySelectorAll('a, button, .text-box').forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+    // Delegated from the document rather than bound element-by-element, so
+    // controls added after load are covered too — the language toggle is
+    // injected into the navbar by site-controls.js.
+    const INTERACTIVE = 'a, button, .text-box, .lfc-btn, .menu-toggle, [role="button"]';
+    let hovered = null;
+
+    document.addEventListener('mouseover', (e) => {
+      const el = e.target instanceof Element ? e.target.closest(INTERACTIVE) : null;
+      if (el === hovered) return;
+      hovered = el;
+      ring.classList.toggle('hovering', !!el);
+    });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+      hovered = null;
+      ring.classList.remove('hovering');
     });
 
     // ===== Scroll Progress Bar =====

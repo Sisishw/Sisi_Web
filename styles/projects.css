@@ -36,98 +36,6 @@ body {
     transition: width 0.1s linear;
 }
 
-/* ===== Background Canvas ===== */
-#projCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* ===== Grain ===== */
-.grain {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 200px;
-}
-
-/* ===== Aurora Background ===== */
-.aurora {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.aurora-orb {
-    position: absolute;
-    border-radius: 50%;
-    will-change: transform;
-}
-
-.orb-pink {
-    width: 680px;
-    height: 680px;
-    background: radial-gradient(circle, rgba(255, 100, 160, 0.18) 0%, rgba(255, 153, 190, 0.08) 40%, transparent 70%);
-    top: -160px;
-    right: -80px;
-    filter: blur(38px);
-    animation: orbDrift1 22s ease-in-out infinite alternate;
-}
-
-.orb-blue {
-    width: 750px;
-    height: 750px;
-    background: radial-gradient(circle, rgba(60, 130, 210, 0.14) 0%, rgba(78, 139, 196, 0.06) 40%, transparent 70%);
-    bottom: -220px;
-    left: -120px;
-    filter: blur(45px);
-    animation: orbDrift2 28s ease-in-out infinite alternate;
-}
-
-.orb-sky {
-    width: 520px;
-    height: 520px;
-    background: radial-gradient(circle, rgba(120, 190, 255, 0.12) 0%, rgba(150, 203, 252, 0.05) 45%, transparent 70%);
-    top: 42%;
-    left: 38%;
-    filter: blur(40px);
-    animation: orbDrift3 19s ease-in-out infinite alternate;
-}
-
-.orb-deep {
-    width: 460px;
-    height: 460px;
-    background: radial-gradient(circle, rgba(255, 153, 190, 0.15) 0%, rgba(255, 100, 160, 0.05) 50%, transparent 70%);
-    bottom: 8%;
-    right: 3%;
-    filter: blur(48px);
-    animation: orbDrift1 24s ease-in-out 6s infinite alternate;
-}
-
-@keyframes orbDrift1 {
-    from { margin-top: 0; margin-left: 0; }
-    to   { margin-top: 60px; margin-left: 80px; }
-}
-
-@keyframes orbDrift2 {
-    from { margin-top: 0; margin-left: 0; }
-    to   { margin-top: -50px; margin-left: -60px; }
-}
-
-@keyframes orbDrift3 {
-    from { margin-top: 0; margin-left: 0; }
-    to   { margin-top: 40px; margin-left: -50px; }
-}
-
 /* ===== Custom Cursor (matches contact page) ===== */
 .cursor-dot {
     position: fixed;
@@ -138,7 +46,8 @@ body {
     pointer-events: none;
     z-index: 9998;
     transform: translate(-50%, -50%);
-    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 .cursor-dot.on-section {
@@ -147,55 +56,33 @@ body {
     background: rgba(255, 153, 190, 0.35);
 }
 
-.cursor-cross {
-    position: fixed;
+/* The dot is the whole cursor, so it carries the hover feedback —
+   it grows and gains a ring over anything clickable. */
+.cursor-dot.hover {
+    width: 16px;
+    height: 16px;
+    background: #FFC2D9;
+    box-shadow: 0 0 0 1.5px rgba(255, 153, 190, 0.6);
+}
+
+.cursor-dot.on-section.hover {
     width: 32px;
     height: 32px;
-    pointer-events: none;
-    z-index: 9997;
-    transform: translate(-50%, -50%);
-    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-    opacity: 0.4;
+    background: rgba(255, 194, 217, 0.5);
+    box-shadow: 0 0 0 1.5px #FF99BE;
 }
 
-.cursor-cross::before,
-.cursor-cross::after {
-    content: '';
-    position: absolute;
-    background: #FF99BE;
-    border-radius: 1px;
-    transition: all 0.3s ease;
-}
-
-.cursor-cross::before {
-    width: 1.5px;
-    height: 100%;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-}
-
-.cursor-cross::after {
-    width: 100%;
-    height: 1.5px;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-}
-
-.cursor-cross.hover {
-    width: 48px;
-    height: 48px;
-    opacity: 0.7;
-}
-
-.cursor-cross.hover::before,
-.cursor-cross.hover::after {
-    background: #FFC2D9;
-}
-
-.cursor-cross.on-section {
-    opacity: 0;
+/* ===== Cursor consistency for nav chrome =====
+   This page hides the OS pointer and draws its own. Anything that sets
+   `cursor: pointer` — nav links, the burger, the language toggle that
+   site-controls.js injects — would otherwise show both pointers at
+   once. `body` prefix out-specifies site-controls.css, which loads
+   after this file. */
+body .nav-list li a,
+body .menu-toggle,
+body .lang-font-controls,
+body .lfc-btn {
+    cursor: none;
 }
 
 /* ===== Navigation ===== */
@@ -288,7 +175,6 @@ body {
     opacity: 0;
     animation: fadeUp 1.2s ease forwards 0.8s;
 }
-
 
 .scroll-indicator {
     position: absolute;
@@ -406,6 +292,9 @@ body {
 .proj-tab {
     display: flex;
     align-items: center;
+    /* Share out the column's full height so the list always hugs the
+       panel beside it, whatever the project count. */
+    flex: 1 1 auto;
     gap: 14px;
     padding: 20px 22px;
     background: none;
@@ -495,7 +384,8 @@ body {
 /* Panel */
 .browser-panel {
     flex: 1;
-    min-height: 420px;
+    /* No floor height — the container hugs whichever side is taller,
+       so the tab column never trails off into empty space. */
     padding: 44px 48px;
     overflow-y: auto;
 }
@@ -1641,7 +1531,7 @@ body {
     .nav-list li a { font-size: 16px; }
 
     body { cursor: auto; }
-    .cursor-dot, .cursor-cross { display: none; }
+    .cursor-dot { display: none; }
     * { cursor: auto !important; }
 
     .hero { padding: 0 25px; }

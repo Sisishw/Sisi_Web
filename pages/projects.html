@@ -12,18 +12,7 @@
 
 <body>
     <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-cross" id="cursorCross"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
-    <canvas id="projCanvas"></canvas>
-    <div class="grain"></div>
-
-    <!-- Aurora background (replaces waveform canvas) -->
-    <div class="aurora" id="aurora">
-        <div class="aurora-orb orb-pink"></div>
-        <div class="aurora-orb orb-blue"></div>
-        <div class="aurora-orb orb-sky"></div>
-        <div class="aurora-orb orb-deep"></div>
-    </div>
 
     <!-- Nav -->
     <header>
@@ -390,127 +379,45 @@
         });
 
         // ===== Custom Cursor (matches contact page) =====
+        // A single dot follows the pointer — the trailing crosshair layer
+        // was removed along with the animated background.
         const dot = document.getElementById('cursorDot');
-        const cross = document.getElementById('cursorCross');
-        let cx = -100, cy = -100, rx = -100, ry = -100;
+        let cx = -100, cy = -100;
 
         document.addEventListener('mousemove', (e) => { cx = e.clientX; cy = e.clientY; });
 
         function animateCursor() {
             dot.style.left = cx + 'px';
             dot.style.top = cy + 'px';
-            rx += (cx - rx) * 0.1;
-            ry += (cy - ry) * 0.1;
-            cross.style.left = rx + 'px';
-            cross.style.top = ry + 'px';
             requestAnimationFrame(animateCursor);
         }
         animateCursor();
 
-        document.querySelectorAll('a, button, .proj-tab').forEach(el => {
-            el.addEventListener('mouseenter', () => cross.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cross.classList.remove('hover'));
+        // Delegated from the document rather than bound element-by-element,
+        // so it also covers controls that appear after load: the language
+        // toggle injected by site-controls.js and the coursework panel that
+        // re-renders on every tab click.
+        const INTERACTIVE = 'a, button, .proj-tab, .lfc-btn, .menu-toggle, [role="button"]';
+        let hovered = null;
+
+        document.addEventListener('mouseover', (e) => {
+            const el = e.target instanceof Element ? e.target.closest(INTERACTIVE) : null;
+            if (el === hovered) return;
+            hovered = el;
+            dot.classList.toggle('hover', !!el);
         });
 
+        document.documentElement.addEventListener('mouseleave', () => {
+            hovered = null;
+            dot.classList.remove('hover');
+        });
+
+        // Grow the dot over content sections
         const sectionEls = document.querySelectorAll('.proj-section, .browser, .proj-card');
         sectionEls.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                dot.classList.add('on-section');
-                cross.classList.add('on-section');
-            });
-            el.addEventListener('mouseleave', () => {
-                dot.classList.remove('on-section');
-                cross.classList.remove('on-section');
-            });
+            el.addEventListener('mouseenter', () => dot.classList.add('on-section'));
+            el.addEventListener('mouseleave', () => dot.classList.remove('on-section'));
         });
-
-        // ===== Morphing Mesh Canvas (matches contact page) =====
-        const projCanvas = document.getElementById('projCanvas');
-        const pctx = projCanvas.getContext('2d');
-
-        let cw, ch, cols, rows;
-        const SPACING = 50;
-        const MOUSE_R = 160;
-        let points = [];
-        let time = 0;
-
-        function initMesh() {
-            cw = projCanvas.width = window.innerWidth;
-            ch = projCanvas.height = window.innerHeight;
-            cols = Math.ceil(cw / SPACING) + 2;
-            rows = Math.ceil(ch / SPACING) + 2;
-            points = [];
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    points.push({
-                        ox: c * SPACING - SPACING / 2,
-                        oy: r * SPACING - SPACING / 2,
-                        x:  c * SPACING - SPACING / 2,
-                        y:  r * SPACING - SPACING / 2,
-                        col: c, row: r,
-                    });
-                }
-            }
-        }
-        initMesh();
-        window.addEventListener('resize', initMesh);
-
-        function animateMesh() {
-            pctx.clearRect(0, 0, cw, ch);
-            time += 0.008;
-
-            for (let i = 0; i < points.length; i++) {
-                const p = points[i];
-                const breathX = Math.sin(time + p.ox * 0.01 + p.oy * 0.008) * 3;
-                const breathY = Math.cos(time * 0.9 + p.oy * 0.01 + p.ox * 0.006) * 3;
-                const dx = cx - p.ox, dy = cy - p.oy;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                let warpX = 0, warpY = 0;
-                if (dist < MOUSE_R && dist > 0) {
-                    const force = (MOUSE_R - dist) / MOUSE_R;
-                    const angle = Math.atan2(dy, dx);
-                    warpX = Math.cos(angle) * force * 20;
-                    warpY = Math.sin(angle) * force * 20;
-                }
-                p.x += ((p.ox + breathX + warpX) - p.x) * 0.08;
-                p.y += ((p.oy + breathY + warpY) - p.y) * 0.08;
-            }
-
-            for (let i = 0; i < points.length; i++) {
-                const p = points[i];
-                const dm = Math.sqrt((cx - p.x) * (cx - p.x) + (cy - p.y) * (cy - p.y));
-                const nearMouse = dm < MOUSE_R;
-                const baseAlpha = nearMouse ? 0.06 + ((MOUSE_R - dm) / MOUSE_R) * 0.12 : 0.04;
-
-                function drawLine(other) {
-                    pctx.beginPath();
-                    pctx.moveTo(p.x, p.y);
-                    pctx.lineTo(other.x, other.y);
-                    if (nearMouse) {
-                        const f = (MOUSE_R - dm) / MOUSE_R;
-                        pctx.strokeStyle = 'rgba(255,' + Math.round(153 - f * 30) + ',' + Math.round(190 - f * 40) + ',' + baseAlpha + ')';
-                    } else {
-                        pctx.strokeStyle = 'rgba(220, 170, 185, ' + baseAlpha + ')';
-                    }
-                    pctx.lineWidth = 0.6;
-                    pctx.stroke();
-                }
-
-                if (p.col < cols - 1) drawLine(points[i + 1]);
-                if (p.row < rows - 1) drawLine(points[i + cols]);
-
-                if (nearMouse) {
-                    const f = (MOUSE_R - dm) / MOUSE_R;
-                    pctx.beginPath();
-                    pctx.arc(p.x, p.y, 1 + f * 2.5, 0, Math.PI * 2);
-                    pctx.fillStyle = 'rgba(255, 153, 190, ' + (f * 0.4) + ')';
-                    pctx.fill();
-                }
-            }
-
-            requestAnimationFrame(animateMesh);
-        }
-        animateMesh();
 
         // ===== Scroll indicator fade =====
         const scrollIndicator = document.getElementById('scrollIndicator');
@@ -541,16 +448,6 @@
         }
         setTimeout(cyclePhrases, 3000);
 
-        // ===== Aurora scroll parallax =====
-        const orbs = document.querySelectorAll('.aurora-orb');
-        const parallaxFactors = [0.14, -0.09, 0.07, -0.11];
-        window.addEventListener('scroll', () => {
-            const sy = window.scrollY;
-            orbs.forEach((orb, i) => {
-                orb.style.transform = `translateY(${sy * parallaxFactors[i]}px)`;
-            });
-        }, { passive: true });
-
         // ===== Course project data =====
         const projects = [
         {
@@ -575,31 +472,7 @@
                 num: '04', year: 'Spring 2024', title: 'Lyric Video',
                 desc: 'Created a lyric video focused on conveying emotional depth through visual storytelling. My first experience with Adobe After Effects — learning motion design from scratch.',
                 tags: ['After Effects', 'Motion Design', 'Storytelling'],
-                video: '../assets/videos/final.mp4', videoLabel: 'View Video'
-            },
-            {
-                num: '05', year: 'Spring 2024', title: 'Visual Representation Drawings',
-                desc: 'Explored compelling visual compositions using a limited set of tools — focusing on fundamental design building blocks like shape, contrast, balance, and texture.',
-                tags: ['Visual Design', 'Composition', 'Drawing'],
-                images: [
-                    '../assets/images/visualRep/IMG_3600.png',
-                    '../assets/images/visualRep/IMG_3608.png',
-                    '../assets/images/visualRep/IMG_3609.png',
-                    '../assets/images/visualRep/IMG_4538.png',
-                    '../assets/images/visualRep/IMG_4688.png',
-                    '../assets/images/visualRep/IMG_4689.png',
-                    '../assets/images/visualRep/IMG_4825.png',
-                    '../assets/images/visualRep/IMG_5385.png',
-                    '../assets/images/visualRep/IMG_5461.png',
-                    '../assets/images/visualRep/IMG_5808%202.png',
-                    '../assets/images/visualRep/IMG_6479%202.png'
-                ], imageLabel: 'View Process'
-            },
-            {
-                num: '06', year: '2023', title: 'Library Notification App',
-                desc: 'Collaborated with the school library to build an automatic email notification system reminding students to return borrowed books on time.',
-                tags: ['App Development', 'Automation', 'Email'],
-                video: '../assets/videos/library.MOV', videoLabel: 'View Demo'
+                link: { href: 'https://youtu.be/UfnGzoyE9AU', label: 'Watch on YouTube', external: true }
             }
         ];
 
@@ -625,44 +498,13 @@
             const p = projects[idx];
             const panel = document.getElementById('browserPanel');
 
+            // Internal project pages stay in this tab — only genuinely
+            // external destinations (YouTube, Medium, …) open a new one.
             let actionHTML = '';
             if (p.link) {
-                actionHTML = `<a href="${p.link.href}" target="_blank" class="panel-open-btn">${p.link.label} <span>&#8599;</span></a>`;
-            } else if (p.video) {
-                actionHTML = `
-                    <button class="media-toggle" data-media-id="panel-media-reveal" data-orig-label="${p.videoLabel}">
-                        <span class="toggle-icon">+</span> ${p.videoLabel}
-                    </button>
-                    <div class="media-reveal" id="panel-media-reveal">
-                        <video controls preload="metadata"><source src="${p.video}" type="video/mp4"></video>
-                    </div>`;
-            } else if (p.images) {
-                const slides = p.images.map((src, i) =>
-                    `<div class="gallery-slide"><img src="${src}" alt="${p.title} — ${i + 1}"></div>`
-                ).join('');
-                const dotsHTML = p.images.map((_, i) =>
-                    `<button class="gallery-dot${i === 0 ? ' active' : ''}" data-idx="${i}"></button>`
-                ).join('');
-                actionHTML = `
-                    <button class="media-toggle" data-media-id="panel-media-reveal" data-orig-label="${p.imageLabel}">
-                        <span class="toggle-icon">+</span> ${p.imageLabel}
-                    </button>
-                    <div class="media-reveal gallery-reveal" id="panel-media-reveal">
-                        <div class="gallery">
-                            <div class="gallery-track">${slides}</div>
-                            <button class="gallery-arrow gallery-prev">&#8592;</button>
-                            <button class="gallery-arrow gallery-next">&#8594;</button>
-                            <div class="gallery-dots">${dotsHTML}</div>
-                        </div>
-                    </div>`;
-            } else if (p.image) {
-                actionHTML = `
-                    <button class="media-toggle" data-media-id="panel-media-reveal" data-orig-label="${p.imageLabel}">
-                        <span class="toggle-icon">+</span> ${p.imageLabel}
-                    </button>
-                    <div class="media-reveal" id="panel-media-reveal">
-                        <img src="${p.image}" alt="${p.title}">
-                    </div>`;
+                const target = p.link.external ? ' target="_blank" rel="noopener"' : '';
+                const arrow = p.link.external ? '&#8599;' : '&#8594;';
+                actionHTML = `<a href="${p.link.href}"${target} class="panel-open-btn">${p.link.label} <span>${arrow}</span></a>`;
             }
 
             const tagsHTML = p.tags.map(t => `<span>${t}</span>`).join('');
@@ -680,54 +522,8 @@
                 </div>
             `;
 
-            // Bind media toggle inside panel
-            panel.querySelectorAll('.media-toggle').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const target = document.getElementById(btn.dataset.mediaId);
-                    const isOpen = target.classList.contains('open');
-                    target.classList.toggle('open');
-                    btn.classList.toggle('open');
-                    btn.innerHTML = isOpen
-                        ? `<span class="toggle-icon">+</span> ${btn.dataset.origLabel}`
-                        : `<span class="toggle-icon">&times;</span> Close`;
-                });
-            });
-
-            // Gallery init
-            if (p.images) {
-                const galleryEl = panel.querySelector('.gallery');
-                if (galleryEl) {
-                    const track  = galleryEl.querySelector('.gallery-track');
-                    const slides = galleryEl.querySelectorAll('.gallery-slide');
-                    const gdots  = galleryEl.querySelectorAll('.gallery-dot');
-                    const gPrev  = galleryEl.querySelector('.gallery-prev');
-                    const gNext  = galleryEl.querySelector('.gallery-next');
-                    let cur = 0;
-
-                    function goTo(n) {
-                        cur = ((n % slides.length) + slides.length) % slides.length;
-                        track.style.transform = `translateX(-${cur * 100}%)`;
-                        gdots.forEach((d, i) => d.classList.toggle('active', i === cur));
-                    }
-
-                    gPrev.addEventListener('click', () => goTo(cur - 1));
-                    gNext.addEventListener('click', () => goTo(cur + 1));
-                    gdots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
-
-                    let touchStartX = 0;
-                    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-                    track.addEventListener('touchend', e => {
-                        const delta = touchStartX - e.changedTouches[0].clientX;
-                        if (Math.abs(delta) > 40) goTo(delta > 0 ? cur + 1 : cur - 1);
-                    });
-                }
-            }
-
-            // Extend cursor ring to new links/buttons
-            panel.querySelectorAll('a, button').forEach(el => {
-                el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-                el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
-            });
+            // Cursor feedback for the freshly rendered panel is handled by the
+            // delegated mouseover listener above — nothing to bind here.
         }
 
         renderPanel(0);
