@@ -143,6 +143,23 @@ body * {
   font-family: var(--site-font) !important;
 }
 
+/* ------------------------------------------------------------
+   "Playground" in the navbar
+   The one nav item that isn't a normal section, so it gets its
+   own face — Chonburi, which is already loaded above. Deliberately
+   opts out of --site-font; `a.nav-playground` outranks `body *`,
+   so the !important on both still lands here.
+
+   Size is left inherited so it stays level with its neighbours;
+   only the typeface and the tracking change.
+   ------------------------------------------------------------ */
+a.nav-playground {
+  font-family: 'Chonburi', 'SiteCN-Zhushi', 'SiteCN-Kai',
+               Georgia, 'Times New Roman', serif !important;
+  font-weight: 400 !important;   /* Chonburi ships one weight; faux-bold muddies it */
+  letter-spacing: 0.4px;
+}
+
 /* ============================================================
    CONTROL CLUSTER (injected top-right by site-controls.js)
    ============================================================ */

@@ -8,9 +8,79 @@
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="stylesheet" href="styles/index.css">
   <link rel="stylesheet" href="assets/css/site-controls.css">
+  <link rel="stylesheet" href="assets/css/loader.css">
+
+  <!-- The loader has to be decided BEFORE the first paint, otherwise
+       the hero flashes for a frame underneath it. This is the only
+       thing that needs to run that early — the rest is loader.js.
+       It plays once per browsing session, so coming back Home from
+       another page doesn't replay it. -->
+  <script>
+    (function () {
+      var PLAY_EVERY_VISIT = false;   // true = replay on every page load
+
+      var seen = false;
+      if (!PLAY_EVERY_VISIT) {
+        try { seen = sessionStorage.getItem('sisiLoaderSeen') === '1'; } catch (e) {}
+      }
+      if (seen) {
+        document.documentElement.classList.add('loader-skip');
+      } else {
+        document.documentElement.classList.add('is-loading');
+        // Start at the top; the hero is the thing being revealed.
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      }
+    })();
+  </script>
 </head>
 
 <body class="main-page">
+
+  <!-- ===== Loading screen (index only) ===== -->
+  <div class="site-loader" id="siteLoader" aria-hidden="true">
+    <div class="ldr-glow"></div>
+
+    <div class="ldr-curtains">
+      <div class="ldr-panel" style="--p:0"></div>
+      <div class="ldr-panel" style="--p:1"></div>
+      <div class="ldr-panel" style="--p:2"></div>
+      <div class="ldr-panel" style="--p:3"></div>
+      <div class="ldr-panel" style="--p:4"></div>
+    </div>
+
+    <div class="ldr-content">
+      <div class="ldr-mark" data-no-i18n>
+        <span class="ldr-char" style="--i:0"><span>S</span></span>
+        <span class="ldr-char" style="--i:1"><span>I</span></span>
+        <span class="ldr-char" style="--i:2"><span>S</span></span>
+        <span class="ldr-char" style="--i:3"><span>I</span></span>
+        <span class="ldr-char ldr-space" style="--i:4"></span>
+        <span class="ldr-char" style="--i:5"><span>W</span></span>
+        <span class="ldr-char" style="--i:6"><span>A</span></span>
+        <span class="ldr-char" style="--i:7"><span>N</span></span>
+        <span class="ldr-char" style="--i:8"><span>G</span></span>
+      </div>
+
+      <div class="ldr-rule"><div class="ldr-rule-fill"></div></div>
+
+      <p class="ldr-sub">Designer · Developer · Creator</p>
+      <p class="ldr-hint">Click anywhere to speed up</p>
+
+      <!-- The corners live inside .ldr-content (positioned, so they
+           don't affect the centring) purely so the whole set fades
+           out together when the curtain lifts. -->
+      <div class="ldr-corner is-left">
+        Loading<span class="ldr-dots" data-no-i18n><span>.</span><span>.</span><span>.</span></span>
+      </div>
+
+      <div class="ldr-corner is-right">
+        <span class="ldr-count">000</span><span class="ldr-pct">%</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/loader.js"></script>
+
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <header>
@@ -21,7 +91,7 @@
         <li><a href="pages/experience.html">Experience</a></li>
         <li><a href="pages/projects.html">Projects</a></li>
         <li><a href="pages/education.html">Education</a></li>
-        <li><a href="pages/interest.html">Interest</a></li>
+        <li><a href="pages/interest.html" class="nav-playground">Playground</a></li>
         <li><a href="pages/contact.html">Contact</a></li>
       </ul>
     </nav>

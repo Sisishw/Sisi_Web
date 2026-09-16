@@ -30,7 +30,7 @@ window.SITE_I18N = {
     "Experience": "经历",
     "Projects": "项目",
     "Education": "教育",
-    "Interest": "兴趣",
+    "Playground": "游乐场",
     "Contact": "联系",
 
     /* ---------- FOOTER (all pages) ---------- */
@@ -57,6 +57,10 @@ window.SITE_I18N = {
     /* ====================================================
        HOME (index.html)
        ==================================================== */
+    /* Loading screen */
+    "Loading": "加载中",
+    "Click anywhere to speed up": "点击任意位置加速",
+
     "Get To Know Sisi Wang": "你好！我是王小鱼:)",
     "Designer · Developer · Creator": "设计 · 开发 · 创作",
     "About": "关于我",
@@ -273,56 +277,66 @@ window.SITE_I18N = {
    + "最重要的是，我希望充分利用大学提供的各种机会，积极参与校园社区建设，在实践中不断发展自己，成长为更具领导力与创造力的设计与技术实践者。",
 
     /* ====================================================
-       INTEREST (pages/interest.html)
+       PLAYGROUND (pages/interest.html)
+       ----------------------------------------------------
+       The items themselves live in assets/js/playground.js.
+       Each one contributes three strings here: its title, its
+       tag, and the note shown when you open it. Add the same
+       three whenever you add an item there.
        ==================================================== */
-    "BEYOND THE SCREEN": "学业之外",
-    "SCUBA DIVING": "水肺潜水",
-    "ART & DRAWING": "艺术与绘画",
-    "TENNIS": "网球",
-    "VOLLEYBALL": "排球",
-    "TRACK & FIELD": "田径",
-    "PEKING OPERA": "京剧",
-    "CALLIGRAPHY": "书法",
-    "CROCHET": "钩针编织",
-    "PIANO": "钢琴",
-    /* ↓ replace each "" with your 中文 ↓ */
-    "passions · 1 person": "个爱好 · 1个我",
-    "Beneath": "海面",
-    "the Surface": "之下",
-    "I'm an advanced certified scuba diver with a deep passion for the ocean and the natural environment. Being underwater feels like entering a whole new world, and I love exploring marine life up close. Scuba diving perfectly combines my love for outdoor sports and adventure, allowing me to stay active while connecting with nature in one of its most awe-inspiring forms.": 
-    "我是一名高级认证的潜水员，对海洋与自然环境有着深厚的热爱。潜入水下的感觉仿佛进入了一个全新的世界，让我能够近距离探索丰富的海洋生物与生态系统。潜水这项运动将我的户外运动兴趣与探索精神完美结合，使我能够在保持活跃与挑战自我的同时，与自然建立更直接、更沉浸式的连接，体验大自然最令人敬畏的一面。",
-    "Stories": "笔触中",
-    "in Strokes": "的故事",
-    "I've grown extremely passionate about expressing myself through art. In high school, I was part of the school art team and had the opportunity to exhibit my work internationally. Some of my drawings have even received awards, which has been incredibly motivating and affirming. Art has become one of my favorite ways to explore creativity and tell stories visually.": 
-    "我对通过艺术进行自我表达逐渐产生了浓厚的兴趣。在高中阶段，我曾加入学校艺术团队，并有机会将自己的作品在国际平台上展出。其中一些绘画作品也曾获得奖项，这些经历给予了我极大的鼓励与肯定。艺术成为我探索创造力与表达想法的重要方式之一。我喜欢通过视觉语言讲述故事，在构图、色彩与情绪之间不断尝试与表达，让作品成为连接内在感受与外部世界的媒介。",
-    "Court": "赛场上",
-    "Champion": "的冠军",
-    "I started learning tennis when I first entered high school and quickly fell in love with the sport. Through consistent practice and dedication, I worked my way up to become a varsity tennis player by the end of high school. One of my proudest moments was leading our team to win the championship (the first time in 14 years) marking a memorable highlight in my athletic journey.": 
-    "我在高中开始接触网球，并很快对这项运动产生了浓厚的兴趣。通过持续的训练与投入，我逐渐从零基础成长为校队正式队员，并在高三时进入校队阵容。我最自豪的时刻之一，是带领球队赢得阔别14年的冠军。这不仅是团队努力的成果，也成为我体育生涯中一个非常重要且难忘的里程碑，让我深刻体会到坚持、协作与信念的力量。",
-    "Team": "团队",
-    "Spirit": "精神",
-    "I started playing volleyball in 9th grade, teaching myself the basics out of pure interest and determination. Over time, my skills improved, and I earned a spot on my high school's varsity team, where we proudly finished second in a major tournament. Even now in college, I continue to play volleyball for fun through intramural games — it's a sport I genuinely enjoy and a great way to stay active and connected with others.": 
-    "我在九年级时开始接触排球，出于兴趣与坚持自学了基本技术，并在不断练习中逐渐提升水平，最终进入高中校队，成为校队成员之一。在高中比赛中，我们团队在一项重要赛事中获得了第二名的成绩。即使进入大学后，我仍然通过校内的 intramural 联赛继续打排球。这项运动不仅是我保持活跃的方式，也让我能够持续享受团队合作的乐趣，并在与他人的互动中保持连接。",
-    "Natural": "自然",
-    "Talent": "天赋",
-    "Track and field is the sport where I discovered my natural talent. Without any formal training, I was selected for my high school team and quickly made my mark by earning first place for two consecutive years. As I continued to develop my technique and strength, I became one of the top five throwers throughout the tournament circuit — an experience that not only boosted my confidence but also deepened my passion for athletics.": 
-    "田径是我最早发现自己潜在能力的运动项目。在没有接受系统训练的情况下，我被选入校田径队，并迅速在比赛中崭露头角，连续两年获得第一名的成绩。随着训练的深入，我不断提升自己的技术与力量水平，并逐渐成长为赛事体系中排名前五的投掷选手之一。这段经历不仅显著提升了我的自信心，也让我更加坚定了对体育与竞技精神的热爱。",
-    "Cultural": "文化",
-    "Roots": "之根",
-    "I've been learning Peking Opera since first grade, and it has become a meaningful part of how I connect with and represent my culture. Over the years, I've had the honor of performing abroad and on prestigious stages like the National Theatre. During high school, I continued to share this traditional art form by performing at international events, proudly representing my cultural roots and introducing others to the beauty and history of Peking Opera.": 
-    "我在小学一年级开始学习京剧，这段经历逐渐成为我连接与表达文化认同的重要方式。多年来，我有幸在海外以及国家大剧院等重要舞台进行演出，在不同文化环境中展示这一传统艺术形式。在高中阶段，我继续通过参与国际活动进行表演，代表自己的文化背景，将京剧的美感与历史传递给更多观众。这段经历让我在文化传承与跨文化交流之间建立了更深的理解，也让我更加珍视自身文化根源的意义。",
-    "Ink &": "笔墨",
-    "Heritage": "传承",
-    "Chinese calligraphy has been another meaningful way for me to express and share my culture. I began learning it in first grade and later earned certification. In high school, I actively supported the Chinese Culture Club, especially during Lunar New Year celebrations, by showcasing calligraphy to help spread cultural awareness. Through these experiences, I've been able to connect with both my heritage and the local community, using art to build cultural understanding and appreciation.": 
-    "书法是我表达与传播文化的重要方式之一。我从小学一年级开始学习书法，并在之后获得相关认证。在高中阶段，我积极参与中文文化社团的活动，尤其是在春节等传统节日中，通过书法展示与现场互动，帮助传播中华文化的魅力。这些经历让我能够以艺术为媒介连接自己的文化根源与更广泛的社区，在交流与展示中增进不同文化之间的理解与欣赏。",
-    "Quiet": "静默",
-    "Creativity": "的创造",
-    "Crochet is a light but meaningful hobby I discovered during my last year of high school. I taught myself everything through curiosity and trial and error, picking it up during my free time as a way to unwind. It quickly became more than just a pastime — crocheting helps me calm my mind, stay focused, and find moments of peace in busy days. It's a simple yet deeply personal form of self-care and creativity.": 
-    "钩针编织是我在高中最后一年发现的一项轻松却意义深远的爱好。我通过好奇心与不断尝试自学了全部基础，并在空闲时间进行练习，将其作为一种放松方式。随着时间推移，这项活动逐渐超越了单纯的兴趣爱好，成为帮助我平复情绪、集中注意力的重要方式。在忙碌的日常中，钩针编织让我找到片刻的安静与专注，也成为一种简单却深度的自我疗愈与创造性表达。",
-    "Keys to": "链接",
-    "Connection": "之钥",
-    "I've been learning the piano since I was five, and although I had performance experiences before high school, I eventually took a break from playing. However, my passion reignited once I entered high school. I challenged myself by self-learning difficult classical piano pieces and auditioned for the school's music team. After two years of perseverance, I finally earned a spot in my senior year — representing my school and connecting with musicians from other schools in different countries, deepening my love for music and performance.": 
-    "我从五岁开始学习钢琴，在高中之前已有一定的演出经历，但后来曾一度中断练习。然而进入高中后，我对音乐的热情再次被唤醒，并重新投入到钢琴学习中。我通过自学挑战高难度的古典钢琴曲，并多次参加学校音乐团队的试音。在两年的持续坚持后，我终于在高三成功加入校音乐团队，代表学校参与演出，并在与来自不同国家学校的音乐同伴交流与合作中，进一步加深了我对音乐与舞台表演的热爱。",
+
+    /* ---------- page chrome ---------- */
+    "The things I keep coming back to": "那些我一直在做的事",
+    "↑ Back to surface": "↑ 回到水面",
+    "Drag to swim · click a stack to open it": "拖动即可游动 · 点击图堆展开",
+    "Where you are": "你在这里",
+    "Read more": "查看更多",
+    "← All": "← 全部",
+
+    /* ---------- drifting note cards ---------- */
+    "Everything here floats. Drag anywhere to swim, and the deeper you go the quieter it gets.": "这里的一切都在漂浮。拖动任意位置即可游动，越往深处，越安静。",
+    "— none of this was assigned": "— 这些都不是谁布置的",
+    "You have reached the bottom.": "你已经到底了。",
+    "Thanks for swimming all the way down.": "谢谢你一路游到这里。",
+
+    /* ---------- surface ---------- */
+    "Tennis": "网球",
+    "Varsity · 4 years": "校队 · 四年",
+    "Picked it up my first week of high school and finished as a varsity player. We took the championship — the first one in fourteen years.": "高中第一周开始接触网球，毕业时已是校队正式队员。我们拿下了冠军——学校十四年来的第一个。",
+
+    "Volleyball": "排球",
+    "Self-taught": "自学",
+    "Taught myself the basics in 9th grade out of pure stubbornness, made varsity, finished second at a major tournament. Still playing intramural.": "九年级时凭着一股倔劲自学了基本功，之后进入校队，并在一项重要赛事中获得第二名。现在仍在打校内联赛。",
+
+    "Track & Field": "田径",
+    "Throw · Top 5": "投掷 · 前五",
+    "The sport where I found out I had a natural talent. No formal training, first place two years running, then top five throughout the circuit.": "在这项运动里我第一次发现自己有天赋。没有受过系统训练，却连续两年拿到第一，之后在整个赛事体系中稳居前五。",
+
+    "Art & Drawing": "艺术与绘画",
+    "Exhibited · Awarded": "国际展出 · 获奖",
+    "On the school art team through high school, with work exhibited internationally and a few pieces that picked up awards. Still the fastest way I have of saying something.": "整个高中都在校艺术团队，作品曾在国际平台展出，其中几幅还获了奖。直到现在，画画仍是我表达想法最快的方式。",
+
+    /* ---------- mid water ---------- */
+    "Peking Opera": "京剧",
+    "Since 1st grade": "一年级至今",
+    "Learning it since first grade. I have performed abroad and at the National Theatre, and kept performing at international events through high school.": "从小学一年级开始学京剧。我曾在海外以及国家大剧院演出，高中期间也持续在各类国际活动中表演。",
+
+    "Calligraphy": "书法",
+    "Certified": "已获认证",
+    "Started in first grade, certified later. In high school I ran calligraphy for the Chinese Culture Club, especially around Lunar New Year.": "一年级开始学，后来拿到了认证。高中时我负责中文文化社的书法部分，尤其是春节前后的活动。",
+
+    "Piano": "钢琴",
+    "Since age five": "五岁至今",
+    "Five years old, then a long break, then self-teaching hard classical pieces to audition for the school music team. Two years of auditions before I got the spot.": "五岁开始学，中间停了很久，后来为了考进学校音乐团队，自学高难度古典曲目。试音了两年才拿到那个名额。",
+
+    "Crochet": "钩针编织",
+    "Quiet hours": "安静的时刻",
+    "Taught myself in my last year of high school. It is the hobby I reach for when I need my head to go quiet.": "高中最后一年自学的。每当需要让脑子安静下来，我就会拿起钩针。",
+
+    /* ---------- the bottom ---------- */
+    "Scuba Diving": "水肺潜水",
+    "Advanced certified": "高级认证",
+    "Advanced certified. Being underwater is the closest thing I know to entering a different world, and it is where the rest of this page came from.": "高级认证潜水员。潜入水下是我所知最接近「进入另一个世界」的体验，这整个页面也正是从那里来的。",
 
     /* ====================================================
        CONTACT (pages/contact.html)

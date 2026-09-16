@@ -3,18 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interest - Sisi Wang</title>
+  <title>Playground - Sisi Wang</title>
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
   <link rel="stylesheet" href="../styles/interest.css">
   <link rel="stylesheet" href="../assets/css/site-controls.css">
 </head>
 <body>
 
-  <!-- Grid Overlay (visible grid lines — Swiss style) -->
-  <div class="grid-overlay" id="gridOverlay"></div>
+  <!-- Water: a fixed gradient standing in for the slice of ocean
+       currently on screen. playground.js repaints it as you sink. -->
+  <div class="pg-water"></div>
 
-  <!-- Mouse Glow -->
-  <div class="mouse-glow"></div>
+  <!-- Sun shafts — fade out once you leave the shallows. -->
+  <div class="pg-rays" id="pgRays" aria-hidden="true">
+    <div class="pg-ray" style="--rx:6%;  --rw:150px; --rr:9deg;  --rd:16s; --rdelay:0s"></div>
+    <div class="pg-ray" style="--rx:24%; --rw:90px;  --rr:6deg;  --rd:21s; --rdelay:-4s"></div>
+    <div class="pg-ray" style="--rx:41%; --rw:190px; --rr:11deg; --rd:18s; --rdelay:-9s"></div>
+    <div class="pg-ray" style="--rx:62%; --rw:110px; --rr:7deg;  --rd:24s; --rdelay:-2s"></div>
+    <div class="pg-ray" style="--rx:79%; --rw:170px; --rr:10deg; --rd:19s; --rdelay:-12s"></div>
+    <div class="pg-ray" style="--rx:92%; --rw:80px;  --rr:5deg;  --rd:15s; --rdelay:-6s"></div>
+  </div>
+
+  <!-- ==========================================================
+       THE CANVAS
+       One big plane, dragged around inside a fixed viewport.
+       Its contents are built by playground.js from the ITEMS
+       array — see that file to add or move anything.
+       ========================================================== -->
+  <div class="pg-viewport" id="pgViewport">
+    <div class="pg-world" id="pgWorld"></div>
+  </div>
+
+  <!-- Fish cursor, bubbles and marine snow. -->
+  <canvas class="pg-canvas" id="pgCanvas" aria-hidden="true"></canvas>
 
   <!-- Navigation -->
   <header>
@@ -25,477 +46,95 @@
         <li><a href="experience.html">Experience</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="education.html">Education</a></li>
-        <li><a href="interest.html">Interest</a></li>
+        <li><a href="interest.html" class="nav-playground">Playground</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- =============================================
-       HERO — Kinetic Typography
-       Title scales dramatically on scroll
-       ============================================= -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <span class="hero-eyebrow">BEYOND THE SCREEN</span>
-      <div class="hero-title-wrap">
-        <h1 class="hero-title" id="heroTitle">Interest</h1>
-      </div>
-      <p class="hero-counter"><span id="counterNum">9</span> passions &middot; 1 person</p>
-    </div>
-    <div class="scroll-cue">
-      <span>Scroll</span>
-      <div class="scroll-arrow"></div>
-    </div>
-  </section>
+  <!-- ==========================================================
+       HUD — sits above the water, lets drags pass through.
+       ========================================================== -->
+  <div class="pg-hud">
 
-  <!-- =============================================
-       SECTIONS — Each interest
-       ============================================= -->
+    <div class="pg-title-block">
+      <h1 class="pg-title">Playground</h1>
+      <p class="pg-sub">The things I keep coming back to</p>
+    </div>
 
-  <!-- 01 · SCUBA DIVING -->
-  <section class="interest-section" data-bg="#C2E1FC" data-accent="#4E8BC4" id="sec-1">
-    <div class="section-inner layout-left">
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/diving.JPG" alt="Scuba Diving">
-        </div>
-      </div>
-      <div class="section-content">
-        <div class="content-meta reveal-slide-right">
-          <span class="meta-num">01</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">SCUBA DIVING</span>
-        </div>
-        <h2 class="content-title reveal-slide-right" data-delay="100">
-          Beneath<br>the Surface
-        </h2>
-        <p class="content-body reveal-slide-right" data-delay="200">
-          I'm an advanced certified scuba diver with a deep passion for the ocean
-          and the natural environment. Being underwater feels like entering a whole
-          new world, and I love exploring marine life up close. Scuba diving perfectly
-          combines my love for outdoor sports and adventure, allowing me to stay active
-          while connecting with nature in one of its most awe-inspiring forms.
-        </p>
+    <button class="pg-surface-btn" id="pgSurface" type="button">&uarr; Back to surface</button>
+
+    <div class="pg-hint" id="pgHint">
+      <span class="pg-hint-dot" aria-hidden="true"></span>
+      <span>Drag to swim &middot; click a stack to open it</span>
+    </div>
+
+    <!-- Depth gauge -->
+    <div class="pg-depth" aria-hidden="true">
+      <span class="pg-depth-read" id="pgRead" data-no-i18n>&minus;0 m</span>
+      <div class="pg-depth-rail">
+        <span class="pg-depth-knob" id="pgKnob"></span>
       </div>
     </div>
-    <div class="section-big-num" aria-hidden="true">01</div>
-  </section>
 
-  <!-- 02 · ART -->
-  <section class="interest-section" data-bg="#FFC2D9" data-accent="#FF99BE" id="sec-2">
-    <div class="section-inner layout-right">
-      <div class="section-content">
-        <div class="content-meta reveal-slide-left">
-          <span class="meta-num">02</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">ART & DRAWING</span>
-        </div>
-        <h2 class="content-title reveal-slide-left" data-delay="100">
-          Stories<br>in Strokes
-        </h2>
-        <p class="content-body reveal-slide-left" data-delay="200">
-          I've grown extremely passionate about expressing myself through art.
-          In high school, I was part of the school art team and had the opportunity
-          to exhibit my work internationally. Some of my drawings have even received
-          awards, which has been incredibly motivating and affirming. Art has become
-          one of my favorite ways to explore creativity and tell stories visually.
-        </p>
+    <!-- Minimap — click anywhere on it to jump. -->
+    <div class="pg-map" id="pgMap">
+      <div class="pg-map-inner" id="pgMapInner">
+        <div class="pg-map-view" id="pgMapView"></div>
       </div>
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/drawing2.JPG" alt="Art & Drawing">
-        </div>
-      </div>
+      <div class="pg-map-label">Where you are</div>
     </div>
-    <div class="section-big-num right" aria-hidden="true">02</div>
-  </section>
 
-  <!-- 03 · TENNIS -->
-  <section class="interest-section" data-bg="#96CBFC" data-accent="#4E8BC4" id="sec-3">
-    <div class="section-inner layout-left">
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/tennis.JPG" alt="Tennis">
+  </div>
+
+  <!-- Kept as separate spans so each phrase is its own text node and
+       matches the shared i18n dictionary the way the other pages do. -->
+  <p class="pg-footer">
+    Designed &amp; Developed by <span class="footer-name">Sisi Wang</span>
+    <span class="footer-credit">(with the help of Claude)</span><span
+      data-no-i18n>&nbsp;&middot;&nbsp;</span><span>&copy; 2026 All Rights Reserved</span>
+  </p>
+
+  <!-- ==========================================================
+       LIGHTBOX
+       Level 1: the stack fanned out. Level 2: one image large.
+       Clicking the water behind it closes the whole thing.
+       ========================================================== -->
+  <div class="pg-lb" id="pgLb" role="dialog" aria-modal="true" aria-labelledby="pgLbTitle">
+    <div class="pg-lb-veil" id="pgLbVeil"></div>
+
+    <div class="pg-lb-body" id="pgLbBody">
+
+      <div class="pg-lb-head">
+        <div class="pg-lb-h-left">
+          <p class="pg-lb-tag" id="pgLbTag"></p>
+          <h2 class="pg-lb-title" id="pgLbTitle"></h2>
+          <p class="pg-lb-note" id="pgLbNote"></p>
+        </div>
+        <div class="pg-lb-h-right">
+          <a class="pg-lb-link" id="pgLbLink" href="#" hidden>Read more</a>
+          <button class="pg-lb-back" id="pgLbBack" type="button">&larr; All</button>
+          <button class="pg-lb-close" id="pgLbClose" type="button">Close</button>
         </div>
       </div>
-      <div class="section-content">
-        <div class="content-meta reveal-slide-right">
-          <span class="meta-num">03</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">TENNIS</span>
+
+      <!-- Level 1 -->
+      <div class="pg-spread" id="pgSpread"></div>
+
+      <!-- Level 2 -->
+      <div class="pg-focus">
+        <div class="pg-focus-stage">
+          <button class="pg-arrow" id="pgPrev" type="button" aria-label="Previous">&#8592;</button>
+          <img class="pg-focus-img" id="pgFocusImg" alt="" draggable="false">
+          <button class="pg-arrow" id="pgNext" type="button" aria-label="Next">&#8594;</button>
         </div>
-        <h2 class="content-title reveal-slide-right" data-delay="100">
-          Court<br>Champion
-        </h2>
-        <p class="content-body reveal-slide-right" data-delay="200">
-          I started learning tennis when I first entered high school and quickly
-          fell in love with the sport. Through consistent practice and dedication,
-          I worked my way up to become a varsity tennis player by the end of high
-          school. One of my proudest moments was leading our team to win the
-          championship (the first time in 14 years) marking a memorable highlight
-          in my athletic journey.
-        </p>
+        <p class="pg-focus-meta" id="pgFocusMeta" data-no-i18n></p>
       </div>
+
     </div>
-    <div class="section-big-num" aria-hidden="true">03</div>
-  </section>
+  </div>
 
-  <!-- 04 · VOLLEYBALL -->
-  <section class="interest-section" data-bg="#FFC2D9" data-accent="#FF99BE" id="sec-4">
-    <div class="section-inner layout-right">
-      <div class="section-content">
-        <div class="content-meta reveal-slide-left">
-          <span class="meta-num">04</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">VOLLEYBALL</span>
-        </div>
-        <h2 class="content-title reveal-slide-left" data-delay="100">
-          Team<br>Spirit
-        </h2>
-        <p class="content-body reveal-slide-left" data-delay="200">
-          I started playing volleyball in 9th grade, teaching myself the basics
-          out of pure interest and determination. Over time, my skills improved,
-          and I earned a spot on my high school's varsity team, where we proudly
-          finished second in a major tournament. Even now in college, I continue
-          to play volleyball for fun through intramural games — it's a sport I
-          genuinely enjoy and a great way to stay active and connected with others.
-        </p>
-      </div>
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/volleyball.JPG" alt="Volleyball">
-        </div>
-      </div>
-    </div>
-    <div class="section-big-num right" aria-hidden="true">04</div>
-  </section>
-
-  <!-- 05 · TRACK AND FIELD -->
-  <section class="interest-section" data-bg="#C2E1FC" data-accent="#4E8BC4" id="sec-5">
-    <div class="section-inner layout-left">
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/tandf.JPEG" alt="Track and Field">
-        </div>
-      </div>
-      <div class="section-content">
-        <div class="content-meta reveal-slide-right">
-          <span class="meta-num">05</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">TRACK & FIELD</span>
-        </div>
-        <h2 class="content-title reveal-slide-right" data-delay="100">
-          Natural<br>Talent
-        </h2>
-        <p class="content-body reveal-slide-right" data-delay="200">
-          Track and field is the sport where I discovered my natural talent.
-          Without any formal training, I was selected for my high school team
-          and quickly made my mark by earning first place for two consecutive
-          years. As I continued to develop my technique and strength, I became
-          one of the top five throwers throughout the tournament circuit — an
-          experience that not only boosted my confidence but also deepened my
-          passion for athletics.
-        </p>
-      </div>
-    </div>
-    <div class="section-big-num" aria-hidden="true">05</div>
-  </section>
-
-  <!-- 06 · PEKING OPERA -->
-  <section class="interest-section" data-bg="#FF99BE" data-accent="#FFC2D9" id="sec-6">
-    <div class="section-inner layout-right">
-      <div class="section-content">
-        <div class="content-meta reveal-slide-left">
-          <span class="meta-num">06</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">PEKING OPERA</span>
-        </div>
-        <h2 class="content-title reveal-slide-left" data-delay="100">
-          Cultural<br>Roots
-        </h2>
-        <p class="content-body reveal-slide-left" data-delay="200">
-          I've been learning Peking Opera since first grade, and it has become
-          a meaningful part of how I connect with and represent my culture.
-          Over the years, I've had the honor of performing abroad and on
-          prestigious stages like the National Theatre. During high school, I
-          continued to share this traditional art form by performing at
-          international events, proudly representing my cultural roots and
-          introducing others to the beauty and history of Peking Opera.
-        </p>
-      </div>
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/oprea.jpg" alt="Peking Opera">
-        </div>
-      </div>
-    </div>
-    <div class="section-big-num right" aria-hidden="true">06</div>
-  </section>
-
-  <!-- 07 · CALLIGRAPHY -->
-  <section class="interest-section" data-bg="#96CBFC" data-accent="#4E8BC4" id="sec-7">
-    <div class="section-inner layout-left">
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/shufa.JPG" alt="Chinese Calligraphy">
-        </div>
-      </div>
-      <div class="section-content">
-        <div class="content-meta reveal-slide-right">
-          <span class="meta-num">07</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">CALLIGRAPHY</span>
-        </div>
-        <h2 class="content-title reveal-slide-right" data-delay="100">
-          Ink &<br>Heritage
-        </h2>
-        <p class="content-body reveal-slide-right" data-delay="200">
-          Chinese calligraphy has been another meaningful way for me to express
-          and share my culture. I began learning it in first grade and later
-          earned certification. In high school, I actively supported the Chinese
-          Culture Club, especially during Lunar New Year celebrations, by
-          showcasing calligraphy to help spread cultural awareness. Through these
-          experiences, I've been able to connect with both my heritage and the
-          local community, using art to build cultural understanding and appreciation.
-        </p>
-      </div>
-    </div>
-    <div class="section-big-num" aria-hidden="true">07</div>
-  </section>
-
-  <!-- 08 · CROCHET -->
-  <section class="interest-section" data-bg="#FFC2D9" data-accent="#FF99BE" id="sec-8">
-    <div class="section-inner layout-right">
-      <div class="section-content">
-        <div class="content-meta reveal-slide-left">
-          <span class="meta-num">08</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">CROCHET</span>
-        </div>
-        <h2 class="content-title reveal-slide-left" data-delay="100">
-          Quiet<br>Creativity
-        </h2>
-        <p class="content-body reveal-slide-left" data-delay="200">
-          Crochet is a light but meaningful hobby I discovered during my last
-          year of high school. I taught myself everything through curiosity and
-          trial and error, picking it up during my free time as a way to unwind.
-          It quickly became more than just a pastime — crocheting helps me calm
-          my mind, stay focused, and find moments of peace in busy days. It's a
-          simple yet deeply personal form of self-care and creativity.
-        </p>
-      </div>
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/crochet.JPG" alt="Crochet">
-        </div>
-      </div>
-    </div>
-    <div class="section-big-num right" aria-hidden="true">08</div>
-  </section>
-
-  <!-- 09 · PIANO -->
-  <section class="interest-section" data-bg="#C2E1FC" data-accent="#4E8BC4" id="sec-9">
-    <div class="section-inner layout-left">
-      <div class="section-media reveal-scale">
-        <div class="media-frame">
-          <img src="../assets/images/piano.JPG" alt="Piano">
-        </div>
-      </div>
-      <div class="section-content">
-        <div class="content-meta reveal-slide-right">
-          <span class="meta-num">09</span>
-          <span class="meta-line"></span>
-          <span class="meta-label">PIANO</span>
-        </div>
-        <h2 class="content-title reveal-slide-right" data-delay="100">
-          Keys to<br>Connection
-        </h2>
-        <p class="content-body reveal-slide-right" data-delay="200">
-          I've been learning the piano since I was five, and although I had
-          performance experiences before high school, I eventually took a break
-          from playing. However, my passion reignited once I entered high school.
-          I challenged myself by self-learning difficult classical piano pieces
-          and auditioned for the school's music team. After two years of
-          perseverance, I finally earned a spot in my senior year — representing
-          my school and connecting with musicians from other schools in different
-          countries, deepening my love for music and performance.
-        </p>
-      </div>
-    </div>
-    <div class="section-big-num" aria-hidden="true">09</div>
-  </section>
-
-  <!-- Dot Navigation -->
-  <nav class="dot-nav" id="dotNav">
-    <a href="#sec-1" class="dot active" data-label="Diving"><span></span></a>
-    <a href="#sec-2" class="dot" data-label="Art"><span></span></a>
-    <a href="#sec-3" class="dot" data-label="Tennis"><span></span></a>
-    <a href="#sec-4" class="dot" data-label="Volleyball"><span></span></a>
-    <a href="#sec-5" class="dot" data-label="Track"><span></span></a>
-    <a href="#sec-6" class="dot" data-label="Opera"><span></span></a>
-    <a href="#sec-7" class="dot" data-label="Calligraphy"><span></span></a>
-    <a href="#sec-8" class="dot" data-label="Crochet"><span></span></a>
-    <a href="#sec-9" class="dot" data-label="Piano"><span></span></a>
-  </nav>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-line"></div>
-    <p>Designed & Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
-    <p class="footer-year">&copy; 2026 All Rights Reserved</p>
-  </footer>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-      /* ===== Mobile Menu ===== */
-      const menu = document.getElementById("mobile-menu");
-      const navList = document.querySelector(".nav-list");
-      menu.addEventListener("click", () => {
-        navList.classList.toggle("active");
-        menu.classList.toggle("active");
-      });
-
-      /* ===== Mouse Glow ===== */
-      const glow = document.querySelector(".mouse-glow");
-      let mx = -500, my = -500;
-      document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
-      (function moveGlow() {
-        glow.style.transform = `translate(${mx - 175}px, ${my - 175}px)`;
-        requestAnimationFrame(moveGlow);
-      })();
-
-      /* ===== Grid Overlay — draw grid lines ===== */
-      const overlay = document.getElementById("gridOverlay");
-      const cols = 12;
-      for (let i = 1; i < cols; i++) {
-        const line = document.createElement("div");
-        line.className = "grid-line";
-        line.style.left = (i / cols * 100) + "%";
-        overlay.appendChild(line);
-      }
-
-      /* ===== Hero Kinetic Title — scales down on scroll ===== */
-      const heroTitle = document.getElementById("heroTitle");
-      const hero = document.getElementById("hero");
-      const heroH = hero.offsetHeight;
-
-      /* ===== Scroll-driven background + kinetic title + big-num parallax ===== */
-      const sections = document.querySelectorAll(".interest-section");
-      const bigNums = document.querySelectorAll(".section-big-num");
-
-      function onScroll() {
-        const scrollY = window.scrollY;
-
-        // Hero title: scale from 1 → 0.25, translate up, and fade
-        const heroProgress = Math.min(scrollY / (heroH * 0.7), 1);
-        const scale = 1 - heroProgress * 0.75;
-        const yShift = heroProgress * -80;
-        heroTitle.style.transform = `scale(${scale}) translateY(${yShift}px)`;
-        heroTitle.style.opacity = 1 - heroProgress;
-
-        // Grid overlay fade based on scroll
-        overlay.style.opacity = 0.3 + heroProgress * 0.4;
-
-        // Big number parallax + scale per section
-        sections.forEach((sec, i) => {
-          const rect = sec.getBoundingClientRect();
-          const viewH = window.innerHeight;
-          const progress = 1 - (rect.top / viewH); // 0 = at bottom, 1 = at top
-
-          const bn = sec.querySelector(".section-big-num");
-          if (bn) {
-            const pxShift = (progress - 0.5) * -120;
-            const numScale = 0.7 + Math.min(Math.max(progress, 0), 1) * 0.5;
-            const numOp = Math.min(Math.max(progress * 0.6, 0), 0.12);
-            bn.style.transform = `translateY(${pxShift}px) scale(${numScale})`;
-            bn.style.opacity = numOp;
-          }
-
-          // Image parallax
-          const img = sec.querySelector(".section-media img");
-          if (img) {
-            const imgShift = (rect.top / viewH - 0.5) * 60;
-            img.style.transform = `translateY(${imgShift}px)`;
-          }
-        });
-      }
-
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-
-      /* ===== Background color transition via IntersectionObserver ===== */
-      const bgObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const bg = entry.target.getAttribute("data-bg");
-            const accent = entry.target.getAttribute("data-accent");
-            document.body.style.backgroundColor = bg;
-
-            // Update grid line color
-            document.querySelectorAll(".grid-line").forEach(l => {
-              l.style.borderColor = accent;
-            });
-
-            // Update dot nav
-            const id = entry.target.id;
-            document.querySelectorAll(".dot").forEach(d => {
-              d.classList.toggle("active", d.getAttribute("href") === "#" + id);
-            });
-          }
-        });
-      }, { threshold: 0.35 });
-      sections.forEach(s => bgObserver.observe(s));
-
-      /* ===== Scroll Reveal — staggered ===== */
-      const revealEls = document.querySelectorAll(
-        ".reveal-slide-right, .reveal-slide-left, .reveal-scale"
-      );
-      const revealObs = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const delay = entry.target.getAttribute("data-delay") || 0;
-            setTimeout(() => entry.target.classList.add("visible"), +delay);
-          }
-        });
-      }, { threshold: 0.15 });
-      revealEls.forEach(r => revealObs.observe(r));
-
-      /* ===== Dot Nav Smooth Scroll ===== */
-      document.querySelectorAll(".dot").forEach(dot => {
-        dot.addEventListener("click", e => {
-          e.preventDefault();
-          document.querySelector(dot.getAttribute("href"))
-            .scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      /* ===== Image hover tilt (subtle) ===== */
-      document.querySelectorAll(".media-frame").forEach(frame => {
-        frame.addEventListener("mousemove", e => {
-          const rect = frame.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          frame.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-        });
-        frame.addEventListener("mouseleave", () => {
-          frame.style.transform = "perspective(800px) rotateY(0) rotateX(0)";
-        });
-      });
-    });
-
-    // === Navbar fade on scroll ===
-    (function () {
-      const navbar = document.querySelector('.navbar');
-      window.addEventListener('scroll', () => {
-        const opacity = Math.max(0, 1 - window.scrollY / 150);
-        navbar.style.opacity = opacity;
-        navbar.style.pointerEvents = opacity < 0.05 ? 'none' : '';
-      }, { passive: true });
-    })();
-  </script>
-
+  <script src="../assets/js/playground.js"></script>
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/site-controls.js"></script>
 </body>

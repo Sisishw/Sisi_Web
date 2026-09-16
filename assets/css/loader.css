@@ -1,0 +1,357 @@
+/* ============================================================
+   HOME LOADER — the ~3s intro that opens the site
+   ------------------------------------------------------------
+   A full-screen pink curtain that counts 0 → 100 and then lifts
+   in vertical panels to reveal the hero underneath. Its palette
+   is the hero's own (#FFE0EC ground, ink text, pink→blue rule),
+   so the reveal reads as the page uncovering itself rather than
+   as a separate screen handing over to one.
+
+   Three things make it interactive:
+     - a soft spotlight that follows the cursor,
+     - the letters of the name lift and turn pink as you pass
+       over them,
+     - clicking anywhere speeds the count up (and ripples).
+
+   Timing lives in loader.js — this file only describes the look.
+   ============================================================ */
+
+/* While the loader is up, <html> carries .is-loading. That does
+   two jobs: it freezes the page behind (no scrolling into a hero
+   nobody can see yet) and it holds the hero's own entrance
+   animations at frame zero so they play AFTER the curtain lifts
+   instead of finishing behind it. */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+html.is-loading .hero-title,
+html.is-loading .hero-rule,
+html.is-loading .hero-subtitle,
+html.is-loading .scroll-indicator {
+  animation-play-state: paused;
+}
+
+/* Second visit in the same tab: the markup is still in the HTML
+   (so it costs nothing to keep) but never shows. See loader.js. */
+html.loader-skip .site-loader { display: none; }
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  /* Below the desktop-only gate (100000) so phones still get that
+     message instead of a loader they can't interact with. */
+  z-index: 99990;
+  overflow: hidden;
+  cursor: default;
+  --ldr-ink: #2B4A6F;
+  --ldr-ink-soft: #435C79;
+  --ldr-pink: #A32E58;
+  --ldr-pink-light: #FF99BE;
+  --ldr-blue-light: #96CBFC;
+}
+
+/* Cursor spotlight. JS only writes --mx / --my (in %), so this
+   layer is immune to the site-wide `zoom` — percentages don't
+   care what scale they're resolved at. */
+.ldr-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 320px at var(--mx, 50%) var(--my, 50%),
+              rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.site-loader.is-pointing .ldr-glow { opacity: 1; }
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+.ldr-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* ---- the name ---- */
+.ldr-mark {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: clamp(2.4rem, 6.4vw, 5rem);
+  font-weight: bold;
+  letter-spacing: 6px;
+  line-height: 1.1;
+  color: var(--ldr-ink);
+  margin: 0;
+}
+
+/* Each letter is a clipping window (.ldr-char) around the glyph
+   (.ldr-char > span). The glyph slides up into the window on
+   entry; the window itself is what the cursor pushes around
+   later — moving it takes its own clip box along, so a lifted
+   letter is never sliced. */
+.ldr-char {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  transition: color 0.3s ease;
+  will-change: transform;
+}
+
+.ldr-char > span {
+  display: inline-block;
+  transform: translateY(115%);
+  animation: ldrCharIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 55ms + 120ms);
+}
+
+.ldr-char.is-near { color: var(--ldr-pink); }
+
+/* A space still needs width when it's an inline-block. */
+.ldr-space { width: 0.42em; }
+
+@keyframes ldrCharIn {
+  to { transform: translateY(0); }
+}
+
+/* ---- progress rule (the hero rule, used as a meter) ---- */
+.ldr-rule {
+  position: relative;
+  width: min(340px, 62vw);
+  height: 2px;
+  border-radius: 2px;
+  margin: 34px 0 26px;
+  background: rgba(43, 74, 111, 0.13);
+  opacity: 0;
+  animation: ldrFadeIn 0.8s ease forwards 0.55s;
+}
+
+.ldr-rule-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ldr-pink-light), var(--ldr-blue-light), #4E8BC4);
+}
+
+/* ---- tagline ---- */
+.ldr-sub {
+  font-size: 13px;
+  color: var(--ldr-pink);
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  font-weight: bold;
+  opacity: 0;
+  animation: ldrFadeIn 0.9s ease forwards 0.75s;
+}
+
+/* ---- "click to speed up" ----
+   Parked at the bottom rather than under the tagline, so the name
+   stays optically centred whether the hint is showing or not. */
+.ldr-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ldr-ink-soft);
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.site-loader.is-hinting .ldr-hint {
+  opacity: 0.6;
+  transform: translate(-50%, 0);
+}
+.site-loader.is-boosted .ldr-hint {
+  opacity: 0;
+  transform: translate(-50%, -4px);
+}
+
+@keyframes ldrFadeIn {
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   CORNERS — status label + counter
+   ============================================================ */
+.ldr-corner {
+  position: absolute;
+  bottom: 38px;
+  color: var(--ldr-ink-soft);
+  opacity: 0;
+  animation: ldrFadeIn 0.9s ease forwards 0.4s;
+}
+
+.ldr-corner.is-left {
+  left: 44px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* The three dots keep the word alive while the number climbs. */
+.ldr-dots span {
+  animation: ldrBlink 1.4s infinite;
+}
+.ldr-dots span:nth-child(2) { animation-delay: 0.2s; }
+.ldr-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes ldrBlink {
+  0%, 100% { opacity: 0.25; }
+  40%      { opacity: 1; }
+}
+
+.ldr-corner.is-right {
+  right: 44px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ldr-ink);
+}
+
+/* Helvetica's digits are fixed-width, so the counter doesn't
+   jitter as it climbs — the zero padding keeps it three wide. */
+.ldr-count {
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-weight: bold;
+  line-height: 1;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ldr-pct {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--ldr-pink);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   CLICK RIPPLE
+   ============================================================ */
+.ldr-ripple {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(163, 46, 88, 0.55);
+  pointer-events: none;
+  animation: ldrRipple 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ldrRipple {
+  to {
+    transform: scale(14);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   THE CURTAIN
+   Five panels covering the screen. On exit they slide up one
+   after another, so the hero is uncovered in a sweep rather
+   than by a single fade.
+   ============================================================ */
+.ldr-curtains {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: -1;      /* behind the content, above the page */
+}
+
+/* The pink/blue wash isn't a layer of its own — each panel paints
+   its own slice of it. `background-size: 500%` makes every panel's
+   background box exactly one viewport wide, and --p slides that box
+   left by one panel per step, so the five slices line up seamlessly
+   into a single wash. The upshot: the atmosphere leaves WITH the
+   curtain instead of having to fade out from underneath it. */
+.ldr-panel {
+  flex: 1 1 20%;
+  background-color: #FFE0EC;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(255, 153, 190, 0.55), transparent 55%),
+    radial-gradient(circle at 82% 80%, rgba(150, 203, 252, 0.50), transparent 55%);
+  background-size: 500% 100%;
+  background-position: calc(var(--p) * 25%) 0;
+  background-repeat: no-repeat;
+  transform: translateY(0);
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ---- exit ---- */
+.site-loader.is-done {
+  pointer-events: none;
+}
+
+.site-loader.is-done .ldr-content {
+  opacity: 0;
+  transform: translateY(-22px);
+}
+
+.site-loader.is-done .ldr-glow {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.site-loader.is-done .ldr-panel {
+  transform: translateY(-101%);
+  transition-delay: calc(var(--p) * 70ms + 180ms);
+}
+
+/* ============================================================
+   RESPONSIVE
+   (Below 769px the desktop gate takes over, but the loader is
+   still built — keep it tidy underneath.)
+   ============================================================ */
+@media (max-width: 768px) {
+  .ldr-mark { letter-spacing: 3px; }
+  .ldr-corner { bottom: 26px; }
+  .ldr-corner.is-left { left: 24px; }
+  .ldr-corner.is-right { right: 24px; }
+  .ldr-sub { font-size: 11px; letter-spacing: 4px; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   Same sequence, no travel: everything fades. loader.js also
+   shortens the count to well under a second.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .ldr-char > span {
+    transform: none;
+    animation: ldrFadeIn 0.3s ease forwards;
+    animation-delay: calc(var(--i) * 18ms);
+    opacity: 0;
+  }
+  .ldr-panel {
+    transition: opacity 0.45s ease;
+  }
+  .site-loader.is-done .ldr-panel {
+    transform: none;
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  .site-loader.is-done .ldr-content {
+    transform: none;
+  }
+  .ldr-ripple,
+  .ldr-dots span { animation: none; }
+}

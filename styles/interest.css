@@ -1,56 +1,108 @@
-/* ================================================
-   INTEREST PAGE — SWISS GRID: KINETIC TYPOGRAPHY
-   + MODULAR GRID + SCROLL-DRIVEN SIZE CHANGES
-   Palette: #FFC2D9  #FF99BE  #C2E1FC  #96CBFC  #4E8BC4
-   ================================================ */
+/* ==========================================================
+   PLAYGROUND  (pages/interest.html)
+   ----------------------------------------------------------
+   An open underwater canvas instead of a scrolling page.
+   The whole thing is one fixed viewport; .pg-world is a big
+   absolutely-positioned plane that gets dragged around inside
+   it, so there is no document scrolling anywhere on this page.
 
-/* ===== Reset ===== */
+   Colours come from the site palette, darkened with depth:
+     #FFE9F2  #FFC2D9  #C2E1FC  #96CBFC  #4E8BC4  #12385F  #061A30
+
+   Anything that changes with depth is driven by CSS variables
+   that playground.js rewrites every frame — see the DEPTH
+   section in that file for the colour ramp itself.
+   ========================================================== */
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;              /* the canvas pans; the page never scrolls */
+  overscroll-behavior: none;
+}
 
 body {
   font-family: 'Times New Roman', Times, serif;
-  overflow-x: hidden;
-  color: #2a2a2a;
-  background: #FFC2D9;
-  transition: background-color 1s ease;
-  min-height: calc(100vh / var(--site-zoom));
+  color: var(--pg-ink, #2a2a2a);
+  background: #C2E1FC;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ===== Grid Overlay (Swiss-style visible columns) ===== */
-.grid-overlay {
+/* Depth-driven variables. JS overwrites these on <html>; the values
+   here are just the surface state so the page looks right for the
+   first frame (and if JS is unavailable). */
+:root {
+  --pg-water-top: #FFF2F8;
+  --pg-water-bot: #C2E1FC;
+  --pg-ink:       #2a2a2a;
+  --pg-ink-soft:  rgba(42, 42, 42, 0.55);
+  --pg-ink-halo:  rgba(255, 255, 255, 0.7);
+  --pg-card:      #ffffff;
+  --pg-line:      rgba(78, 139, 196, 0.35);
+  --pg-shadow:    rgba(78, 139, 196, 0.22);
+  --pg-accent:    #FF99BE;
+}
+
+/* ==========================================================
+   WATER — fixed backdrop
+   The gradient is the slice of ocean currently on screen, so
+   the colour keeps moving even though the element never does.
+   ========================================================== */
+.pg-water {
   position: fixed;
   inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--pg-water-top) 0%, var(--pg-water-bot) 100%);
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.3;
-  transition: opacity 0.8s ease;
 }
 
-.grid-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0;
-  border-left: 1px solid #4E8BC4;
-  opacity: 0.08;
-  transition: border-color 1s ease;
-}
-
-/* ===== Mouse Glow ===== */
-.mouse-glow {
+/* Sun shafts — only visible in the top stretch of the world. */
+.pg-rays {
   position: fixed;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,153,190,0.10) 0%, transparent 70%);
+  inset: -20% -10%;
+  z-index: 1;
   pointer-events: none;
-  z-index: 9999;
-  will-change: transform;
-  mix-blend-mode: screen;
+  opacity: var(--pg-rays, 1);
+  transition: opacity 0.4s linear;
+  mix-blend-mode: soft-light;
 }
 
-/* ===== Navigation ===== */
+.pg-ray {
+  position: absolute;
+  top: -10%;
+  height: 130%;
+  width: var(--rw, 120px);
+  left: var(--rx, 20%);
+  background: linear-gradient(180deg,
+              rgba(255, 255, 255, 0.85) 0%,
+              rgba(255, 255, 255, 0.35) 45%,
+              rgba(255, 255, 255, 0) 100%);
+  transform: rotate(var(--rr, 8deg));
+  filter: blur(14px);
+  animation: pgRaySway var(--rd, 14s) ease-in-out var(--rdelay, 0s) infinite;
+}
+
+@keyframes pgRaySway {
+  0%, 100% { transform: rotate(var(--rr, 8deg)) translateX(0)     scaleX(1);    opacity: 0.55; }
+  50%      { transform: rotate(var(--rr, 8deg)) translateX(46px)  scaleX(1.25); opacity: 0.95; }
+}
+
+/* The fish + bubbles + marine snow all live on one canvas.
+   site-controls.css counter-scales every <canvas> back to native
+   pixels, so this is sized from window.innerWidth in JS and left
+   pinned at 0,0. */
+.pg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* ==========================================================
+   NAVIGATION
+   ========================================================== */
 .navbar {
   position: fixed;
   top: 30px;
@@ -59,7 +111,19 @@ body {
   justify-content: flex-end;
   align-items: center;
   z-index: 1000;
+
+  /* consumed by the shared language button in site-controls.css */
+  --lfc-color: var(--pg-ink);
+  --lfc-hover: var(--pg-accent);
+  --lfc-border: var(--pg-line);
 }
+
+/* The shared button hardcodes a translucent white pill, which disappears
+   once the water goes dark. Swap it for the depth-aware halo so it keeps
+   contrast against its own --lfc-color at every depth. Two classes beats
+   site-controls.css's single `.lfc-btn` regardless of load order. */
+.navbar .lfc-btn { background: var(--pg-ink-halo); }
+.navbar .lfc-btn:hover { background: var(--pg-accent); color: #fff; }
 
 .nav-list {
   list-style: none;
@@ -69,491 +133,729 @@ body {
 
 .nav-list li a {
   text-decoration: none;
-  color: #4E8BC4;
+  color: var(--pg-ink);
   font-size: 18px;
   font-weight: bold;
   letter-spacing: 1px;
   position: relative;
-  transition: color 0.3s;
+  transition: color 0.3s, opacity 0.3s;
 }
 
 .nav-list li a::after {
   content: '';
   position: absolute;
-  bottom: -4px; left: 0;
-  width: 0; height: 2px;
-  background: #4E8BC4;
-  transition: width 0.3s ease;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: var(--pg-accent);
+  transition: width 0.3s;
 }
 
-.nav-list li a:hover { color: #FF99BE; }
-.nav-list li a:hover::after { width: 100%; background: #FF99BE; }
+.nav-list li a:hover::after { width: 100%; }
+.nav-list li a:hover { color: var(--pg-accent); }
 
 .menu-toggle {
   display: none;
+  font-size: 26px;
+  color: var(--pg-ink);
   cursor: pointer;
-  font-size: 28px;
-  color: #4E8BC4;
-  z-index: 1001;
 }
 
-/* =======================================================
-   HERO — Kinetic Typography
-   The word "Interests" starts huge, then shrinks on scroll
-   ======================================================= */
-.hero {
-  height: calc(100vh / var(--site-zoom));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  z-index: 2;
+/* ==========================================================
+   HUD — title, hint, depth gauge, minimap
+   Everything here sits above the world but must not swallow
+   drags, so the wrappers are pointer-events: none and only the
+   interactive bits switch it back on.
+   ========================================================== */
+.pg-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
 }
 
-.hero-content {
-  text-align: center;
-  position: relative;
-  z-index: 2;
+/* HUD and nav text floats over both photographs and bare water, and the
+   water passes through a mid-tone at the depth where the ink flips. The
+   halo is the opposite polarity to the ink (see --pg-ink-halo in
+   playground.js), so it covers both cases — a water-coloured halo would
+   only have helped over photos. */
+.pg-title,
+.pg-sub,
+.pg-hint,
+.pg-depth-read,
+.pg-map-label,
+.pg-footer,
+.nav-list li a {
+  text-shadow:
+    0 0 12px var(--pg-ink-halo, transparent),
+    0 0 6px  var(--pg-ink-halo, transparent),
+    0 1px 2px var(--pg-ink-halo, transparent);
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  font-size: 11px;
-  letter-spacing: 6px;
-  color: #4E8BC4;
-  border: 1px solid #4E8BC4;
-  padding: 8px 20px;
-  margin-bottom: 30px;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 0.2s forwards;
-}
-
-.hero-title-wrap {
-  overflow: visible;
-  line-height: 1;
-}
-
-.hero-title {
-  font-size: clamp(80px, 18vw, 150px);
-  font-weight: bold;
-  letter-spacing: -0.02em;
-  color: #000000;
-  line-height: 0.9;
-  will-change: transform, opacity;
-  transition: transform 0.05s linear, opacity 0.15s ease;
-}
-
-.hero-counter {
-  margin-top: 24px;
-  font-size: 14px;
-  letter-spacing: 4px;
-  color: #4E8BC4;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 0.6s forwards;
-}
-
-/* Scroll Cue */
-.scroll-cue {
+.pg-title-block {
   position: absolute;
-  bottom: 50px;
+  top: 34px;
+  left: 44px;
+  max-width: 300px;
+}
+
+.pg-title {
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--pg-ink);
+  font-weight: normal;
+}
+
+.pg-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--pg-ink-soft);
+}
+
+/* "drag to swim" — fades out for good after the first drag. */
+.pg-hint {
+  position: absolute;
+  left: 44px;
+  bottom: 40px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 10px;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 1s forwards;
-  z-index: 2;
-}
-
-.scroll-cue span {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #4E8BC4;
+  font-size: 13px;
+  letter-spacing: 2px;
   text-transform: uppercase;
+  color: var(--pg-ink-soft);
+  transition: opacity 0.6s ease;
 }
 
-.scroll-arrow {
-  width: 1px;
-  height: 50px;
-  background: #4E8BC4;
+.pg-hint.is-gone { opacity: 0; }
+
+.pg-hint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pg-accent);
+  animation: pgPulse 2s ease-in-out infinite;
+}
+
+@keyframes pgPulse {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%      { transform: scale(1.8); opacity: 0.35; }
+}
+
+/* ---- Depth gauge (right edge) ---- */
+.pg-depth {
+  position: absolute;
+  top: 50%;
+  right: 46px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-depth-rail {
   position: relative;
-  animation: arrowPulse 2s ease infinite;
+  width: 2px;
+  height: 190px;
+  background: var(--pg-line);
 }
 
-@keyframes arrowPulse {
-  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
-  50% { opacity: 1; transform: scaleY(1); }
+.pg-depth-knob {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--pg-accent);
+  box-shadow: 0 0 0 4px var(--pg-water-bot);
+  transition: top 0.12s linear;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.pg-depth-read {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--pg-ink-soft);
+  min-width: 46px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-/* =======================================================
-   INTEREST SECTIONS
-   ======================================================= */
-.interest-section {
-  min-height: calc(100vh / var(--site-zoom));
+/* ---- Minimap (bottom right) ---- */
+.pg-map {
+  position: absolute;
+  right: 44px;
+  bottom: 40px;
+  width: 168px;
+  border: 1px solid var(--pg-line);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.pg-map-inner {
+  position: relative;
+  width: 100%;
+  /* padding-top is set inline by JS to the world's aspect ratio */
+}
+
+.pg-map-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--pg-ink-soft);
+}
+
+.pg-map-view {
+  position: absolute;
+  border: 1.5px solid var(--pg-accent);
+  background: rgba(255, 153, 190, 0.14);
+  pointer-events: none;
+}
+
+.pg-map-label {
+  padding: 5px 8px;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--pg-ink-soft);
+  border-top: 1px solid var(--pg-line);
+}
+
+/* ---- Surface button ----
+   Docked under the depth gauge rather than under the title: it is a
+   depth control, and the left column sits on top of the cards. */
+.pg-surface-btn {
+  position: absolute;
+  top: 50%;
+  right: 46px;
+  margin-top: 124px;
+  pointer-events: auto;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pg-ink);
+  background: transparent;
+  border: 1px solid var(--pg-line);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s ease, transform 0.35s ease,
+              background 0.25s ease, color 0.25s ease;
+}
+
+.pg-surface-btn.is-on { opacity: 1; transform: translateY(0); }
+
+.pg-surface-btn:hover {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: #fff;
+}
+
+/* ==========================================================
+   THE WORLD
+   ========================================================== */
+.pg-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  cursor: none;                  /* the fish is the cursor */
+  touch-action: none;            /* we handle the panning ourselves */
+}
+
+.pg-viewport.is-dragging .pg-item { transition: none; }
+
+.pg-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* ---- One floating thing ---- */
+.pg-item {
+  position: absolute;
+  width: var(--w);
+  cursor: none;                  /* the fish stays the cursor over items too */
+  animation: pgFloat var(--dur) ease-in-out var(--delay) infinite;
+  will-change: transform;
+}
+
+/* Keyboard users get a ring; mouse users never see one. */
+.pg-item:focus { outline: none; }
+
+.pg-item:focus-visible .pg-tilt {
+  outline: 2px solid var(--pg-accent);
+  outline-offset: 7px;
+}
+
+@keyframes pgFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(var(--drift, 6px), var(--bob, -14px), 0); }
+}
+
+/* The tilt lives on its own element so the float keyframes above can
+   own `transform` without fighting the item's resting rotation. */
+.pg-tilt {
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pg-item:hover .pg-tilt { transform: rotate(0deg) scale(1.035); }
+
+/* ---- Card stack ---- */
+.pg-stack {
+  position: relative;
+  cursor: none;
+}
+
+.pg-card {
+  border: 7px solid var(--pg-card);
+  background: var(--pg-card);
+  box-shadow: 0 10px 30px var(--pg-shadow);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease;
+}
+
+/* The two ghosts behind the top card are what make a stack read as a
+   stack. They carry no image — just paper-coloured rectangles. */
+.pg-card.is-ghost {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--gr)) translate(var(--gx), var(--gy));
+}
+
+.pg-card.is-top { position: relative; z-index: 3; }
+
+.pg-item:hover .pg-card.is-ghost:nth-child(1) { transform: rotate(calc(var(--gr) * 2.6)) translate(calc(var(--gx) * 2.4), calc(var(--gy) * 2.4)); }
+.pg-item:hover .pg-card.is-ghost:nth-child(2) { transform: rotate(calc(var(--gr) * 2.6)) translate(calc(var(--gx) * 2.4), calc(var(--gy) * 2.4)); }
+.pg-item:hover .pg-card { box-shadow: 0 18px 46px var(--pg-shadow); }
+
+.pg-card img {
+  display: block;
+  width: 100%;
+  height: var(--h, 200px);
+  object-fit: cover;
+  background: rgba(150, 203, 252, 0.25);
+}
+
+/* Count badge on multi-image stacks. */
+.pg-count {
+  position: absolute;
+  z-index: 4;
+  top: -11px;
+  right: -11px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding: 100px 80px;
-  z-index: 2;
+  border-radius: 999px;
+  background: var(--pg-accent);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px var(--pg-shadow);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Inner grid: two-column asymmetric */
-.section-inner {
-  display: grid;
-  max-width: 1200px;
-  width: 100%;
-  gap: 60px;
-  align-items: center;
-  position: relative;
-  z-index: 2;
+.pg-item:hover .pg-count { transform: scale(1.18); }
+
+/* ---- Caption under each item ----
+   These sit on bare water, so they lean on --pg-ink-halo (the opposite
+   polarity to the ink) rather than on the background being a usable
+   contrast at every depth. */
+.pg-cap { margin-top: 12px; }
+
+.pg-cap-title,
+.pg-cap-tag {
+  text-shadow:
+    0 1px 2px var(--pg-ink-halo, transparent),
+    0 0 10px  var(--pg-ink-halo, transparent);
 }
 
-.layout-left {
-  grid-template-columns: 1.3fr 1fr;
+.pg-cap-title {
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--pg-ink);
 }
 
-.layout-right {
-  grid-template-columns: 1fr 1.3fr;
-}
-
-/* ===== Media / Image ===== */
-.section-media {
-  position: relative;
-}
-
-.media-frame {
-  overflow: hidden;
-  border-radius: 4px;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.15);
-  transition: transform 0.25s ease;
-  will-change: transform;
-}
-
-.media-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-  transition: transform 0.1s linear;
-  will-change: transform;
-}
-
-/* ===== Content ===== */
-.section-content {
-  padding: 20px 0;
-}
-
-.content-meta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.meta-num {
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: #4E8BC4;
-}
-
-.meta-line {
-  flex: 0 0 40px;
-  height: 1px;
-  background: #4E8BC4;
-  opacity: 0.4;
-}
-
-.meta-label {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #4E8BC4;
+.pg-cap-tag {
+  margin-top: 3px;
+  font-size: 10.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
+  color: var(--pg-ink-soft);
 }
 
-.content-title {
-  font-size: clamp(36px, 4.5vw, 64px);
-  font-weight: bold;
-  color: #2a2a2a;
-  line-height: 1.05;
-  margin-bottom: 22px;
-  letter-spacing: -0.01em;
+/* ---- Text-only drift cards ---- */
+.pg-note {
+  padding: 22px 24px;
+  border-left: 2px solid var(--pg-accent);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--pg-ink);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  text-shadow: 0 1px 2px var(--pg-ink-halo, transparent);
 }
 
-.content-body {
-  font-size: 15.5px;
-  line-height: 1.8;
-  color: #3a3a3a;
-  max-width: 460px;
-}
+.pg-note em { font-style: italic; color: var(--pg-ink-soft); }
 
-/* ===== Big Background Number — parallax + scale on scroll ===== */
-.section-big-num {
-  position: absolute;
-  bottom: -40px;
-  left: -20px;
-  font-size: clamp(200px, 28vw, 400px);
-  font-weight: bold;
-  color: #2a2a2a;
-  opacity: 0.05;
-  line-height: 1;
-  letter-spacing: -10px;
-  pointer-events: none;
-  z-index: 1;
-  will-change: transform, opacity;
-  transition: transform 0.05s linear, opacity 0.15s ease;
-}
-
-.section-big-num.right {
-  left: auto;
-  right: -20px;
-  text-align: right;
-}
-
-/* =======================================================
-   SCROLL REVEAL ANIMATIONS
-   ======================================================= */
-.reveal-slide-right {
-  opacity: 0;
-  transform: translateX(60px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-slide-right.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-slide-left {
-  opacity: 0;
-  transform: translateX(-60px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-slide-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.88);
-  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-scale.visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* =======================================================
-   DOT NAVIGATION
-   ======================================================= */
-.dot-nav {
+/* ==========================================================
+   LIGHTBOX — a stack "opening up"
+   Two levels: the fanned-out spread, then one image in focus.
+   ========================================================== */
+/* Above the navbar (z-index 1000) — an open stack should cover the
+   whole page, nav included, or the two sets of links read as one. */
+.pg-lb {
   position: fixed;
-  right: 26px;
-  top: 50%;
-  transform: translateY(-50%);
+  inset: 0;
+  z-index: 1500;
+  display: none;
+  cursor: default;
+}
+
+.pg-lb.is-open { display: block; }
+
+.pg-lb-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--pg-water-bot);
+  opacity: 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: opacity 0.4s ease;
+}
+
+.pg-lb.is-open .pg-lb-veil { opacity: 0.985; }
+
+.pg-lb-body {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  z-index: 999;
+  padding: 92px 64px 56px;
 }
 
-.dot {
-  display: block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+.pg-lb-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--pg-line);
+}
+
+.pg-lb-h-left { max-width: 620px; }
+
+.pg-lb-tag {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--pg-ink-soft);
+}
+
+.pg-lb-title {
+  margin-top: 6px;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--pg-ink);
+  font-weight: normal;
+}
+
+.pg-lb-note {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--pg-ink-soft);
+}
+
+.pg-lb-h-right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-lb-link,
+.pg-lb-back,
+.pg-lb-close {
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pg-ink);
   background: transparent;
-  border: 1.5px solid #4E8BC4;
-  transition: all 0.35s ease;
-  position: relative;
+  border: 1px solid var(--pg-line);
+  border-radius: 999px;
+  padding: 9px 18px;
   cursor: pointer;
   text-decoration: none;
-}
-
-.dot span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #4E8BC4;
-  transform: scale(0);
-  transition: transform 0.35s ease;
-}
-
-.dot.active span {
-  transform: scale(1);
-  background: #FF99BE;
-}
-
-.dot.active {
-  border-color: #FF99BE;
-  transform: scale(1.5);
-}
-
-.dot::before {
-  content: attr(data-label);
-  position: absolute;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: #4E8BC4;
   white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  text-transform: uppercase;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
 
-.dot:hover::before { opacity: 1; }
+.pg-lb-link:hover,
+.pg-lb-back:hover,
+.pg-lb-close:hover {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: #fff;
+}
 
-/* =======================================================
-   FOOTER
-   ======================================================= */
-.site-footer {
-  text-align: center;
-  padding: 60px 20px 50px;
-  color: #4E8BC4;
-  font-size: 13px;
-  letter-spacing: 1.5px;
+/* "← All" only makes sense when there is a spread to go back to — a
+   single-image item opens straight into focus and has none. */
+.pg-lb-back { display: none; }
+.pg-lb.is-focus .pg-lb-back { display: inline-block; }
+.pg-lb.is-single .pg-lb-back { display: none; }
+
+/* ---- Level 1: the spread ---- */
+.pg-spread {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 26px;
+  overflow-y: auto;
+  padding: 6px 4px 20px;
+  scrollbar-width: thin;
+}
+
+.pg-lb.is-focus .pg-spread { display: none; }
+
+.pg-sheet {
   position: relative;
+  width: 232px;
+  flex: none;
+  padding: 9px 9px 0;
+  background: var(--pg-card);
+  border: none;
+  box-shadow: 0 12px 34px var(--pg-shadow);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(26px) rotate(var(--sr, 0deg)) scale(0.94);
+  animation: pgSheetIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--sd, 0s) forwards;
+  transition: box-shadow 0.3s ease;
+}
+
+@keyframes pgSheetIn {
+  to { opacity: 1; transform: translateY(0) rotate(var(--sr, 0deg)) scale(1); }
+}
+
+.pg-sheet:hover {
+  box-shadow: 0 20px 52px var(--pg-shadow);
   z-index: 2;
 }
 
-.footer-line {
-  width: 60px;
-  height: 2px;
-  background: linear-gradient(90deg, #FF99BE, #4E8BC4);
-  margin: 0 auto 24px;
-  border-radius: 2px;
+.pg-sheet img {
+  display: block;
+  width: 100%;
+  height: 176px;
+  object-fit: cover;
+  background: rgba(150, 203, 252, 0.25);
 }
 
-.footer-name { font-weight: bold; color: #FF99BE; }
+/* The sheet's paper darkens with depth along with --pg-ink, so the
+   number stays readable on it at any depth. */
+.pg-sheet-n {
+  padding: 9px 2px 10px;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--pg-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
 
-.footer-year {
-  margin-top: 6px;
+/* ---- Level 2: one image in focus ---- */
+.pg-focus {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 26px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.pg-lb.is-focus .pg-focus { display: flex; }
+
+.pg-focus-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.pg-focus-img {
+  max-width: min(100%, 1100px);
+  max-height: 100%;
+  object-fit: contain;
+  background: var(--pg-card);
+  padding: 10px;
+  box-shadow: 0 20px 60px var(--pg-shadow);
+  animation: pgFocusIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pgFocusIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.pg-arrow {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--pg-line);
+  background: transparent;
+  color: var(--pg-ink);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.pg-arrow:hover {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: #fff;
+}
+
+.pg-arrow[hidden] { display: none; }
+
+.pg-focus-meta {
+  flex: none;
   font-size: 12px;
-  opacity: 0.6;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  color: var(--pg-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
-/* =======================================================
-   RESPONSIVE — TABLET
-   ======================================================= */
-@media (max-width: 1024px) {
-  .interest-section { padding: 80px 40px; }
-
-  .layout-left,
-  .layout-right {
-    gap: 40px;
-  }
-
-  .content-title { font-size: clamp(30px, 4vw, 50px); }
-  .section-big-num { font-size: clamp(160px, 22vw, 300px); }
+/* ==========================================================
+   FOOTER STRIP
+   ========================================================== */
+.pg-footer {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 55;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: var(--pg-ink-soft);
+  pointer-events: none;
+  white-space: nowrap;
 }
 
-/* =======================================================
-   RESPONSIVE — MOBILE
-   ======================================================= */
+.pg-footer .footer-name { color: var(--pg-ink); }
+
+/* ==========================================================
+   RESPONSIVE
+   Touch devices get the native cursor back (there's no pointer
+   to turn into a fish) and a tighter HUD.
+   ========================================================== */
+@media (hover: none), (pointer: coarse) {
+  .pg-viewport, .pg-stack { cursor: grab; }
+  .pg-viewport.is-dragging { cursor: grabbing; }
+  .pg-canvas { display: none; }
+}
+
+@media (max-width: 1100px) {
+  .pg-map { display: none; }
+  .pg-lb-body { padding: 84px 34px 44px; }
+}
+
 @media (max-width: 768px) {
-  .navbar { top: 20px; right: 20px; }
-
-  .menu-toggle {
-    display: block;
-    position: fixed;
+  .navbar {
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 14px 18px;
+    justify-content: flex-end;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
+
+  .menu-toggle { display: block; margin-left: auto; }
 
   .nav-list {
-    position: fixed;
-    top: 70px; right: 20px;
-    flex-direction: column;
-    background: rgba(42,42,42,0.95);
-    backdrop-filter: blur(12px);
-    border-radius: 12px;
-    padding: 20px;
     display: none;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 18px 16px;
+    background: rgba(255, 255, 255, 0.92);
   }
 
-  .nav-list.active {
-    display: flex;
-    animation: slideIn 0.3s ease;
+  .nav-list.active { display: flex; }
+  .nav-list li { padding: 11px 0; }
+
+  .pg-title-block { top: 72px; left: 20px; }
+  .pg-title { font-size: 32px; }
+  .pg-sub { font-size: 11px; letter-spacing: 2px; }
+  .pg-hint { left: 20px; bottom: 58px; font-size: 11px; }
+  .pg-depth { right: 16px; }
+  .pg-depth-rail { height: 130px; }
+  .pg-depth-read { display: none; }
+
+  .pg-surface-btn {
+    right: 12px;
+    margin-top: 86px;
+    padding: 7px 11px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
   }
 
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(-15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .nav-list li a { color: white; font-size: 16px; }
-
-  .mouse-glow { display: none; }
-  .dot-nav { display: none; }
-  .grid-overlay { display: none; }
-
-  .hero { height: calc(85vh / var(--site-zoom)); }
-  .hero-title { font-size: clamp(50px, 14vw, 120px); }
-  .hero-eyebrow { font-size: 9px; letter-spacing: 4px; }
-
-  .interest-section {
-    min-height: auto;
-    padding: 50px 20px;
-  }
-
-  .layout-left,
-  .layout-right {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  /* Image always comes first on mobile */
-  .layout-right .section-content { order: 2; }
-  .layout-right .section-media { order: 1; }
-
-  .content-title { font-size: 32px; }
-  .content-body { font-size: 14.5px; max-width: 100%; }
-
-  .section-big-num {
-    font-size: 120px;
-    bottom: -10px;
-    opacity: 0.04 !important;
-  }
-
-  /* Swap reveal directions to up on mobile */
-  .reveal-slide-right,
-  .reveal-slide-left {
-    transform: translateY(40px) translateX(0) !important;
-  }
-
-  .reveal-slide-right.visible,
-  .reveal-slide-left.visible {
-    transform: translateY(0) translateX(0) !important;
-  }
+  .pg-lb-body { padding: 26px 18px 30px; }
+  .pg-lb-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .pg-lb-title { font-size: 25px; }
+  .pg-lb-note { display: none; }
+  .pg-spread { gap: 16px; }
+  .pg-sheet { width: 154px; }
+  .pg-sheet img { height: 120px; }
+  .pg-arrow { width: 38px; height: 38px; font-size: 16px; }
+  .pg-footer { font-size: 10px; }
 }
 
-/* =======================================================
-   RESPONSIVE — SMALL MOBILE
-   ======================================================= */
-@media (max-width: 480px) {
-  .navbar { top: 15px; right: 15px; }
-  .hero-title { font-size: clamp(40px, 12vw, 80px); }
-  .interest-section { padding: 40px 16px; }
-  .content-title { font-size: 26px; }
-  .content-body { font-size: 13.5px; }
-  .section-big-num { font-size: 90px; }
+/* ==========================================================
+   REDUCED MOTION
+   Keep the layout and the panning (that's the navigation), drop
+   the idle bobbing, swaying and pulsing.
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .pg-item, .pg-ray, .pg-hint-dot { animation: none !important; }
+  .pg-sheet { animation-duration: 0.01s; }
+  .pg-canvas { display: none; }
+  .pg-viewport { cursor: grab; }
 }
