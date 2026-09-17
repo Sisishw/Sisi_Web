@@ -4,8 +4,10 @@
    Loaded AFTER each page's own stylesheet so it can override.
    ============================================================ */
 
-/* --- Chonburi (free, Google Fonts) --- */
-@import url('https://fonts.googleapis.com/css2?family=Chonburi&display=swap');
+/* --- Chonburi + Pacifico (free, Google Fonts) ---
+   Chonburi backs font option #2; Pacifico is used only for the "Pond"
+   nav item and that page's title (see .nav-pond below). */
+@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Pacifico&display=swap');
 
 /* ============================================================
    GLOBAL SCALE
@@ -144,21 +146,37 @@ body * {
 }
 
 /* ------------------------------------------------------------
-   "Playground" in the navbar
+   "Pond" in the navbar
    The one nav item that isn't a normal section, so it gets its
-   own face — Chonburi, which is already loaded above. Deliberately
-   opts out of --site-font; `a.nav-playground` outranks `body *`,
-   so the !important on both still lands here.
+   own face — Pacifico, whose flowing, wave-like letterforms read
+   as water. Deliberately opts out of --site-font; `a.nav-pond`
+   outranks `body *`, so the !important on both still lands here.
 
-   Size is left inherited so it stays level with its neighbours;
-   only the typeface and the tracking change.
+   Its strokes are lighter and its caps shorter than the bold Helvetica
+   beside it, so matching on px alone makes it look smaller than its
+   neighbours. 21px is the optical match for their 18px; the nudge down
+   puts it back on their baseline.
    ------------------------------------------------------------ */
-a.nav-playground {
-  font-family: 'Chonburi', 'SiteCN-Zhushi', 'SiteCN-Kai',
-               Georgia, 'Times New Roman', serif !important;
-  font-weight: 400 !important;   /* Chonburi ships one weight; faux-bold muddies it */
-  letter-spacing: 0.4px;
+a.nav-pond {
+  font-family: 'Pacifico', 'SiteCN-Zhushi', 'SiteCN-Kai',
+               'Brush Script MT', cursive !important;
+  font-weight: 400 !important;   /* Pacifico ships one weight; faux-bold fills in the loops */
+  font-size: 21px;
+  letter-spacing: 0.3px;
+  padding: 0 3px;
+  display: inline-block;
+  transform: translateY(2px);
 }
+
+/* Chinese has no Pacifico glyphs and falls back to a CJK face, which
+   needs neither the size bump nor the baseline nudge. */
+html[lang="zh-CN"] a.nav-pond {
+  font-size: 18px;
+  transform: none;
+}
+
+/* The script has no room for an underline under its descenders. */
+a.nav-pond::after { bottom: -3px; }
 
 /* ============================================================
    CONTROL CLUSTER (injected top-right by site-controls.js)

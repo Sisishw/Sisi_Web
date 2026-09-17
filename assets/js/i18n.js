@@ -30,7 +30,7 @@ window.SITE_I18N = {
     "Experience": "经历",
     "Projects": "项目",
     "Education": "教育",
-    "Playground": "游乐场",
+    "Pond": "池塘",
     "Contact": "联系",
 
     /* ---------- FOOTER (all pages) ---------- */
@@ -277,7 +277,7 @@ window.SITE_I18N = {
    + "最重要的是，我希望充分利用大学提供的各种机会，积极参与校园社区建设，在实践中不断发展自己，成长为更具领导力与创造力的设计与技术实践者。",
 
     /* ====================================================
-       PLAYGROUND (pages/interest.html)
+       POND (pages/interest.html)
        ----------------------------------------------------
        The items themselves live in assets/js/playground.js.
        Each one contributes three strings here: its title, its
@@ -288,10 +288,9 @@ window.SITE_I18N = {
     /* ---------- page chrome ---------- */
     "The things I keep coming back to": "那些我一直在做的事",
     "↑ Back to surface": "↑ 回到水面",
-    "Drag to swim · click a stack to open it": "拖动即可游动 · 点击图堆展开",
+    "Drag to swim · click a photo to open it": "拖动即可游动 · 点击照片即可打开",
     "Where you are": "你在这里",
     "Read more": "查看更多",
-    "← All": "← 全部",
 
     /* ---------- drifting note cards ---------- */
     "Everything here floats. Drag anywhere to swim, and the deeper you go the quieter it gets.": "这里的一切都在漂浮。拖动任意位置即可游动，越往深处，越安静。",

@@ -195,17 +195,22 @@ body {
 
 .pg-title-block {
   position: absolute;
-  top: 34px;
+  top: 30px;
   left: 44px;
-  max-width: 300px;
+  max-width: 380px;      /* wide enough to keep the subtitle on one line */
 }
 
+/* Same water-ish script as the "Pond" nav item (see .nav-pond in
+   site-controls.css). Needs !important to opt out of that file's
+   `body *` font override; h1.pg-title outranks it either way. */
 .pg-title {
-  font-size: 44px;
-  line-height: 1;
-  letter-spacing: -1px;
+  font-family: 'Pacifico', 'SiteCN-Zhushi', 'SiteCN-Kai',
+               'Brush Script MT', cursive !important;
+  font-size: 50px;
+  line-height: 1.15;
+  letter-spacing: 0;
   color: var(--pg-ink);
-  font-weight: normal;
+  font-weight: 400;
 }
 
 .pg-sub {
@@ -454,29 +459,6 @@ body {
   background: rgba(150, 203, 252, 0.25);
 }
 
-/* Count badge on multi-image stacks. */
-.pg-count {
-  position: absolute;
-  z-index: 4;
-  top: -11px;
-  right: -11px;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: var(--pg-accent);
-  color: #fff;
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 12px var(--pg-shadow);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pg-item:hover .pg-count { transform: scale(1.18); }
-
 /* ---- Caption under each item ----
    These sit on bare water, so they lean on --pg-ink-halo (the opposite
    polarity to the ink) rather than on the background being a usable
@@ -520,10 +502,12 @@ body {
 .pg-note em { font-style: italic; color: var(--pg-ink-soft); }
 
 /* ==========================================================
-   LIGHTBOX — a stack "opening up"
-   Two levels: the fanned-out spread, then one image in focus.
+   VIEWER — one picture, its note beside it
+   There is no "spread" step any more: clicking a photo opens
+   that photo, and the arrows step through the rest of its set.
    ========================================================== */
-/* Above the navbar (z-index 1000) — an open stack should cover the
+
+/* Above the navbar (z-index 1000) — an open picture should cover the
    whole page, nav included, or the two sets of links read as one. */
 .pg-lb {
   position: fixed;
@@ -550,22 +534,80 @@ body {
 .pg-lb-body {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 92px 64px 56px;
+  padding: 88px 64px 64px;
 }
 
-.pg-lb-head {
+/* ---- picture + brief, side by side ---- */
+.pg-view {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  width: 100%;
+  height: 100%;
+}
+
+.pg-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pg-stage-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: var(--pg-card);
+  padding: 10px;
+  box-shadow: 0 20px 60px var(--pg-shadow);
+  animation: pgOpenIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pgOpenIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Arrows hug the picture's edges so they read as belonging to it
+   rather than to the panel beside it. */
+.pg-arrow {
+  position: absolute;
+  top: 50%;
+  margin-top: -23px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-ink-halo);
+  color: var(--pg-ink);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.pg-arrow.is-prev { left: -10px; }
+.pg-arrow.is-next { right: -10px; }
+
+.pg-arrow:hover {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: #fff;
+}
+
+.pg-arrow[hidden] { display: none; }
+
+/* ---- the brief ---- */
+.pg-info {
   flex: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--pg-line);
+  width: 300px;
+  align-self: center;
 }
-
-.pg-lb-h-left { max-width: 620px; }
 
 .pg-lb-tag {
   font-size: 11px;
@@ -575,30 +617,35 @@ body {
 }
 
 .pg-lb-title {
-  margin-top: 6px;
-  font-size: 34px;
-  line-height: 1.1;
+  margin-top: 8px;
+  font-size: 30px;
+  line-height: 1.12;
   color: var(--pg-ink);
   font-weight: normal;
 }
 
 .pg-lb-note {
-  margin-top: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pg-line);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--pg-ink-soft);
 }
 
-.pg-lb-h-right {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.pg-info-meta {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--pg-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
+.pg-info-meta[hidden] { display: none; }
+
 .pg-lb-link,
-.pg-lb-back,
 .pg-lb-close {
+  display: inline-block;
   font: inherit;
   font-size: 12px;
   letter-spacing: 2px;
@@ -614,147 +661,21 @@ body {
   transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
 
+.pg-lb-link { margin-top: 20px; }
+.pg-lb-link[hidden] { display: none; }
+
+.pg-lb-close {
+  position: absolute;
+  top: 30px;
+  right: 64px;
+  z-index: 2;
+}
+
 .pg-lb-link:hover,
-.pg-lb-back:hover,
 .pg-lb-close:hover {
   background: var(--pg-accent);
   border-color: var(--pg-accent);
   color: #fff;
-}
-
-/* "← All" only makes sense when there is a spread to go back to — a
-   single-image item opens straight into focus and has none. */
-.pg-lb-back { display: none; }
-.pg-lb.is-focus .pg-lb-back { display: inline-block; }
-.pg-lb.is-single .pg-lb-back { display: none; }
-
-/* ---- Level 1: the spread ---- */
-.pg-spread {
-  flex: 1 1 auto;
-  min-height: 0;
-  margin-top: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  justify-content: center;
-  gap: 26px;
-  overflow-y: auto;
-  padding: 6px 4px 20px;
-  scrollbar-width: thin;
-}
-
-.pg-lb.is-focus .pg-spread { display: none; }
-
-.pg-sheet {
-  position: relative;
-  width: 232px;
-  flex: none;
-  padding: 9px 9px 0;
-  background: var(--pg-card);
-  border: none;
-  box-shadow: 0 12px 34px var(--pg-shadow);
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(26px) rotate(var(--sr, 0deg)) scale(0.94);
-  animation: pgSheetIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--sd, 0s) forwards;
-  transition: box-shadow 0.3s ease;
-}
-
-@keyframes pgSheetIn {
-  to { opacity: 1; transform: translateY(0) rotate(var(--sr, 0deg)) scale(1); }
-}
-
-.pg-sheet:hover {
-  box-shadow: 0 20px 52px var(--pg-shadow);
-  z-index: 2;
-}
-
-.pg-sheet img {
-  display: block;
-  width: 100%;
-  height: 176px;
-  object-fit: cover;
-  background: rgba(150, 203, 252, 0.25);
-}
-
-/* The sheet's paper darkens with depth along with --pg-ink, so the
-   number stays readable on it at any depth. */
-.pg-sheet-n {
-  padding: 9px 2px 10px;
-  font-size: 11px;
-  letter-spacing: 1.6px;
-  color: var(--pg-ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---- Level 2: one image in focus ---- */
-.pg-focus {
-  flex: 1 1 auto;
-  min-height: 0;
-  margin-top: 26px;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-
-.pg-lb.is-focus .pg-focus { display: flex; }
-
-.pg-focus-stage {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-}
-
-.pg-focus-img {
-  max-width: min(100%, 1100px);
-  max-height: 100%;
-  object-fit: contain;
-  background: var(--pg-card);
-  padding: 10px;
-  box-shadow: 0 20px 60px var(--pg-shadow);
-  animation: pgFocusIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes pgFocusIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.pg-arrow {
-  flex: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--pg-line);
-  background: transparent;
-  color: var(--pg-ink);
-  font-size: 19px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s, border-color 0.25s;
-}
-
-.pg-arrow:hover {
-  background: var(--pg-accent);
-  border-color: var(--pg-accent);
-  color: #fff;
-}
-
-.pg-arrow[hidden] { display: none; }
-
-.pg-focus-meta {
-  flex: none;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--pg-ink-soft);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================
@@ -837,14 +758,17 @@ body {
     letter-spacing: 1.2px;
   }
 
-  .pg-lb-body { padding: 26px 18px 30px; }
-  .pg-lb-head { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .pg-lb-title { font-size: 25px; }
+  /* Too narrow for picture-beside-brief: stack them instead. */
+  .pg-lb-body { padding: 70px 18px 26px; }
+  .pg-lb-close { top: 18px; right: 18px; }
+  .pg-view { flex-direction: column; gap: 20px; }
+  .pg-stage { flex: 1 1 auto; min-height: 0; width: 100%; height: auto; }
+  .pg-info { width: 100%; flex: none; }
+  .pg-lb-title { font-size: 23px; }
   .pg-lb-note { display: none; }
-  .pg-spread { gap: 16px; }
-  .pg-sheet { width: 154px; }
-  .pg-sheet img { height: 120px; }
   .pg-arrow { width: 38px; height: 38px; font-size: 16px; }
+  .pg-arrow.is-prev { left: 0; }
+  .pg-arrow.is-next { right: 0; }
   .pg-footer { font-size: 10px; }
 }
 
@@ -855,7 +779,7 @@ body {
    ========================================================== */
 @media (prefers-reduced-motion: reduce) {
   .pg-item, .pg-ray, .pg-hint-dot { animation: none !important; }
-  .pg-sheet { animation-duration: 0.01s; }
+  .pg-stage-img { animation-duration: 0.01s; }
   .pg-canvas { display: none; }
   .pg-viewport { cursor: grab; }
 }

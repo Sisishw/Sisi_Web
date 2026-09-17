@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Playground - Sisi Wang</title>
+  <title>Pond - Sisi Wang</title>
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
   <link rel="stylesheet" href="../styles/interest.css">
   <link rel="stylesheet" href="../assets/css/site-controls.css">
@@ -46,7 +46,7 @@
         <li><a href="experience.html">Experience</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="education.html">Education</a></li>
-        <li><a href="interest.html" class="nav-playground">Playground</a></li>
+        <li><a href="interest.html" class="nav-pond">Pond</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -58,7 +58,7 @@
   <div class="pg-hud">
 
     <div class="pg-title-block">
-      <h1 class="pg-title">Playground</h1>
+      <h1 class="pg-title">Pond</h1>
       <p class="pg-sub">The things I keep coming back to</p>
     </div>
 
@@ -66,7 +66,7 @@
 
     <div class="pg-hint" id="pgHint">
       <span class="pg-hint-dot" aria-hidden="true"></span>
-      <span>Drag to swim &middot; click a stack to open it</span>
+      <span>Drag to swim &middot; click a photo to open it</span>
     </div>
 
     <!-- Depth gauge -->
@@ -96,41 +96,37 @@
   </p>
 
   <!-- ==========================================================
-       LIGHTBOX
-       Level 1: the stack fanned out. Level 2: one image large.
-       Clicking the water behind it closes the whole thing.
+       VIEWER
+       One picture at a time, with its note beside it. There is no
+       intermediate "spread" step: clicking a photo opens that photo,
+       and the arrows step through the rest of its set.
+       Clicking the water behind it closes.
        ========================================================== -->
   <div class="pg-lb" id="pgLb" role="dialog" aria-modal="true" aria-labelledby="pgLbTitle">
     <div class="pg-lb-veil" id="pgLbVeil"></div>
 
     <div class="pg-lb-body" id="pgLbBody">
 
-      <div class="pg-lb-head">
-        <div class="pg-lb-h-left">
+      <button class="pg-lb-close" id="pgLbClose" type="button">Close</button>
+
+      <div class="pg-view">
+
+        <div class="pg-stage">
+          <img class="pg-stage-img" id="pgFocusImg" alt="" draggable="false">
+          <button class="pg-arrow is-prev" id="pgPrev" type="button" aria-label="Previous">&#8592;</button>
+          <button class="pg-arrow is-next" id="pgNext" type="button" aria-label="Next">&#8594;</button>
+        </div>
+
+        <!-- The brief, kept alongside the picture rather than above it. -->
+        <aside class="pg-info">
           <p class="pg-lb-tag" id="pgLbTag"></p>
           <h2 class="pg-lb-title" id="pgLbTitle"></h2>
           <p class="pg-lb-note" id="pgLbNote"></p>
-        </div>
-        <div class="pg-lb-h-right">
           <a class="pg-lb-link" id="pgLbLink" href="#" hidden>Read more</a>
-          <button class="pg-lb-back" id="pgLbBack" type="button">&larr; All</button>
-          <button class="pg-lb-close" id="pgLbClose" type="button">Close</button>
-        </div>
+          <p class="pg-info-meta" id="pgFocusMeta" data-no-i18n></p>
+        </aside>
+
       </div>
-
-      <!-- Level 1 -->
-      <div class="pg-spread" id="pgSpread"></div>
-
-      <!-- Level 2 -->
-      <div class="pg-focus">
-        <div class="pg-focus-stage">
-          <button class="pg-arrow" id="pgPrev" type="button" aria-label="Previous">&#8592;</button>
-          <img class="pg-focus-img" id="pgFocusImg" alt="" draggable="false">
-          <button class="pg-arrow" id="pgNext" type="button" aria-label="Next">&#8594;</button>
-        </div>
-        <p class="pg-focus-meta" id="pgFocusMeta" data-no-i18n></p>
-      </div>
-
     </div>
   </div>
 

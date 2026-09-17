@@ -1,10 +1,13 @@
 /* ============================================================
-   PLAYGROUND  —  pages/interest.html
+   THE POND  —  pages/interest.html
+   (file name kept as playground.js so the <script> tags and
+   history stay put; the page itself is "Pond")
    ------------------------------------------------------------
    An open underwater canvas. Each thing Sisi cares about floats
-   somewhere on one big plane; you drag around to find it.
-   Multi-image entries sit as photo stacks that open up when
-   clicked.
+   somewhere on one big plane; you drag around to find it. Every
+   card sits as a small stack of prints; clicking one opens that
+   picture, and an entry holding several steps through them with
+   arrows.
 
    TO ADD SOMETHING NEW
    --------------------
@@ -49,7 +52,7 @@
       title: 'Tennis', tag: 'Varsity · 4 years',
       x: 168, y: 232, w: 250, h: 195, rot: -0.8,
       note: 'Picked it up my first week of high school and finished as a varsity player. We took the championship — the first one in fourteen years.',
-      images: ['tennis.jpg', 'tennis.png']
+      images: ['tennis.jpg']
     },
     {
       title: 'Volleyball', tag: 'Self-taught',
@@ -203,9 +206,12 @@
       var stack = document.createElement('div');
       stack.className = 'pg-stack';
 
-      /* Two blank sheets behind the photo are what make a stack read as
-         a stack without paying to load more images up front. */
-      var ghosts = Math.min(item.images.length - 1, 2);
+      /* Blank sheets behind the photo are what make a card read as a
+         stack of prints, without paying to load more images up front.
+         Every card gets one so the effect is always visible; a card
+         that really does hold several pictures gets two, so the sets
+         still look deeper than the singles. */
+      var ghosts = item.images.length > 1 ? 2 : 1;
       for (var g = 0; g < ghosts; g++) {
         var ghost = document.createElement('div');
         ghost.className = 'pg-card is-ghost';
@@ -227,14 +233,6 @@
       card.appendChild(img);
       stack.appendChild(card);
 
-      if (item.images.length > 1) {
-        var count = document.createElement('span');
-        count.className = 'pg-count';
-        count.setAttribute('data-no-i18n', '');
-        count.textContent = item.images.length;
-        stack.appendChild(count);
-      }
-
       tilt.appendChild(stack);
 
       var cap = document.createElement('div');
@@ -246,7 +244,7 @@
 
       el.addEventListener('click', function () {
         if (dragMoved) return;             // that click was the end of a drag
-        openLightbox(item);
+        openViewer(item);
       });
     }
 
@@ -273,10 +271,11 @@
     c.y = my <= 0 ? my / 2 : clamp(c.y, 0, my);
   }
 
-  /* Open looking at the shallow left of the world, slightly in from the
-     corner so nothing is flush against the edge. */
+  /* Open at the very top of the shallow left. y must be 0, not merely
+     small: the navbar and masthead fade with cam.y, so starting part
+     way down would load the page with them already half gone. */
   camT.x = 120;
-  camT.y = 60;
+  camT.y = 0;
   clampCam(camT);
   cam.x = camT.x;
   cam.y = camT.y;
@@ -433,7 +432,8 @@
   var readEl = document.getElementById('pgRead');
   var rays   = document.getElementById('pgRays');
 
-  /* fishDepth is read by the canvas so the fish lights up down deep. */
+  /* Read by the canvas: how deep we are, so the fish carries a pool of
+     light down where the water goes black. */
   var fishDepth = 0;
 
   /* Depth is measured against how far the camera can actually travel,
@@ -493,6 +493,35 @@
   }
 
   /* ============================================================
+     TOP CHROME
+     The navbar and the "Pond" masthead get out of the way as soon as
+     you leave the surface, and come back when you return to it —
+     the same idea as the navbar-fades-on-scroll behaviour the other
+     pages use, driven by the camera instead of scrollTop.
+
+     Tied to vertical position only: panning sideways along the
+     surface keeps the masthead, because "back at the top" is what
+     brings it back. The fade finishes just after the "Back to
+     surface" button appears (midD > 0.12, i.e. cam.y ≈ 128), so
+     there is never a moment with no way out of the pond.
+     ============================================================ */
+  var navbar     = document.querySelector('.navbar');
+  var titleBlock = document.querySelector('.pg-title-block');
+  var CHROME_HOLD = 40;                   // slack before it starts to go
+  var CHROME_FADE = 170;                  // world px over which it fades
+
+  function paintChrome() {
+    var o = clamp(1 - (cam.y - CHROME_HOLD) / CHROME_FADE, 0, 1);
+    if (navbar) {
+      navbar.style.opacity = o;
+      /* Invisible links must not keep swallowing drags in that corner. */
+      navbar.style.pointerEvents = o < 0.05 ? 'none' : '';
+    }
+    /* Inside .pg-hud, which is already pointer-events: none. */
+    if (titleBlock) titleBlock.style.opacity = o;
+  }
+
+  /* ============================================================
      MINIMAP
      ============================================================ */
   var map      = document.getElementById('pgMap');
@@ -529,27 +558,27 @@
   }
 
   /* ============================================================
-     LIGHTBOX
-     Level 1 is the stack fanned out; level 2 is one image large.
-     Clicking the water behind it closes the whole thing.
+     VIEWER
+     One picture at a time with its brief beside it. Clicking a photo
+     opens that photo directly — there is no intermediate grid — and
+     the arrows step through the rest of that item's set. Clicking the
+     water behind it closes.
      ============================================================ */
-  var lb       = document.getElementById('pgLb');
-  var lbVeil   = document.getElementById('pgLbVeil');
-  var lbTag    = document.getElementById('pgLbTag');
-  var lbTitle  = document.getElementById('pgLbTitle');
-  var lbNote   = document.getElementById('pgLbNote');
-  var lbLink   = document.getElementById('pgLbLink');
-  var lbBack   = document.getElementById('pgLbBack');
-  var lbClose  = document.getElementById('pgLbClose');
-  var spread   = document.getElementById('pgSpread');
-  var focusImg = document.getElementById('pgFocusImg');
-  var focusMeta= document.getElementById('pgFocusMeta');
-  var prevBtn  = document.getElementById('pgPrev');
-  var nextBtn  = document.getElementById('pgNext');
+  var lb      = document.getElementById('pgLb');
+  var lbVeil  = document.getElementById('pgLbVeil');
+  var lbTag   = document.getElementById('pgLbTag');
+  var lbTitle = document.getElementById('pgLbTitle');
+  var lbNote  = document.getElementById('pgLbNote');
+  var lbLink  = document.getElementById('pgLbLink');
+  var lbClose = document.getElementById('pgLbClose');
+  var stageImg = document.getElementById('pgFocusImg');
+  var stageMeta = document.getElementById('pgFocusMeta');
+  var prevBtn = document.getElementById('pgPrev');
+  var nextBtn = document.getElementById('pgNext');
 
   var lbOpen = false, lbItem = null, lbIndex = 0;
 
-  function openLightbox(item) {
+  function openViewer(item) {
     lbItem = item;
     lbOpen = true;
 
@@ -564,101 +593,78 @@
       lbLink.hidden = true;
     }
 
-    spread.innerHTML = '';
-    item.images.forEach(function (name, i) {
-      var sheet = document.createElement('button');
-      sheet.type = 'button';
-      sheet.className = 'pg-sheet';
-      sheet.style.setProperty('--sr', ((rand(i + 3) - 0.5) * 3.4).toFixed(2) + 'deg');
-      sheet.style.setProperty('--sd', (i * 0.045).toFixed(3) + 's');
-
-      var im = document.createElement('img');
-      im.src = resolveSrc(name);
-      im.alt = item.title + ' — ' + (i + 1);
-      im.loading = 'lazy';
-      im.draggable = false;
-      sheet.appendChild(im);
-
-      var n = document.createElement('div');
-      n.className = 'pg-sheet-n';
-      n.setAttribute('data-no-i18n', '');
-      n.textContent = String(i + 1).padStart(2, '0') + ' / ' +
-                      String(item.images.length).padStart(2, '0');
-      sheet.appendChild(n);
-
-      sheet.addEventListener('click', function () { showFocus(i); });
-      spread.appendChild(sheet);
-    });
+    /* Arrows and the "02 / 05" counter are only meaningful for an item
+       that actually holds more than one picture. */
+    var many = item.images.length > 1;
+    prevBtn.hidden = !many;
+    nextBtn.hidden = !many;
+    stageMeta.hidden = !many;
 
     lb.classList.add('is-open');
-    lb.classList.remove('is-focus');
-
-    /* A single image has nothing to fan out, so skip straight to it. */
-    var single = item.images.length === 1;
-    lb.classList.toggle('is-single', single);
-    if (single) showFocus(0);
-
+    show(0);
     lbClose.focus();
   }
 
-  function showFocus(i) {
-    lbIndex = (i + lbItem.images.length) % lbItem.images.length;
-    focusImg.src = resolveSrc(lbItem.images[lbIndex]);
-    focusImg.alt = lbItem.title + ' — ' + (lbIndex + 1);
-    focusMeta.textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' +
-                            String(lbItem.images.length).padStart(2, '0');
-
-    var many = lbItem.images.length > 1;
-    prevBtn.hidden = !many;
-    nextBtn.hidden = !many;
-    lb.classList.add('is-focus');
+  function show(i) {
+    var n = lbItem.images.length;
+    lbIndex = (i + n) % n;                 // arrows wrap around
+    stageImg.src = resolveSrc(lbItem.images[lbIndex]);
+    stageImg.alt = lbItem.title + (n > 1 ? ' — ' + (lbIndex + 1) : '');
+    stageMeta.textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' +
+                            String(n).padStart(2, '0');
 
     /* Restart the entry animation on every change. */
-    focusImg.style.animation = 'none';
-    void focusImg.offsetWidth;
-    focusImg.style.animation = '';
+    stageImg.style.animation = 'none';
+    void stageImg.offsetWidth;
+    stageImg.style.animation = '';
   }
 
-  function closeLightbox() {
+  function closeViewer() {
     lbOpen = false;
     lbItem = null;
-    lb.classList.remove('is-open', 'is-focus', 'is-single');
-    focusImg.removeAttribute('src');
-    spread.innerHTML = '';
+    lb.classList.remove('is-open');
+    stageImg.removeAttribute('src');
   }
 
-  lbVeil.addEventListener('click', closeLightbox);
-  lbClose.addEventListener('click', closeLightbox);
-  lbBack.addEventListener('click', function () { lb.classList.remove('is-focus'); });
-  prevBtn.addEventListener('click', function () { showFocus(lbIndex - 1); });
-  nextBtn.addEventListener('click', function () { showFocus(lbIndex + 1); });
+  lbVeil.addEventListener('click', closeViewer);
+  lbClose.addEventListener('click', closeViewer);
+  prevBtn.addEventListener('click', function () { show(lbIndex - 1); });
+  nextBtn.addEventListener('click', function () { show(lbIndex + 1); });
 
-  /* Clicking the padding around the content is still "clicking elsewhere". */
+  /* Clicking the padding around the picture is still "clicking elsewhere". */
   document.getElementById('pgLbBody').addEventListener('click', function (e) {
-    if (e.target === this) closeLightbox();
+    if (e.target === this) closeViewer();
   });
 
   document.addEventListener('keydown', function (e) {
     if (!lbOpen) return;
-    if (e.key === 'Escape') {
-      /* Step back to the spread first, unless there is no spread. */
-      if (lb.classList.contains('is-focus') && lbItem.images.length > 1) {
-        lb.classList.remove('is-focus');
-      } else {
-        closeLightbox();
-      }
-    } else if (lb.classList.contains('is-focus')) {
-      if (e.key === 'ArrowRight') showFocus(lbIndex + 1);
-      if (e.key === 'ArrowLeft')  showFocus(lbIndex - 1);
+    if (e.key === 'Escape') closeViewer();
+    else if (lbItem.images.length > 1) {
+      if (e.key === 'ArrowRight') show(lbIndex + 1);
+      if (e.key === 'ArrowLeft')  show(lbIndex - 1);
     }
   });
 
   /* ============================================================
      THE FISH
-     A spine of joints where joint 0 is pinned to the real cursor
-     and the rest follow it at fixed link lengths. The body outline
-     is drawn around that spine, so the wiggle comes out of the
-     motion itself rather than a canned animation.
+     Sisi's own sprite (assets/images/fish1.png / fish2.png), drawn
+     at its natural pixel size — never scaled, stretched or cropped,
+     so the artwork keeps its proportions exactly as exported.
+
+     The two frames are near-identical poses, so they can't carry the
+     animation on their own. The life comes from the motion instead:
+     the fish trails the cursor, turns to face where it is going,
+     mirrors so it is never belly-up, rolls gently as it swims, and
+     breathes bubbles from its snout. The frames provide the beat, and
+     they cycle faster the faster you move.
+
+     TO CHANGE THE ARTWORK
+     ---------------------
+     Replace the files, or add more frames to FRAME_FILES below — the
+     cycle length follows the array. Draw the fish facing RIGHT; the
+     code mirrors it when it swims left. To have it appear larger,
+     export the PNGs larger rather than scaling here, so it is never
+     upscaled.
 
      site-controls.css counter-scales every <canvas> back to native
      pixels, so this is sized from window.innerWidth and reads raw
@@ -669,13 +675,25 @@
 
   var ctx, cw = 0, ch = 0, dpr = 1;
 
-  /* Blunt head tapering to a thin tail — the radius profile is what
-     makes it read as a fish rather than a worm. */
-  var RADII = [5, 9.5, 12, 12.5, 11, 9, 7, 5, 3.2];
-  var LINK  = 8.6;
-  var FSCALE = 1.35;
+  /* Frames in cycle order. Any number works. */
+  var FRAME_FILES = ['fish1.png', 'fish2.png'];
 
-  var spine = [];
+  var frames = FRAME_FILES.map(function (f) {
+    var im = new Image();
+    im.src = resolveSrc(f);
+    return im;
+  });
+
+  /* Where the snout sits, as a fraction of the sprite's width from its
+     centre. The art isn't centred in its 64px box — the head sits to
+     the right — so bubbles need this to leave from the mouth. */
+  var SNOUT = 0.42;
+
+  var fish = { x: -900, y: -900, ang: 0, flip: false };
+  var fishNose = { x: -900, y: -900 };     // set each frame by drawFish
+  var fishHeading = 0;                     // direction of travel
+  var frameClock = 0;
+
   var mouse = { x: -900, y: -900, has: false };
   var bubbles = [];
   var snow = [];
@@ -698,10 +716,6 @@
   function initFish() {
     if (!fishOn) return;
     sizeCanvas();
-    spine = [];
-    for (var i = 0; i < RADII.length; i++) {
-      spine.push({ x: -900, y: -900 + i * LINK * FSCALE });
-    }
     for (var s = 0; s < 70; s++) {
       snow.push({
         x: Math.random() * cw,
@@ -721,12 +735,10 @@
       mouse.y = e.clientY;
       if (!mouse.has) {
         mouse.has = true;
-        /* Drop the whole body on the cursor so it doesn't streak in
-           from the corner on the first move. */
-        for (var i = 0; i < spine.length; i++) {
-          spine[i].x = mouse.x;
-          spine[i].y = mouse.y + i * LINK * FSCALE;
-        }
+        /* Drop it on the cursor so it doesn't streak in from the
+           corner on the first move. */
+        fish.x = mouse.x;
+        fish.y = mouse.y;
       }
     }, { passive: true });
 
@@ -734,137 +746,87 @@
     document.addEventListener('mouseenter', function () { mouse.has = true; });
   }
 
-  function smoothOutline(pts) {
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (var i = 1; i < pts.length - 1; i++) {
-      var mx = (pts[i].x + pts[i + 1].x) / 2;
-      var my = (pts[i].y + pts[i + 1].y) / 2;
-      ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
-    }
-    ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+  /* Rotate towards a target by the short way round, so crossing the
+     ±180° seam doesn't spin the fish all the way about. */
+  function turnTowards(from, to, amount) {
+    var d = ((to - from + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+    return from + d * amount;
   }
 
   function drawFish(dt) {
-    var link = LINK * FSCALE;
+    var img = frames[Math.floor(frameClock) % frames.length];
+    if (!img || !img.complete || !img.naturalWidth) return 0;
 
-    /* Idle wobble: when the cursor stops the fish keeps swimming in a
-       small circle instead of freezing mid-water. */
-    var head = spine[0];
-    var dx = mouse.x - head.x;
-    var dy = mouse.y - head.y;
+    /* Natural size, exactly as exported — no scaling, no distortion. */
+    var w = img.naturalWidth;
+    var h = img.naturalHeight;
+
+    /* Trail the cursor slightly. The lag is what makes it read as
+       swimming after the pointer rather than being welded to it, and
+       it's small enough not to hurt aim on the photos. */
+    var dx = mouse.x - fish.x;
+    var dy = mouse.y - fish.y;
     var speed = Math.sqrt(dx * dx + dy * dy);
-    var idle = clamp(1 - speed / 26, 0, 1);
+    fish.x += dx * 0.2;
+    fish.y += dy * 0.2;
 
     swimPhase += dt * (0.0032 + Math.min(speed, 60) * 0.00028);
 
-    head.x = mouse.x + Math.cos(swimPhase * 1.9) * 13 * idle;
-    head.y = mouse.y + Math.sin(swimPhase * 2.6) * 9  * idle;
-
-    /* Follow-the-leader: each joint sits exactly `link` behind the one
-       in front of it, which is the whole body mechanic. */
-    for (var i = 1; i < spine.length; i++) {
-      var ax = spine[i].x - spine[i - 1].x;
-      var ay = spine[i].y - spine[i - 1].y;
-      var d = Math.sqrt(ax * ax + ay * ay) || 1;
-      spine[i].x = spine[i - 1].x + (ax / d) * link;
-      spine[i].y = spine[i - 1].y + (ay / d) * link;
+    /* Face the way it's heading, but only while actually heading
+       somewhere — otherwise it would spin on the spot from jitter. */
+    if (speed > 2.5) {
+      fish.ang = turnTowards(fish.ang, Math.atan2(dy, dx), 0.16);
     }
 
-    /* Per-joint normals, used for both the outline and the fins. */
-    var L = [], R = [], ang = [];
-    for (var j = 0; j < spine.length; j++) {
-      var p0 = j === 0 ? spine[0] : spine[j - 1];
-      var p1 = j === 0 ? spine[1] : spine[j];
-      var a = Math.atan2(p1.y - p0.y, p1.x - p0.x);
-      ang.push(a);
+    /* The art faces right, so a heading in the left half-plane would
+       render it belly-up; mirroring across its own long axis fixes
+       that. The dead zone stops it flickering when swimming almost
+       straight up or down. */
+    var facing = Math.cos(fish.ang);
+    if (facing < -0.12) fish.flip = true;
+    else if (facing > 0.12) fish.flip = false;
 
-      /* A little extra sway toward the tail keeps it alive when the
-         cursor is moving in a straight line. */
-      var sway = Math.sin(swimPhase * 3.4 - j * 0.55) * (j / spine.length) * 3.6;
-      var nx = Math.cos(a + Math.PI / 2);
-      var ny = Math.sin(a + Math.PI / 2);
-      var r = RADII[j] * FSCALE;
-      var cx = spine[j].x + nx * sway;
-      var cy = spine[j].y + ny * sway;
-      L.push({ x: cx + nx * r, y: cy + ny * r });
-      R.push({ x: cx - nx * r, y: cy - ny * r });
+    /* Idle drift plus a roll that grows as it speeds up. */
+    var idle = clamp(1 - speed / 26, 0, 1);
+    var bobX = Math.cos(swimPhase * 1.9) * 7 * idle;
+    var bobY = Math.sin(swimPhase * 2.6) * 5 * idle;
+    var roll = Math.sin(swimPhase * 3.2) * (0.05 + Math.min(speed, 40) * 0.0022);
+
+    var cx = fish.x + bobX;
+    var cy = fish.y + bobY;
+
+    /* Frames cycle faster the faster it swims; it still ticks over
+       slowly when resting so it never looks frozen. */
+    frameClock += dt * (0.004 + Math.min(speed, 60) * 0.0009);
+
+    /* Down deep the water is nearly black and an orange fish would
+       disappear into it, so it carries its own pool of light. The
+       sprite itself is never recoloured. */
+    var glow = clamp((fishDepth - 0.35) / 0.5, 0, 1);
+    if (glow > 0.01) {
+      var halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 0.85);
+      halo.addColorStop(0,    'rgba(255,228,190,' + (0.3 * glow).toFixed(3) + ')');
+      halo.addColorStop(0.55, 'rgba(255,214,160,' + (0.13 * glow).toFixed(3) + ')');
+      halo.addColorStop(1,    'rgba(255,214,160,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, w * 0.85, 0, Math.PI * 2);
+      ctx.fill();
     }
-
-    /* Colour: coral near the surface, pale and glowing down deep. */
-    var body = mix([255, 153, 190], [198, 232, 255], clamp((fishDepth - 0.3) / 0.4, 0, 1));
-    var glow = clamp((fishDepth - 0.4) / 0.5, 0, 1);
 
     ctx.save();
-    ctx.shadowColor = rgba(body, 0.75);
-    ctx.shadowBlur = 6 + glow * 26;
-
-    /* --- tail fin --- */
-    var tail = spine[spine.length - 1];
-    var ta = ang[ang.length - 1];
-    var tw = Math.sin(swimPhase * 3.4 - spine.length * 0.55) * 0.5;
-    var spread2 = ta + tw;
-    var tipX = tail.x + Math.cos(spread2) * 26 * FSCALE;
-    var tipY = tail.y + Math.sin(spread2) * 26 * FSCALE;
-    var tnx = Math.cos(spread2 + Math.PI / 2) * 15 * FSCALE;
-    var tny = Math.sin(spread2 + Math.PI / 2) * 15 * FSCALE;
-
-    ctx.beginPath();
-    ctx.moveTo(tail.x, tail.y);
-    ctx.quadraticCurveTo(tipX * 0.55 + tail.x * 0.45, tipY * 0.55 + tail.y * 0.45,
-                         tipX + tnx, tipY + tny);
-    ctx.lineTo(tipX - tnx, tipY - tny);
-    ctx.quadraticCurveTo(tipX * 0.55 + tail.x * 0.45, tipY * 0.55 + tail.y * 0.45,
-                         tail.x, tail.y);
-    ctx.closePath();
-    ctx.fillStyle = rgba(body, 0.55);
-    ctx.fill();
-
-    /* --- pectoral fins --- */
-    var fi = 3;
-    var fa = ang[fi];
-    var flap = Math.sin(swimPhase * 4.2) * 0.35;
-    [1, -1].forEach(function (side) {
-      var dir = fa + side * (Math.PI / 2.1) + side * flap;
-      ctx.beginPath();
-      ctx.moveTo(spine[fi].x, spine[fi].y);
-      ctx.quadraticCurveTo(
-        spine[fi].x + Math.cos(dir) * 13 * FSCALE,
-        spine[fi].y + Math.sin(dir) * 13 * FSCALE,
-        spine[fi].x + Math.cos(fa) * 16 * FSCALE,
-        spine[fi].y + Math.sin(fa) * 16 * FSCALE
-      );
-      ctx.closePath();
-      ctx.fillStyle = rgba(body, 0.5);
-      ctx.fill();
-    });
-
-    /* --- body --- */
-    var nose = {
-      x: spine[0].x - Math.cos(ang[0]) * RADII[0] * FSCALE * 1.4,
-      y: spine[0].y - Math.sin(ang[0]) * RADII[0] * FSCALE * 1.4
-    };
-    var outline = [nose].concat(L, [tail], R.slice().reverse(), [nose]);
-
-    ctx.beginPath();
-    smoothOutline(outline);
-    ctx.closePath();
-    ctx.fillStyle = rgba(body, 0.92);
-    ctx.fill();
+    ctx.translate(cx, cy);
+    ctx.rotate(fish.ang + roll);
+    if (fish.flip) ctx.scale(1, -1);
+    ctx.drawImage(img, -w / 2, -h / 2, w, h);
     ctx.restore();
 
-    /* --- eyes --- */
-    var ea = ang[1];
-    var enx = Math.cos(ea + Math.PI / 2);
-    var eny = Math.sin(ea + Math.PI / 2);
-    var eye = { x: spine[1].x, y: spine[1].y };
-    ctx.fillStyle = 'rgba(28,42,58,0.85)';
-    [1, -1].forEach(function (side) {
-      ctx.beginPath();
-      ctx.arc(eye.x + enx * side * 5.4 * FSCALE,
-              eye.y + eny * side * 5.4 * FSCALE,
-              2.1 * FSCALE, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    /* Hand the snout position to spawnBubbles, in world terms, with
+       the roll and mirroring already applied. */
+    var a = fish.ang + roll;
+    fishHeading = a;
+    fishNose.x = cx + Math.cos(a) * w * SNOUT;
+    fishNose.y = cy + Math.sin(a) * w * SNOUT;
 
     return speed;
   }
@@ -875,11 +837,13 @@
     var chance = Math.min(speed / 40, 1) * (dt / 16) * 0.85;
     if (Math.random() > chance) return;
 
-    var head = spine[0];
+    /* Right at the mouth, not in front of it — fishNose is already the
+       snout, and anything further ahead gets swum into. */
+    var ahead = Math.random() * 2;
     bubbles.push({
-      x: head.x + (Math.random() - 0.5) * 12,
-      y: head.y + (Math.random() - 0.5) * 12,
-      r: 1.4 + Math.random() * 4.2,
+      x: fishNose.x + Math.cos(fishHeading) * ahead + (Math.random() - 0.5) * 4,
+      y: fishNose.y + Math.sin(fishHeading) * ahead + (Math.random() - 0.5) * 4 - 2,
+      r: 1.2 + Math.random() * 2.8,
       vy: 0.32 + Math.random() * 0.6,
       wob: 0.4 + Math.random() * 1.2,
       ph: Math.random() * Math.PI * 2,
@@ -966,15 +930,20 @@
                        (-cam.y * SCALE).toFixed(2) + 'px,0) scale(' + SCALE + ')';
 
     paintDepth();
+    paintChrome();
     paintMap();
 
     if (fishOn && ctx) {
       ctx.clearRect(0, 0, cw, ch);
       if (!lbOpen && mouse.has) {
+        /* Order matters: bubbles are drawn before the fish so it swims
+           over them rather than appearing to wear them, and new ones
+           are spawned after drawing so they first show up a frame
+           later — by which point they have already risen clear of the
+           snout instead of sitting on it. */
         drawSnow(dt);
-        var speed = drawFish(dt);
-        spawnBubbles(speed, dt);
         drawBubbles(dt);
+        spawnBubbles(drawFish(dt), dt);
       } else if (!lbOpen) {
         drawSnow(dt);
         drawBubbles(dt);
