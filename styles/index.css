@@ -193,30 +193,164 @@ body {
   max-width: 1000px;
   width: 100%;
   display: grid;
-  grid-template-columns: 340px 1fr;
+  grid-template-columns: 300px 1fr;
   gap: 72px;
   align-items: center;
+}
+
+/* ===== Photo deck =====
+   The portrait sits on top of a pile of six prints. Hovering the
+   pile deals them into a 3x2 grid beside it; leaving it stacks them
+   again.
+
+   Everything is one transform per card, driven by the custom
+   properties set inline in index.html, so the whole effect is a
+   single class swap with no layout work. --k pulls the grid in
+   towards the portrait on smaller screens; dividing the viewport
+   units by --site-zoom cancels the global zoom, so a card sent to
+   .83 really does land 83% of the way across the real screen. */
+.about-photos {
+  position: relative;
+  z-index: 3;
+  --k: 1;      /* how far out the grid sits */
+  --rk: 1;     /* how loose the resting pile is */
+  --h: 134px;  /* every card is this tall — the grid's alignment */
+  --zoom: 1.6; /* how much a card grows when you hover it */
+
+  /* A little slack around the portrait so the pile doesn't drop the
+     moment the cursor grazes an edge. Pulled back out with margin so
+     the grid column is unaffected. */
+  padding: 26px;
+  margin: -26px;
+}
+
+.photo-deck {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;   /* only the cards themselves take the cursor */
+}
+
+.photo-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+
+  /* Resting: tucked behind the portrait, corners poking out.
+     translate(-50%, -50%) does the centring, which means the card
+     can size itself to the photo instead of being told a width. */
+  transform:
+    translate(-50%, -50%)
+    translate(calc(var(--ox) * var(--rk)), calc(var(--oy) * var(--rk)))
+    rotate(var(--rs))
+    scale(0.82);
+
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc((7 - var(--i)) * 30ms);
+}
+
+/* The white print. Separate from the button so the close-up zoom can
+   run on its own, quicker timing without fighting the deal-out —
+   and because it, not the button, is the thing the cursor is over. */
+.photo-inner {
+  display: block;
+  padding: 7px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(43, 74, 111, 0.22);
+  pointer-events: none;
+  transform: rotate(0deg) scale(1);
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.42s ease;
+}
+
+.photo-card img {
+  height: var(--h);      /* uniform height, natural width — nothing cropped */
+  width: auto;
+  display: block;
+  border-radius: 5px;
+}
+
+/* Dealt out: a tidy grid beside the portrait.
+
+   The slots are a fraction of the *viewport*, not of the portrait,
+   so a card sent to --fx:.83 sits 83% across the window on any
+   monitor. --ax / --ay are the portrait's centre in screen pixels,
+   measured in index.html — subtracting them turns an absolute slot
+   into the delta this transform needs. Dividing by --site-zoom
+   cancels the global zoom, which would otherwise inflate both the
+   vw and the px by 20%. */
+.about-photos:hover .photo-card,
+.about-photos:focus-within .photo-card,
+.about-content.is-spread .photo-card {
+  transform:
+    translate(-50%, -50%)
+    translate(calc((var(--fx) * 100vw - var(--ax, 0) * 1px) * var(--k) / var(--site-zoom)),
+              calc((var(--fy) * 100vh - var(--ay, 0) * 1px) * var(--k) / var(--site-zoom)))
+    rotate(var(--r))
+    scale(1);
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+/* Once they're out, each one is live: hovering lifts it, squares it
+   up against its own tilt and enlarges it enough to actually look
+   at. Clicking opens the full-size viewer. */
+.about-photos:hover .photo-inner,
+.about-photos:focus-within .photo-inner,
+.about-content.is-spread .photo-inner {
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+
+.about-photos:hover .photo-card:hover .photo-inner,
+.about-photos:hover .photo-card:focus-visible .photo-inner,
+.about-content.is-spread .photo-card:hover .photo-inner,
+.about-content.is-spread .photo-card:focus-visible .photo-inner {
+  transform: rotate(calc(-1 * var(--r))) scale(var(--zoom));
+  box-shadow: 0 30px 70px rgba(43, 74, 111, 0.34);
+}
+
+/* Whichever card is being looked at comes to the front. */
+.photo-card:hover,
+.photo-card:focus-visible {
+  z-index: 4;
+}
+
+.photo-card:focus-visible {
+  outline: none;
+}
+
+.photo-card:focus-visible .photo-inner {
+  box-shadow: 0 0 0 3px var(--pink), 0 30px 70px rgba(43, 74, 111, 0.34);
 }
 
 /* ===== Portrait ===== */
 .about-portrait {
   position: relative;
-  aspect-ratio: 1 / 1;   /* same square ratio as the original circular photo */
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 18px 50px rgba(43, 74, 111, 0.18);
+  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1),
+              box-shadow 0.8s ease;
 }
 
+/* No aspect-ratio and no object-fit: the frame takes its shape from
+   the file, so the photo keeps the proportions it was shot at. */
 .about-portrait img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
-  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.about-portrait:hover img {
-  transform: scale(1.03);
+.about-photos:hover .about-portrait,
+.about-content.is-spread .about-portrait {
+  transform: scale(1.04);
+  box-shadow: 0 26px 60px rgba(43, 74, 111, 0.26);
 }
 
 /* Quiet offset frame — keeps a little of the pink/blue character
@@ -229,6 +363,154 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.45);
   pointer-events: none;
 }
+
+/* ===== Hint ===== */
+.photo-hint {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: var(--pink);
+  opacity: 0.75;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.about-photos:hover .photo-hint,
+.about-content.is-spread .photo-hint {
+  opacity: 0;
+}
+
+/* The copy steps back while the photos are out, so the two aren't
+   competing for the same screen. */
+.about-text {
+  transition: opacity 0.6s ease;
+}
+
+.about-content:has(.about-photos:hover) .about-text,
+.about-content.is-spread .about-text {
+  opacity: 0.12;
+}
+
+/* ===== Photo viewer =====
+   Deliberately plain: a dark field, the photo as large as it will
+   go, and the controls out at the edges so nothing sits on top of
+   the picture. */
+.photo-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 88px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-lb[hidden] { display: none; }
+.photo-lb.is-open { opacity: 1; }
+
+.photo-lb-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 34, 51, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.photo-lb-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  transform: scale(0.96);
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-lb.is-open .photo-lb-body { transform: scale(1); }
+
+.photo-lb-body img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(78vh / var(--site-zoom));
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.photo-lb-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.photo-lb-count {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* --- viewer controls --- */
+.photo-lb-close,
+.photo-lb-nav {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.photo-lb-close:hover,
+.photo-lb-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.photo-lb-close:focus-visible,
+.photo-lb-nav:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.photo-lb-close {
+  top: 26px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.photo-lb-nav {
+  top: 50%;
+  margin-top: -26px;
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+}
+
+.photo-lb-nav.is-prev { left: 22px; }
+.photo-lb-nav.is-next { right: 22px; }
+.photo-lb-nav:hover { transform: scale(1.08); }
 
 /* ===== About Text ===== */
 .about-label {
@@ -294,14 +576,34 @@ body {
   letter-spacing: 1px;
 }
 
-/* ===== Responsive Design ===== */
+/* ===== Responsive Design =====
+   The grid's columns are a fraction of the window but the cards are
+   a fixed size, so below about 1400px the columns close in faster
+   than the cards do. These steps keep a gutter between them. */
+@media (max-width: 1400px) {
+  .about-photos { --h: 116px; }
+}
+
+@media (max-width: 1200px) {
+  /* The content block hugs the left edge here, so the grid is also
+     pushed out a little to clear the portrait. */
+  .about-photos { --h: 104px; --k: 1.06; }
+}
+
 @media (max-width: 1024px) {
   .about-content {
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 260px 1fr;
     gap: 48px;
   }
 
+  .about-photos {
+    --k: 0.9;
+    --h: 96px;
+    --zoom: 1.9;
+  }
+
   .about-text p:not(.about-label) { font-size: 17px; }
+  .photo-lb { padding: 30px 74px; }
 }
 
 @media (max-width: 768px) {
@@ -348,14 +650,48 @@ body {
     text-align: center;
   }
 
-  .about-portrait { width: 240px; }
+  /* The column collapses, so the pile centres itself and the grid
+     sits tighter — there's no side column to deal into. */
+  .about-photos {
+    width: 240px;
+    --k: 0.62;
+    --rk: 0.66;
+    --h: 92px;
+    --zoom: 2;
+  }
+
   .about-text p:not(.about-label) { font-size: 16px; margin-inline: auto; }
 
   .scroll-indicator { bottom: 30px; font-size: 26px; }
+
+  .photo-lb { padding: 20px 16px; }
+  .photo-lb-nav { display: none; }
+  .photo-lb-body img { max-height: calc(70vh / var(--site-zoom)); }
 }
 
 @media (max-width: 480px) {
   .navbar { top: 15px; right: 15px; }
-  .about-portrait { width: 200px; }
+
+  .about-photos {
+    width: 200px;
+    --k: 0.5;
+    --rk: 0.56;
+    --h: 78px;
+  }
+
   .about-text p:not(.about-label) { font-size: 15px; }
+}
+
+/* ===== Reduced motion =====
+   The photos still deal out and still zoom — they're the content,
+   not decoration — but they get there without the travel. */
+@media (prefers-reduced-motion: reduce) {
+  .photo-card,
+  .photo-inner,
+  .about-portrait,
+  .photo-lb,
+  .photo-lb-body {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }

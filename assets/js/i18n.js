@@ -64,6 +64,7 @@ window.SITE_I18N = {
     "Get To Know Sisi Wang": "你好！我是王小鱼:)",
     "Designer · Developer · Creator": "设计 · 开发 · 创作",
     "About": "关于我",
+    "Hover · click to enlarge": "把鼠标放上来 · 点击放大",
     // Intro copy. NOTE: each key is one FULL paragraph as it appears in
     // the markup, written on one line. Line breaks, extra spaces, and
     // straight vs. curly quotes don't matter — the matcher ignores them.
