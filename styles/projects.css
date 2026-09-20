@@ -74,14 +74,11 @@ body {
 
 /* ===== Cursor consistency for nav chrome =====
    This page hides the OS pointer and draws its own. Anything that sets
-   `cursor: pointer` — nav links, the burger, the language toggle that
-   site-controls.js injects — would otherwise show both pointers at
-   once. `body` prefix out-specifies site-controls.css, which loads
-   after this file. */
+   `cursor: pointer` — nav links, the burger — would otherwise show both
+   pointers at once. `body` prefix out-specifies site-controls.css,
+   which loads after this file. */
 body .nav-list li a,
-body .menu-toggle,
-body .lang-font-controls,
-body .lfc-btn {
+body .menu-toggle {
     cursor: none;
 }
 
@@ -100,13 +97,6 @@ body .lfc-btn {
     list-style: none;
     display: flex;
     gap: 25px;
-}
-
-/* Language/font buttons match this page's navbar (pink, blue hover) */
-:root {
-    --lfc-color: #FF99BE;
-    --lfc-hover: #4E8BC4;
-    --lfc-border: rgba(255, 153, 190, 0.45);
 }
 
 .nav-list li a {
@@ -810,6 +800,85 @@ body .lfc-btn {
     color: #FF99BE;
     text-shadow: 0 0 18px rgba(255, 153, 190, 0.4);
     user-select: none;
+}
+
+/* Z&Y art — a hanging restaurant sign with steam rising past it */
+.zy-bg {
+    background: linear-gradient(135deg, rgba(200, 70, 70, 0.16) 0%, rgba(255, 153, 190, 0.14) 100%);
+}
+
+.zy-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.zy-sign {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 18px 26px;
+    border: 1.5px solid rgba(190, 70, 90, 0.45);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 20px rgba(160, 60, 80, 0.16);
+}
+
+.zy-mark {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.7rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    color: #B03A56;
+}
+
+.zy-rule {
+    width: 42px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(176, 58, 86, 0.15), rgba(176, 58, 86, 0.75), rgba(176, 58, 86, 0.15));
+}
+
+.zy-sub {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(120, 60, 75, 0.75);
+}
+
+/* Three wisps drifting up behind the sign. */
+.zy-steam {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    opacity: 0.5;
+}
+
+.zy-steam span {
+    display: block;
+    width: 3px;
+    height: 34px;
+    border-radius: 3px;
+    background: linear-gradient(to top, rgba(176, 58, 86, 0.5), transparent);
+    animation: zySteam 3.6s ease-in-out infinite;
+}
+
+.zy-steam span:nth-child(2) { animation-delay: 1.2s; height: 44px; }
+.zy-steam span:nth-child(3) { animation-delay: 2.4s; height: 28px; }
+
+@keyframes zySteam {
+    0%, 100% { transform: translateY(4px) scaleY(0.85); opacity: 0.25; }
+    50%      { transform: translateY(-8px) scaleY(1.1); opacity: 0.7; }
 }
 
 /* Portfolio art — mini Figma-style canvas */

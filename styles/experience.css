@@ -71,9 +71,6 @@ body {
 
 /* Language/font buttons match this page's navbar (white, pink hover) */
 :root {
-  --lfc-color: #fff;
-  --lfc-hover: #FFC2D9;
-  --lfc-border: rgba(255, 255, 255, 0.5);
 }
 
 .nav-list li a {
@@ -674,14 +671,11 @@ body {
 .gallery-prev { left: 12px; }
 .gallery-next { right: 12px; }
 
+/* The dots live in the bar under the frame now, not on top of the
+   photo — see .gallery-bar. */
 .gallery-dots {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   gap: 7px;
-  z-index: 2;
 }
 
 .gallery-dot {
@@ -699,6 +693,124 @@ body {
   background: #FF99BE;
   border-color: #FF99BE;
   transform: scale(1.35);
+}
+
+/* ========================================
+   CHAPTER MEDIA
+   The picture that sits beside a chapter. Controls appear only when
+   a slot holds more than one photo: play/pause, arrows, dots, drag
+   and the arrow keys.
+   ======================================== */
+.chapter-media {
+  margin: 0;
+}
+
+/* The frame belongs to the photo, not the container — otherwise a
+   tall picture that doesn't fill the column sits on a visible white
+   mat. Clipping is only needed once a slot holds more than one. */
+.exp-gallery .gallery {
+  overflow: visible;
+  background: none;
+}
+
+.exp-gallery .gallery.has-more {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.exp-gallery .gallery.has-more { cursor: grab; }
+.exp-gallery .gallery.is-dragging { cursor: grabbing; }
+
+/* No fixed height and no object-fit: every photo keeps the exact
+   proportions it was shot at, and nothing is ever cropped.
+
+   The cap is on the whole picture, not a crop box — a tall portrait
+   shot scales down entire and centres in the column rather than
+   towering over the paragraph beside it. */
+.exp-gallery .gallery-slide img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(360px, 52vh, 560px);
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(225, 118, 195, 0.18);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* While dragging, the track follows the pointer instead of easing. */
+.exp-gallery .gallery-track.no-ease { transition: none; }
+
+.exp-gallery .gallery-arrow {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.gallery-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 4px 0;
+}
+
+.gallery-play {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(225, 118, 195, 0.45);
+  background: rgba(255, 255, 255, 0.6);
+  color: #E176C3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.gallery-play:hover {
+  background: #E176C3;
+  border-color: #E176C3;
+  color: #fff;
+}
+
+/* The glyph is drawn rather than typed, so it stays centred and
+   doesn't inherit the page's serif. */
+.gallery-play::before {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-left: 8px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.gallery-play.is-playing::before {
+  width: 8px;
+  height: 9px;
+  margin-left: 0;
+  border: 0;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+
+.gallery-count {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #E176C3;
+  font-weight: bold;
+}
+
+.exp-gallery .gallery-dot {
+  width: 7px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* ========================================
@@ -737,81 +849,646 @@ body {
   display: block;
 }
 
-.intern-grid {
+.intern-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #FF99BE, #96CBFC);
+  margin: 70px auto;
+  border-radius: 2px;
+}
+
+
+/* ========================================
+   CHAPTERS
+   Each experience is told in numbered pieces, and the photos sit
+   beside the writing rather than piled at the end. Rows alternate
+   which side the picture lands on, so the eye zig-zags down the
+   page instead of running down one long column.
+   ======================================== */
+.exp-chapters {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 50px;
-  align-items: start;
+  gap: 70px;
 }
 
-.intern-body p {
-  font-size: 16px;
-  line-height: 1.9;
-  color: #444;
-  margin-bottom: 22px;
+.exp-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
 }
 
-.intern-image-wrap {
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(225,118,195,0.12);
-  position: sticky;
-  top: 120px;
-  transition: transform 0.4s;
+/* Every other row flips, putting the picture on the left. */
+.exp-chapter:nth-of-type(even) .chapter-media { order: -1; }
+
+/* A chapter with nothing beside it doesn't stretch to fill the
+   width — a line of text that long is hard to read. */
+.exp-chapter.is-solo {
+  grid-template-columns: 1fr;
 }
 
-.intern-image-wrap:hover { transform: scale(1.02); }
-
-.intern-image-wrap img { width: 100%; display: block; }
-
-.intern-wip {
-  border: 1.5px dashed rgba(225, 118, 195, 0.4);
-  border-radius: 16px;
-  padding: 62px 40px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+.exp-chapter.is-solo .chapter-body {
+  max-width: 68ch;
 }
 
-.wip-icon {
-  width: 46px;
-  height: 46px;
-  margin: 0 auto 20px;
-  color: #E176C3;
-  opacity: 0.75;
-}
-
-.wip-icon svg { width: 100%; height: 100%; display: block; }
-
-.wip-label {
+.chapter-num {
   display: block;
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: #E176C3;
+  font-size: 12px;
   font-weight: bold;
+  letter-spacing: 3px;
+  color: #E176C3;
   margin-bottom: 14px;
 }
 
-.wip-text {
-  font-size: 15.5px;
-  line-height: 1.8;
-  color: #666;
-  max-width: 460px;
+.chapter-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #2a2a2a;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  margin-bottom: 18px;
+}
+
+/* The rule under each heading, picking up the section accent. */
+.chapter-title::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #FF99BE, #96CBFC);
+}
+
+/* Set for reading: a measure in the low 60s of characters, generous
+   leading, and a slightly darker ink than the old #444. */
+.chapter-body p {
+  font-size: 17px;
+  line-height: 1.95;
+  color: #3d3d3d;
+  max-width: 62ch;
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+
+
+/* ========================================
+   CHAPTER SKETCHES
+   Stand-ins for the chapters with no photograph. Each one is a small
+   drawing of what its chapter is about, idling gently on its own and
+   replaying when you hover, click or tab onto it. Pure CSS — the
+   script only toggles .is-run.
+   ======================================== */
+.chapter-sketch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 300px;
+  padding: 34px 28px 26px;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(225, 118, 195, 0.35);
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease;
+}
+
+.chapter-sketch:hover,
+.chapter-sketch:focus-visible {
+  border-color: rgba(225, 118, 195, 0.7);
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateY(-3px);
+}
+
+.chapter-sketch[hidden] { display: none; }
+
+.sk-caption {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #E176C3;
+  text-align: center;
+}
+
+/* The nudge to interact, which fades once you have. */
+.chapter-sketch::after {
+  content: 'click to play';
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(225, 118, 195, 0.75);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.chapter-sketch:hover::after { opacity: 1; }
+.chapter-sketch.played::after { content: 'again?'; }
+
+.sk { position: relative; }
+
+/* --- 01 compass: the needle hunting, then settling on a direction --- */
+.sk-compass { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+.sk-dial {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 2px solid rgba(78, 139, 196, 0.35);
+  background: radial-gradient(circle at 50% 38%, rgba(255,255,255,0.9), rgba(194,225,252,0.45));
+}
+
+.sk-tick {
+  position: absolute;
+  top: 6px; left: 50%;
+  width: 2px; height: 9px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: rgba(78, 139, 196, 0.5);
+  transform-origin: 50% 60px;
+  transform: rotate(var(--a));
+}
+
+.sk-needle {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 4px; height: 52px;
+  margin: -46px 0 0 -2px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #E176C3 0 58%, rgba(150,203,252,0.9) 58%);
+  transform-origin: 50% 88%;
+  animation: skSwing 4.5s ease-in-out infinite;
+}
+
+.sk-hub {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 11px; height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #E176C3;
+}
+
+@keyframes skSwing {
+  0%, 100% { transform: rotate(-11deg); }
+  50%      { transform: rotate(9deg); }
+}
+
+/* Spin on demand, then come to rest. */
+.chapter-sketch.is-run .sk-needle {
+  animation: skSpin 1.15s cubic-bezier(0.18, 0.9, 0.24, 1) 1;
+}
+
+@keyframes skSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(738deg); }
+}
+
+.sk-readout {
+  position: relative;
+  height: 17px;
+  width: 120px;
+  text-align: center;
+}
+
+.sk-readout span {
+  position: absolute;
+  inset: 0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #4E8BC4;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.sk-readout span.on { opacity: 1; color: #E176C3; }
+
+/* --- 02 flow: an idea travelling need -> interaction -> product --- */
+.sk-flow { display: flex; align-items: center; gap: 10px; }
+
+.sk-node {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(78, 139, 196, 0.4);
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.6px;
+  color: #4E8BC4;
+  white-space: nowrap;
+  animation: skPulse 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.65s);
+}
+
+@keyframes skPulse {
+  0%, 62%, 100% { border-color: rgba(78, 139, 196, 0.4); color: #4E8BC4; transform: translateY(0); box-shadow: none; }
+  18%           { border-color: #E176C3; color: #E176C3; transform: translateY(-5px);
+                  box-shadow: 0 8px 18px rgba(225, 118, 195, 0.25); }
+}
+
+.sk-wire {
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(78,139,196,0.35), rgba(225,118,195,0.55));
+}
+
+.chapter-sketch.is-run .sk-node { animation: skPulse 1.9s ease-in-out 1; }
+
+/* --- 03 ask: question marks that answer themselves --- */
+.sk-ask {
+  display: flex;
+  align-items: flex-end;
+  gap: 13px;
+  height: 92px;
+}
+
+.sk-q {
+  position: relative;
+  width: 36px; height: 36px;
+  border-radius: 50% 50% 50% 6px;
+  border: 1.5px solid rgba(78, 139, 196, 0.45);
+  background: rgba(255, 255, 255, 0.8);
+  animation: skBob 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.28s);
+}
+
+.sk-q::before {
+  content: '?';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: bold;
+  color: #4E8BC4;
+}
+
+@keyframes skBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-11px); }
+}
+
+/* Answered, one after another. */
+.chapter-sketch.is-run .sk-q {
+  animation: skAnswer 1.5s ease-in-out 1;
+  animation-delay: calc(var(--i) * 0.13s);
+}
+
+.chapter-sketch.is-run .sk-q::before { animation: skFlip 1.5s ease-in-out 1; animation-delay: calc(var(--i) * 0.13s); }
+
+@keyframes skAnswer {
+  0%   { transform: translateY(0) scale(1); border-color: rgba(78,139,196,0.45); }
+  45%  { transform: translateY(-17px) scale(1.16); border-color: #E176C3; }
+  100% { transform: translateY(0) scale(1); border-color: rgba(78,139,196,0.45); }
+}
+
+@keyframes skFlip {
+  0%, 30%  { content: '?'; color: #4E8BC4; }
+  45%, 85% { content: '!'; color: #E176C3; }
+  100%     { content: '?'; color: #4E8BC4; }
+}
+
+/* --- 04 balance: responsibilities finding their level --- */
+.sk-balance {
+  position: relative;
+  width: 168px;
+  height: 116px;
+}
+
+.sk-beam {
+  position: absolute;
+  top: 26px; left: 50%;
+  width: 140px; height: 3px;
+  margin-left: -70px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #96CBFC, #E176C3);
+  transform-origin: 50% 50%;
+  animation: skTip 5s ease-in-out infinite;
+}
+
+.sk-pan {
+  position: absolute;
+  top: 3px;
+  width: 30px; height: 30px;
+  border-radius: 0 0 16px 16px;
+  border: 2px solid rgba(78, 139, 196, 0.45);
+  border-top: 0;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.sk-pan-l { left: -6px; }
+.sk-pan-r { right: -6px; }
+
+.sk-post {
+  position: absolute;
+  top: 28px; left: 50%;
+  width: 3px; height: 62px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: rgba(78, 139, 196, 0.45);
+}
+
+.sk-base {
+  position: absolute;
+  bottom: 22px; left: 50%;
+  width: 74px; height: 3px;
+  margin-left: -37px;
+  border-radius: 3px;
+  background: rgba(78, 139, 196, 0.45);
+}
+
+@keyframes skTip {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+
+/* Wobble hard, then settle level. */
+.chapter-sketch.is-run .sk-beam { animation: skSettle 1.8s cubic-bezier(0.22, 1, 0.3, 1) 1; }
+
+@keyframes skSettle {
+  0%   { transform: rotate(-15deg); }
+  35%  { transform: rotate(10deg); }
+  60%  { transform: rotate(-5deg); }
+  80%  { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* --- 05 grow: the steady climb --- */
+.sk-grow {
+  display: flex;
+  align-items: flex-end;
+  gap: 11px;
+  height: 108px;
+}
+
+.sk-bar {
+  width: 20px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, #E176C3, #96CBFC);
+  height: calc(26px + var(--i) * 17px);
+  transform-origin: 50% 100%;
+  animation: skRise 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+  opacity: 0.85;
+}
+
+@keyframes skRise {
+  0%, 100% { transform: scaleY(0.72); opacity: 0.6; }
+  50%      { transform: scaleY(1);    opacity: 1; }
+}
+
+.chapter-sketch.is-run .sk-bar {
+  animation: skRiseOnce 1.5s cubic-bezier(0.22, 1, 0.3, 1) 1;
+  animation-delay: calc(var(--i) * 0.11s);
+}
+
+@keyframes skRiseOnce {
+  0%   { transform: scaleY(0.12); opacity: 0.4; }
+  70%  { transform: scaleY(1.07); opacity: 1; }
+  100% { transform: scaleY(1);    opacity: 1; }
+}
+
+/* --- 06 path: the route to somewhere --- */
+.sk-path {
+  position: relative;
+  width: 200px;
+  height: 120px;
+}
+
+.sk-path svg { width: 100%; height: 100%; overflow: visible; }
+
+.sk-road {
+  fill: none;
+  stroke: rgba(78, 139, 196, 0.5);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 9;
+  animation: skMarch 3.6s linear infinite;
+}
+
+@keyframes skMarch { to { stroke-dashoffset: -60; } }
+
+.sk-dot {
+  position: absolute;
+  top: 0; left: 0;
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #E176C3;
+  box-shadow: 0 0 0 4px rgba(225, 118, 195, 0.2);
+  offset-path: path('M14 100 C 60 100, 55 34, 100 34 S 150 72, 186 26');
+  offset-rotate: 0deg;
+  animation: skTravel 4.2s ease-in-out infinite;
+}
+
+@keyframes skTravel {
+  0%, 8%    { offset-distance: 0%; }
+  70%, 100% { offset-distance: 100%; }
+}
+
+.chapter-sketch.is-run .sk-dot { animation: skTravel 1.7s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards; }
+
+/* The destination marker. */
+.sk-pin {
+  position: absolute;
+  right: 6px; top: 12px;
+  width: 15px; height: 15px;
+  border-radius: 50% 50% 50% 4px;
+  border: 2.5px solid #4E8BC4;
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(-45deg);
+}
+
+/* Reduced motion: the drawings hold still, and a click still reads as
+   a response without anything flying about. */
+@media (prefers-reduced-motion: reduce) {
+  .sk-needle, .sk-node, .sk-q, .sk-beam, .sk-bar, .sk-road, .sk-dot,
+  .chapter-sketch.is-run .sk-needle, .chapter-sketch.is-run .sk-node,
+  .chapter-sketch.is-run .sk-q, .chapter-sketch.is-run .sk-beam,
+  .chapter-sketch.is-run .sk-bar, .chapter-sketch.is-run .sk-dot {
+    animation: none !important;
+  }
+  .sk-dot { offset-distance: 100%; }
+}
+
+/* ========================================
+   CLUB INVOLVEMENT
+   A list you open rather than four blocks of text to wade through:
+   one club at a time, each with a small emblem that keeps ticking
+   over on its own. Same dashed-and-rounded language as the chapter
+   sketches, so the section still reads as part of the page.
+   ======================================== */
+.clubs-section {
+  padding: 40px 80px 100px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.wip-bar {
-  width: 160px;
+.clubs-head { margin-bottom: 40px; }
+
+.clubs-list {
+  display: grid;
+  gap: 14px;
+  max-width: 940px;
+}
+
+.club {
+  border-radius: 16px;
+  border: 1px solid rgba(225, 118, 195, 0.2);
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  transition: border-color 0.35s ease, background 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.club:hover {
+  border-color: rgba(225, 118, 195, 0.45);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.club.is-open {
+  border-color: rgba(225, 118, 195, 0.5);
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: 0 16px 40px rgba(225, 118, 195, 0.14);
+}
+
+.club-wip { border-style: dashed; }
+
+/* --- the row you click --- */
+.club-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 24px 26px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.club-head:focus-visible {
+  outline: 2px solid #E176C3;
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+
+.club-index {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #E176C3;
+  opacity: 0.85;
+  flex: none;
+}
+
+.club-id { flex: 1; }
+
+.club-name {
+  display: block;
+  font-size: 21px;
+  font-weight: bold;
+  color: #2a2a2a;
+  line-height: 1.25;
+}
+
+.club-role {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #E176C3;
+}
+
+/* The chevron doubles as the open/closed state. */
+.club-chev {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #E176C3;
+  border-bottom: 2px solid #E176C3;
+  transform: rotate(45deg);
+  margin-top: -4px;
+  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.club.is-open .club-chev { transform: rotate(-135deg); margin-top: 3px; }
+
+/* --- the panel, opened by animating the row from 0fr to 1fr --- */
+.club-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.club.is-open .club-panel { grid-template-rows: 1fr; }
+
+.club-inner {
+  overflow: hidden;
+  padding: 0 26px 0 66px;
+  opacity: 0;
+  transition: opacity 0.3s ease, padding-bottom 0.45s ease;
+}
+
+.club.is-open .club-inner {
+  opacity: 1;
+  padding-bottom: 26px;
+  transition: opacity 0.4s ease 0.12s, padding-bottom 0.45s ease;
+}
+
+.club-text {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #3d3d3d;
+  max-width: 62ch;
+}
+
+.club-text.is-wip {
+  font-size: 14px;
+  font-style: italic;
+  color: #777;
+}
+
+.club-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #E176C3;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(225, 118, 195, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+
+.club-link:hover { border-color: #E176C3; }
+.club-link span { font-size: 11px; }
+
+.club-bar {
+  width: 120px;
   height: 3px;
   border-radius: 3px;
   background: rgba(225, 118, 195, 0.15);
-  margin: 26px auto 0;
+  margin-top: 16px;
   overflow: hidden;
 }
 
-.wip-bar span {
+.club-bar span {
   display: block;
   width: 38%;
   height: 100%;
@@ -825,12 +1502,84 @@ body {
   100% { transform: translateX(280%); }
 }
 
-.intern-divider {
-  width: 60px;
-  height: 2px;
-  background: linear-gradient(90deg, #FF99BE, #96CBFC);
-  margin: 70px auto;
-  border-radius: 2px;
+/* --- emblems: a little life on every row --- */
+.em {
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.em i { position: absolute; display: block; }
+
+/* Ideas going up. */
+.em-spark i {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #E176C3;
+  animation: emFloat 2.8s ease-in-out infinite;
+}
+.em-spark i:nth-child(1) { left: 4px;  bottom: 6px;  animation-delay: 0s; }
+.em-spark i:nth-child(2) { left: 14px; bottom: 6px;  animation-delay: 0.45s; background: #96CBFC; }
+.em-spark i:nth-child(3) { left: 24px; bottom: 6px;  animation-delay: 0.9s; }
+
+@keyframes emFloat {
+  0%, 100% { transform: translateY(0);    opacity: 0.35; }
+  50%      { transform: translateY(-13px); opacity: 1; }
+}
+
+/* A team pulling in the same direction. */
+.em-ship i {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #4E8BC4;
+  animation: emOrbit 3.6s linear infinite;
+  top: 13px; left: 13px;
+}
+.em-ship i:nth-child(2) { animation-delay: -1.2s; border-color: #E176C3; }
+.em-ship i:nth-child(3) { animation-delay: -2.4s; }
+
+@keyframes emOrbit {
+  from { transform: rotate(0deg)   translateX(11px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(11px) rotate(-360deg); }
+}
+
+/* Still being built. */
+.em-wip i {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px dashed rgba(225, 118, 195, 0.7);
+  animation: emSpin 6s linear infinite;
+}
+
+@keyframes emSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .em i, .club-bar span { animation: none !important; }
+  .club-panel, .club-inner, .club-chev { transition-duration: 0.01ms !important; }
+}
+
+/* Two columns need room. Below this the picture goes above its
+   paragraph and the alternating sides stop mattering. */
+@media (max-width: 1000px) {
+  .exp-chapters { gap: 54px; }
+
+  .exp-chapter,
+  .exp-chapter.is-solo {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .exp-chapter:nth-of-type(even) .chapter-media { order: 0; }
+
+  /* Stacked, the column could run the full width — but a line that
+     long is hard to track back from, so the measure still holds. */
+  .chapter-body p { max-width: 66ch; }
+  .exp-chapter.is-solo .chapter-body { max-width: 66ch; }
+
+  .chapter-media { max-width: 620px; }
 }
 
 
@@ -1014,11 +1763,16 @@ body {
 
   /* Internship */
   .intern-section { padding: 60px 20px; }
-  .intern-grid { grid-template-columns: 1fr; gap: 30px; }
-  .intern-image-wrap { position: relative; top: auto; }
   .intern-title { font-size: 28px; }
-  .intern-body p { font-size: 14.5px; }
-  .intern-wip { padding: 44px 24px; }
+  .chapter-title { font-size: 20px; }
+  .chapter-body p { font-size: 14.5px; }
+
+  /* Clubs */
+  .clubs-section { padding: 60px 20px; }
+  .club-head { padding: 20px 18px; gap: 14px; }
+  .club-name { font-size: 18px; }
+  .club-inner { padding-left: 18px; padding-right: 18px; }
+  .chapter-sketch { min-height: 240px; }
 
   /* Continued */
   .continued { font-size: 20px; padding: 50px 20px 20px; }
@@ -1046,6 +1800,7 @@ body {
 
   .intern-section { padding: 50px 16px; }
   .intern-title { font-size: 24px; }
-  .intern-body p { font-size: 13.5px; }
+  .clubs-section { padding: 50px 16px; }
+  .chapter-body p { font-size: 13.5px; }
   .continued { font-size: 18px; }
 }

@@ -92,32 +92,6 @@
                 </div>
             </div>
 
-            <!-- MUDLE -->
-            <div class="proj-card reveal-card">
-                <div class="card-visual mudle-bg">
-                    <div class="mudle-art">
-                        <div class="mudle-bars" id="mudleBars">
-                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                        <div class="mudle-wordmark">MUDLE</div>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="badge badge-outline">Team of 5</div>
-                    <h3>MUDLE: Music Wordle Game</h3>
-                    <p>An 8-week collaborative web game — players guess songs from short audio previews. I designed the UI and built the hangman-style visual guess tracker, powered by the Spotify API.</p>
-                    <a href="https://oasis-2025-mudle.github.io/app/" target="_blank" class="card-link-btn">
-                        Play Now <span class="btn-arrow">&#8599;</span>
-                    </a>
-                    <div class="tech-tags">
-                        <span>React</span>
-                        <span>Spotify API</span>
-                        <span>UI/UX</span>
-                        <span>Database</span>
-                    </div>
-                </div>
-            </div>
-
             <!-- Web Design subsection -->
             <div class="proj-subsection reveal-card">
                 <div class="subsection-header">
@@ -126,6 +100,32 @@
                     <span class="subsection-rule"></span>
                 </div>
                 <div class="proj-cards-sub">
+
+                    <!-- MUDLE -->
+                    <div class="proj-card reveal-card">
+                        <div class="card-visual mudle-bg">
+                            <div class="mudle-art">
+                                <div class="mudle-bars" id="mudleBars">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="mudle-wordmark">MUDLE</div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="badge badge-outline">Team of 5</div>
+                            <h3>MUDLE: Music Wordle Game</h3>
+                            <p>An 8-week collaborative web game — players guess songs from short audio previews. I designed the UI and built the hangman-style visual guess tracker, powered by the Spotify API.</p>
+                            <a href="https://oasis-2025-mudle.github.io/app/" target="_blank" class="card-link-btn">
+                                Play Now <span class="btn-arrow">&#8599;</span>
+                            </a>
+                            <div class="tech-tags">
+                                <span>React</span>
+                                <span>Spotify API</span>
+                                <span>UI/UX</span>
+                                <span>Database</span>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- LLG VPN Website Redesign -->
                     <div class="proj-card reveal-card">
@@ -159,6 +159,35 @@
                                 <span>UX Design</span>
                                 <span>Wireframing</span>
                                 <span>Information Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Z&Y Restaurant -->
+                    <div class="proj-card reveal-card">
+                        <div class="card-visual zy-bg">
+                            <div class="zy-art">
+                                <div class="zy-sign">
+                                    <span class="zy-mark">Z&amp;Y</span>
+                                    <span class="zy-rule"></span>
+                                    <span class="zy-sub">Restaurant</span>
+                                </div>
+                                <div class="zy-steam">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="badge badge-outline">In Progress</div>
+                            <h3>Z&amp;Y Restaurant Website</h3>
+                            <p>A website for Z&amp;Y Restaurant, covering the menu, story and reservations. Still being designed and built — the write-up goes up as the work takes shape.</p>
+                            <a href="zy-restaurant.html" class="card-link-btn">
+                                Under Construction <span class="btn-arrow">&#9888;</span>
+                            </a>
+                            <div class="tech-tags">
+                                <span>Figma</span>
+                                <span>Web Design</span>
+                                <span>Branding</span>
                             </div>
                         </div>
                     </div>
@@ -397,7 +426,7 @@
         // so it also covers controls that appear after load: the language
         // toggle injected by site-controls.js and the coursework panel that
         // re-renders on every tab click.
-        const INTERACTIVE = 'a, button, .proj-tab, .lfc-btn, .menu-toggle, [role="button"]';
+        const INTERACTIVE = 'a, button, .proj-tab, .menu-toggle, [role="button"]';
         let hovered = null;
 
         document.addEventListener('mouseover', (e) => {
@@ -581,7 +610,6 @@
     })();
     </script>
 
-    <script src="../assets/js/i18n.js"></script>
     <script src="../assets/js/site-controls.js"></script>
 </body>
 

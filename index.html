@@ -49,7 +49,7 @@
     </div>
 
     <div class="ldr-content">
-      <div class="ldr-mark" data-no-i18n>
+      <div class="ldr-mark">
         <span class="ldr-char" style="--i:0"><span>S</span></span>
         <span class="ldr-char" style="--i:1"><span>I</span></span>
         <span class="ldr-char" style="--i:2"><span>S</span></span>
@@ -70,7 +70,7 @@
            don't affect the centring) purely so the whole set fades
            out together when the curtain lifts. -->
       <div class="ldr-corner is-left">
-        Loading<span class="ldr-dots" data-no-i18n><span>.</span><span>.</span><span>.</span></span>
+        Loading<span class="ldr-dots"><span>.</span><span>.</span><span>.</span></span>
       </div>
 
       <div class="ldr-corner is-right">
@@ -199,7 +199,7 @@
       <img id="photoLbImg" alt="">
       <figcaption class="photo-lb-cap">
         <span id="photoLbAlt"></span>
-        <span class="photo-lb-count" id="photoLbCount" data-no-i18n></span>
+        <span class="photo-lb-count" id="photoLbCount"></span>
       </figcaption>
     </figure>
   </div>
@@ -252,6 +252,93 @@
 
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      /* === Mouse-wheel scrolling ===
+         One notch of a mouse wheel is about 100px. Against a section
+         that fills the screen, mandatory snap works out that the
+         nearest snap point is still the one you're already on, and
+         animates you straight back to it — so the page looks frozen.
+         A trackpad never hits this: its gesture is a long stream of
+         small deltas that carries past the halfway mark before the
+         snap is applied.
+
+         So a notch is taken here and glided to the next section
+         instead. Continuous gestures are left alone, since the
+         browser already does the right thing with them. */
+      (function () {
+        const root = document.documentElement;
+        const viewer = document.getElementById('photoLb');
+        let locked = false;
+        let releaseTimer;
+
+        /* The snap positions, read back out of the CSS rather than
+           listed here, so adding a section needs no change. */
+        function stops() {
+          const vh = window.innerHeight;
+          const max = Math.max(0, root.scrollHeight - vh);
+
+          return [...document.querySelectorAll('.hero-section, .about-section, .site-footer')]
+            .map(el => {
+              // getBoundingClientRect, not offsetTop: the site zooms
+              // its root, and only the rect is in the same units as
+              // scrollY.
+              const box = el.getBoundingClientRect();
+              const top = box.top + window.scrollY;
+              const align = getComputedStyle(el).scrollSnapAlign.split(' ')[0];
+              return align === 'end' ? top + box.height - vh : top;
+            })
+            .map(v => Math.max(0, Math.min(Math.round(v), max)))
+            .sort((a, b) => a - b);
+        }
+
+        /* A mouse sends whole notches; a trackpad sends a stream of
+           small fractions of one. Blink and WebKit report wheels in
+           multiples of 120, and a wheel in line or page mode is never
+           a trackpad. */
+        function isNotch(e) {
+          if (e.deltaMode !== 0) return true;
+          const w = Math.abs(e.wheelDeltaY);
+          if (w) return w % 120 === 0;
+          return Math.abs(e.deltaY) >= 90;
+        }
+
+        function release() {
+          clearTimeout(releaseTimer);
+          root.style.scrollSnapType = '';
+          locked = false;
+        }
+
+        addEventListener('wheel', function (e) {
+          if (e.ctrlKey) return;            // ctrl+wheel is the browser's zoom
+          if (viewer && !viewer.hidden) return;   // photo viewer is up
+          if (!isNotch(e)) return;          // trackpad: the browser has it
+
+          if (locked) { e.preventDefault(); return; }
+
+          const list = stops();
+          const here = window.scrollY;
+          let i = 0;
+          list.forEach((v, n) => {
+            if (Math.abs(v - here) < Math.abs(list[i] - here)) i = n;
+          });
+
+          const next = list[Math.max(0, Math.min(i + Math.sign(e.deltaY), list.length - 1))];
+          if (Math.abs(next - here) < 2) return;   // already at the end of the run
+
+          e.preventDefault();
+          locked = true;
+
+          // Snap pulls against a scroll it didn't start, so it stands
+          // down until we've landed — on a snap point either way.
+          root.style.scrollSnapType = 'none';
+          window.scrollTo({ top: next, behavior: 'smooth' });
+
+          if ('onscrollend' in window) {
+            addEventListener('scrollend', release, { once: true });
+          }
+          releaseTimer = setTimeout(release, 800);
+        }, { passive: false });
+      })();
 
       // === Fade-in observer ===
       const obs = new IntersectionObserver((entries) => {
@@ -416,7 +503,6 @@
     })();
   </script>
 
-  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/site-controls.js"></script>
 </body>
 

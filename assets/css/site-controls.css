@@ -1,13 +1,13 @@
 /* ============================================================
-   SITE CONTROLS — Language + Font switcher
-   Shared across every page.
+   SITE CONTROLS — Site-wide font, nav accents and the
+   small-screen gate.
    Loaded AFTER each page's own stylesheet so it can override.
    ============================================================ */
 
-/* --- Chonburi + Pacifico (free, Google Fonts) ---
-   Chonburi backs font option #2; Pacifico is used only for the "Pond"
-   nav item and that page's title (see .nav-pond below). */
-@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Pacifico&display=swap');
+/* --- Chonburi + Dancing Script (free, Google Fonts) ---
+   Chonburi backs font option #2; Dancing Script is used only for the
+   "Pond" nav item and that page's title (see .nav-pond below). */
+@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Dancing+Script:wght@600;700&display=swap');
 
 /* ============================================================
    GLOBAL SCALE
@@ -69,41 +69,6 @@
   font-display: swap;
 }
 
-/* --- Chinese fonts (used when language = 简体中文) ---
-   Each resolves to an installed font first via local(), then to a
-   file you drop into assets/fonts/. If neither exists it falls
-   through the stacks defined below — nothing breaks.
-   Optional file names:
-     方正楷体     -> assets/fonts/FZKaiti.(woff2|otf|ttf)
-     方正黑体     -> assets/fonts/FZHeiti.(woff2|otf|ttf)
-     杨任东竹石体 -> assets/fonts/YRDZST.(woff2|otf|ttf)   */
-@font-face {
-  font-family: 'SiteCN-Kai';            /* 方正楷体 */
-  src: local('FZKai-Z03'), local('方正楷体'), local('STKaiti'),
-       local('Kaiti SC'), local('KaiTi'),
-       url('../fonts/FZKaiti.woff2') format('woff2'),
-       url('../fonts/FZKaiti.otf')   format('opentype'),
-       url('../fonts/FZKaiti.ttf')   format('truetype');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SiteCN-Hei';            /* 方正黑体 */
-  src: local('FZHei-B01'), local('方正黑体'), local('STHeiti'),
-       local('Heiti SC'), local('SimHei'),
-       url('../fonts/FZHeiti.woff2') format('woff2'),
-       url('../fonts/FZHeiti.otf')   format('opentype'),
-       url('../fonts/FZHeiti.ttf')   format('truetype');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SiteCN-Zhushi';         /* 杨任东竹石体 */
-  src: local('杨任东竹石体'), local('YRDZST'),
-       url('../fonts/YRDZST.woff2') format('woff2'),
-       url('../fonts/YRDZST.otf')   format('opentype'),
-       url('../fonts/YRDZST.ttf')   format('truetype');
-  font-display: swap;
-}
-
 /* ============================================================
    FONT SYSTEM
    The whole site reads from --site-font. A class on <html>
@@ -123,23 +88,7 @@ html.font-mucha {
   --site-font: 'P22 Mucha', 'Chonburi', Georgia, 'Times New Roman', serif;
 }
 
-/* Simplified Chinese — each mode maps to a Chinese typeface.
-   These rules carry higher specificity (attribute + class), so they
-   override the English rules above whenever <html lang="zh-CN">.
-   Everything, including titles, inherits this. */
-html[lang="zh-CN"].font-helvetica {
-  --site-font: 'SiteCN-Kai', 'STKaiti', 'KaiTi', '楷体', serif;                       /* 方正楷体 */
-}
-html[lang="zh-CN"].font-chonburi {
-  --site-font: 'SiteCN-Hei', 'PingFang SC', 'Microsoft YaHei', 'SimHei', sans-serif;  /* 方正黑体 */
-}
-html[lang="zh-CN"].font-mucha {
-  --site-font: 'SiteCN-Zhushi', 'SiteCN-Kai', 'STKaiti', 'KaiTi', serif;              /* 杨任东竹石体 */
-}
-
-/* Apply to everything so the entire site shares one font.
-   (The control buttons' .lfc-tag re-asserts Helvetica below with
-   higher specificity, so the UI labels stay neutral.) */
+/* Apply to everything so the entire site shares one font. */
 body,
 body * {
   font-family: var(--site-font) !important;
@@ -148,129 +97,30 @@ body * {
 /* ------------------------------------------------------------
    "Pond" in the navbar
    The one nav item that isn't a normal section, so it gets its
-   own face — Pacifico, whose flowing, wave-like letterforms read
-   as water. Deliberately opts out of --site-font; `a.nav-pond`
+   own face — Dancing Script, whose connected, rolling letterforms
+   read as water. Deliberately opts out of --site-font; `a.nav-pond`
    outranks `body *`, so the !important on both still lands here.
 
-   Its strokes are lighter and its caps shorter than the bold Helvetica
-   beside it, so matching on px alone makes it look smaller than its
-   neighbours. 21px is the optical match for their 18px; the nudge down
-   puts it back on their baseline.
+   Its x-height is well short of the bold Helvetica beside it, so
+   matching on px alone makes it look smaller than its neighbours.
+   21px is the optical match for their 18px; the nudge down puts it
+   back on their baseline.
+
+   The size needs !important: every page's own `.nav-list li a` rule
+   is more specific than this one and would otherwise pin it to 18px.
    ------------------------------------------------------------ */
 a.nav-pond {
-  font-family: 'Pacifico', 'SiteCN-Zhushi', 'SiteCN-Kai',
-               'Brush Script MT', cursive !important;
-  font-weight: 400 !important;   /* Pacifico ships one weight; faux-bold fills in the loops */
-  font-size: 21px;
+  font-family: 'Dancing Script', 'Brush Script MT', cursive !important;
+  font-weight: 700 !important;   /* a real bold, so it holds up beside the Helvetica */
+  font-size: 21px !important;
   letter-spacing: 0.3px;
   padding: 0 3px;
   display: inline-block;
   transform: translateY(2px);
 }
 
-/* Chinese has no Pacifico glyphs and falls back to a CJK face, which
-   needs neither the size bump nor the baseline nudge. */
-html[lang="zh-CN"] a.nav-pond {
-  font-size: 18px;
-  transform: none;
-}
-
 /* The script has no room for an underline under its descenders. */
 a.nav-pond::after { bottom: -3px; }
-
-/* ============================================================
-   CONTROL CLUSTER (injected top-right by site-controls.js)
-   ============================================================ */
-.lang-font-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: 22px;
-}
-
-/* When no navbar exists (project subpages), it floats top-right. */
-.lang-font-controls.lfc-floating {
-  position: fixed;
-  top: 26px;
-  right: 40px;
-  z-index: 1200;
-  margin-left: 0;
-}
-
-.lfc-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  min-width: 34px;
-  padding: 0 9px;
-  /* Colors follow the page's navbar. Each page can set --lfc-color /
-     --lfc-hover / --lfc-border to match its nav; these fall back to the
-     default blue used by the home/interest/contact navbars. */
-  border: 1.5px solid var(--lfc-border, rgba(78, 139, 196, 0.45));
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: var(--lfc-color, #4E8BC4);
-  cursor: pointer;
-  line-height: 1;
-  transition: color .25s ease, border-color .25s ease,
-              background .25s ease, transform .2s ease;
-}
-
-.lfc-btn:hover {
-  color: var(--lfc-hover, #FF99BE);
-  border-color: var(--lfc-hover, #FF99BE);
-  background: rgba(255, 255, 255, 0.85);
-  transform: translateY(-1px);
-}
-
-.lfc-icon {
-  width: 17px;
-  height: 17px;
-  display: block;
-  flex-shrink: 0;
-}
-.lfc-icon svg { width: 100%; height: 100%; display: block; }
-
-.lfc-tag {
-  /* Follows the currently-selected site font, so the button labels
-     themselves preview the active typeface and update when it changes. */
-  font-family: var(--site-font, 'Helvetica Neue', Helvetica, Arial, sans-serif) !important;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .5px;
-  white-space: nowrap;
-}
-
-/* Tooltip on hover */
-.lfc-btn::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  padding: 5px 9px;
-  border-radius: 7px;
-  background: rgba(40, 60, 90, 0.92);
-  color: #fff;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .3px;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(-4px);
-  pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
-  z-index: 5;
-}
-.lfc-btn:hover::after {
-  opacity: 1;
-  transform: translateY(0);
-}
 
 /* ============================================================
    RESPONSIVE — keep the controls usable at every screen size
@@ -300,29 +150,6 @@ a.nav-pond::after { bottom: -3px; }
     row-gap: 8px;
   }
 
-  .lang-font-controls { margin-left: 12px; gap: 8px; }
-  .lang-font-controls.lfc-floating { top: 18px; right: 18px; }
-  .lfc-btn { height: 32px; min-width: 32px; padding: 0 8px; gap: 5px; }
-  .lfc-icon { width: 16px; height: 16px; }
-  .lfc-tag { font-size: 11px; }
-}
-
-/* Small phones */
-@media (max-width: 480px) {
-  .lang-font-controls { margin-left: 8px; gap: 6px; }
-  .lang-font-controls.lfc-floating { top: 14px; right: 14px; }
-  .lfc-btn { height: 30px; min-width: 30px; padding: 0 7px; gap: 4px; }
-  .lfc-icon { width: 15px; height: 15px; }
-  .lfc-tag { font-size: 10px; letter-spacing: 0; }
-  /* Tooltip can overflow tiny screens — anchor it to the right edge. */
-  .lfc-btn::after { font-size: 10px; padding: 4px 7px; }
-}
-
-/* Very narrow: drop the text labels, keep the icons (still tappable).
-   The tooltip still shows the language / font names on press-hold. */
-@media (max-width: 360px) {
-  .lfc-tag { display: none; }
-  .lfc-btn { min-width: 34px; padding: 0; justify-content: center; }
 }
 
 /* ============================================================

@@ -35,9 +35,6 @@ body {
 
 /* Language/font buttons match this page's navbar (white, pink hover) */
 :root {
-  --lfc-color: #fff;
-  --lfc-hover: #FFC2D9;
-  --lfc-border: rgba(255, 255, 255, 0.5);
 }
 
 .nav-list li a {

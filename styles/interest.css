@@ -111,19 +111,7 @@ body {
   justify-content: flex-end;
   align-items: center;
   z-index: 1000;
-
-  /* consumed by the shared language button in site-controls.css */
-  --lfc-color: var(--pg-ink);
-  --lfc-hover: var(--pg-accent);
-  --lfc-border: var(--pg-line);
 }
-
-/* The shared button hardcodes a translucent white pill, which disappears
-   once the water goes dark. Swap it for the depth-aware halo so it keeps
-   contrast against its own --lfc-color at every depth. Two classes beats
-   site-controls.css's single `.lfc-btn` regardless of load order. */
-.navbar .lfc-btn { background: var(--pg-ink-halo); }
-.navbar .lfc-btn:hover { background: var(--pg-accent); color: #fff; }
 
 .nav-list {
   list-style: none;
@@ -204,13 +192,12 @@ body {
    site-controls.css). Needs !important to opt out of that file's
    `body *` font override; h1.pg-title outranks it either way. */
 .pg-title {
-  font-family: 'Pacifico', 'SiteCN-Zhushi', 'SiteCN-Kai',
-               'Brush Script MT', cursive !important;
-  font-size: 50px;
+  font-family: 'Dancing Script', 'Brush Script MT', cursive !important;
+  font-weight: 700;
+  font-size: 54px;
   line-height: 1.15;
   letter-spacing: 0;
   color: var(--pg-ink);
-  font-weight: 400;
 }
 
 .pg-sub {
