@@ -101,7 +101,7 @@ body .menu-toggle {
 
 .nav-list li a {
     text-decoration: none;
-    color: #FF99BE;
+    color: #A3285F;
     font-size: 18px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -120,14 +120,14 @@ body .menu-toggle {
     transition: width 0.3s ease;
 }
 
-.nav-list li a:hover { color: #4E8BC4; }
+.nav-list li a:hover { color: #2A5A88; }
 .nav-list li a:hover::after { width: 100%; background: #4E8BC4; }
 
 .menu-toggle {
     display: none;
     cursor: pointer;
     font-size: 28px;
-    color: #FF99BE;
+    color: #A3285F;
     z-index: 1001;
 }
 
@@ -147,7 +147,7 @@ body .menu-toggle {
 .hero-title {
     font-size: 80px;
     font-weight: bold;
-    color: #FF99BE;
+    color: #A3285F;
     letter-spacing: 4px;
     opacity: 0;
     transform: translateY(30px);
@@ -157,7 +157,7 @@ body .menu-toggle {
 .typewriter-line {
     margin-top: 24px;
     font-size: 20px;
-    color: rgba(255, 153, 190, 0.75);
+    color: #A3285F;
     min-height: 32px;
     text-align: center;
     letter-spacing: 1px;
@@ -172,7 +172,7 @@ body .menu-toggle {
     left: 50%;
     transform: translateX(-50%);
     font-size: 32px;
-    color: #FF99BE;
+    color: #A3285F;
     animation: bounce 2s infinite;
     transition: opacity 0.3s ease;
     cursor: none;
@@ -221,7 +221,7 @@ body .menu-toggle {
     font-size: 0.6rem;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    color: #FF99BE;
+    color: #A3285F;
     margin-bottom: 16px;
 }
 
@@ -234,12 +234,12 @@ body .menu-toggle {
 }
 
 .proj-section h2 .light {
-    color: #FF99BE;
+    color: #A3285F;
 }
 
 .sec-desc {
     font-size: 0.92rem;
-    color: rgba(42, 42, 42, 0.6);
+    color: rgba(42, 42, 42, 0.7);
     line-height: 1.85;
     max-width: 420px;
 }
@@ -291,7 +291,7 @@ body .menu-toggle {
     border: none;
     border-bottom: 1px solid rgba(42, 42, 42, 0.07);
     cursor: pointer;
-    color: rgba(42, 42, 42, 0.45);
+    color: rgba(42, 42, 42, 0.7);
     text-align: left;
     width: 100%;
     position: relative;
@@ -326,13 +326,13 @@ body .menu-toggle {
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 0.58rem;
     letter-spacing: 0.22em;
-    color: #FF99BE;
+    color: #A3285F;
     opacity: 0.6;
     flex-shrink: 0;
     transition: opacity 0.3s;
 }
 
-.proj-tab.active .tab-num { opacity: 1; color: #FF99BE; }
+.proj-tab.active .tab-num { opacity: 1; color: #A3285F; }
 
 .tab-info {
     flex: 1;
@@ -354,20 +354,20 @@ body .menu-toggle {
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 0.58rem;
     letter-spacing: 0.1em;
-    color: rgba(42, 42, 42, 0.4);
+    color: rgba(42, 42, 42, 0.7);
     text-transform: uppercase;
 }
 
 .tab-arr {
     font-size: 0.8rem;
-    color: rgba(42, 42, 42, 0.2);
+    color: rgba(42, 42, 42, 0.7);
     flex-shrink: 0;
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .proj-tab.active .tab-arr,
 .proj-tab:hover .tab-arr {
-    color: #FF99BE;
+    color: #A3285F;
     transform: translateX(3px);
 }
 
@@ -400,7 +400,7 @@ body .menu-toggle {
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 0.6rem;
     letter-spacing: 0.25em;
-    color: #FF99BE;
+    color: #A3285F;
     text-transform: uppercase;
 }
 
@@ -408,7 +408,7 @@ body .menu-toggle {
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 0.6rem;
     letter-spacing: 0.15em;
-    color: #FF99BE;
+    color: #A3285F;
     text-transform: uppercase;
 }
 
@@ -422,7 +422,7 @@ body .menu-toggle {
 
 .panel-desc {
     font-size: 0.9rem;
-    color: rgba(42, 42, 42, 0.6);
+    color: rgba(42, 42, 42, 0.7);
     line-height: 1.85;
     max-width: 440px;
     margin-bottom: 24px;
@@ -437,7 +437,7 @@ body .menu-toggle {
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    color: #FF99BE;
+    color: #A3285F;
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.18em;
@@ -448,7 +448,7 @@ body .menu-toggle {
 }
 
 .panel-open-btn:hover {
-    color: #FF6B9E;
+    color: #A3285F;
     border-color: #FF6B9E;
     gap: 13px;
 }
@@ -467,7 +467,7 @@ body .menu-toggle {
     padding: 5px 14px;
     border-radius: 20px;
     background: rgba(255, 153, 190, 0.08);
-    color: #d63d73;
+    color: #B02E62;
     border: 1px solid rgba(255, 153, 190, 0.3);
     transition: all 0.3s ease;
 }
@@ -486,7 +486,7 @@ body .menu-toggle {
     gap: 8px;
     background: none;
     border: 1px solid rgba(42, 42, 42, 0.15);
-    color: rgba(42, 42, 42, 0.5);
+    color: rgba(42, 42, 42, 0.7);
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 0.68rem;
     letter-spacing: 0.12em;
@@ -500,7 +500,7 @@ body .menu-toggle {
 .media-toggle:hover {
     background: rgba(255, 153, 190, 0.1);
     border-color: rgba(255, 153, 190, 0.35);
-    color: #FF99BE;
+    color: #A3285F;
 }
 
 .media-toggle .toggle-icon {
@@ -578,7 +578,7 @@ body .menu-toggle {
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.82);
     border: 1px solid rgba(255, 153, 190, 0.28);
-    color: #FF99BE;
+    color: #A3285F;
     font-size: 0.8rem;
     display: flex;
     align-items: center;
@@ -644,7 +644,7 @@ body .menu-toggle {
 
 .badge-outline {
     background: rgba(255, 153, 190, 0.08);
-    color: #d63d73;
+    color: #B02E62;
     border: 1px solid rgba(255, 153, 190, 0.35);
 }
 
@@ -680,7 +680,7 @@ body .menu-toggle {
     font-size: 0.57rem;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    color: rgba(42, 42, 42, 0.38);
+    color: rgba(42, 42, 42, 0.7);
     white-space: nowrap;
 }
 
@@ -797,7 +797,7 @@ body .menu-toggle {
     font-size: 1.45rem;
     font-weight: bold;
     letter-spacing: 0.45em;
-    color: #FF99BE;
+    color: #A3285F;
     text-shadow: 0 0 18px rgba(255, 153, 190, 0.4);
     user-select: none;
 }
@@ -1010,7 +1010,7 @@ body .menu-toggle {
 
 .card-content p {
     font-size: 0.88rem;
-    color: rgba(42, 42, 42, 0.6);
+    color: rgba(42, 42, 42, 0.7);
     line-height: 1.85;
     margin-bottom: 18px;
 }
@@ -1020,7 +1020,7 @@ body .menu-toggle {
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    color: #FF99BE;
+    color: #A3285F;
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 0.7rem;
     letter-spacing: 0.17em;
@@ -1032,7 +1032,7 @@ body .menu-toggle {
 }
 
 .card-link-btn:hover {
-    color: #96CBFC;
+    color: #2A5A88;
     border-color: #96CBFC;
     gap: 13px;
 }
@@ -1059,23 +1059,23 @@ body .menu-toggle {
 }
 
 .card-link-btn--secondary {
-    color: rgba(255, 153, 190, 0.55);
+    color: #A3285F;
     border-bottom-color: rgba(255, 153, 190, 0.18);
 }
 
 .card-link-btn--secondary:hover {
-    color: #96CBFC;
+    color: #2A5A88;
     border-color: #96CBFC;
 }
 
 .card-link-btn--disabled {
     cursor: not-allowed;
-    color: rgba(42, 42, 42, 0.35);
+    color: rgba(42, 42, 42, 0.7);
     border-bottom-color: rgba(42, 42, 42, 0.15);
 }
 
 .card-link-btn--disabled:hover {
-    color: rgba(42, 42, 42, 0.35);
+    color: rgba(42, 42, 42, 0.7);
     border-color: rgba(42, 42, 42, 0.15);
     gap: 8px;
 }
@@ -1129,7 +1129,7 @@ body .menu-toggle {
 
 .featured-card .card-content p {
     font-size: 0.95rem;
-    color: rgba(42, 42, 42, 0.68);
+    color: rgba(42, 42, 42, 0.7);
 }
 
 .highlight-label {
@@ -1140,7 +1140,7 @@ body .menu-toggle {
     font-size: 0.57rem;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    color: #FF99BE;
+    color: #A3285F;
     margin-bottom: 10px;
 }
 
@@ -1434,7 +1434,7 @@ body .menu-toggle {
     font-size: 0.5rem;
     letter-spacing: 0.38em;
     text-transform: uppercase;
-    color: rgba(42, 42, 42, 0.45);
+    color: rgba(42, 42, 42, 0.7);
 }
 
 @media (max-width: 768px) {
@@ -1524,7 +1524,7 @@ body .menu-toggle {
     font-size: 0.47rem;
     letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: rgba(42, 42, 42, 0.42);
+    color: rgba(42, 42, 42, 0.7);
     text-align: center;
 }
 

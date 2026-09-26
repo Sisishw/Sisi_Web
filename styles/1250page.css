@@ -36,7 +36,7 @@
     font-size: 0.62rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--pink);
+    color: var(--pink-text);
     border: 1px solid rgba(255, 153, 190, 0.5);
     border-radius: 20px;
     padding: 3px 11px;
@@ -66,12 +66,12 @@
 
 .note {
     font-size: 0.85rem;
-    color: rgba(42, 42, 42, 0.45);
+    color: rgba(42, 42, 42, 0.7);
 }
 
 .etymology {
     margin-top: 12px;
-    color: rgba(42, 42, 42, 0.55);
+    color: rgba(42, 42, 42, 0.7);
     font-size: 0.94rem;
 }
 
@@ -110,7 +110,7 @@
     font-size: 0.72rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--blue-text);
     font-weight: bold;
     margin-bottom: 10px;
 }
@@ -212,7 +212,7 @@
     font-size: 0.68rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--pink);
+    color: var(--pink-text);
     padding-top: 0.35em;
 }
 
@@ -258,7 +258,7 @@
 }
 
 .split-text .meaning {
-    color: rgba(42, 42, 42, 0.62);
+    color: rgba(42, 42, 42, 0.7);
     font-size: 0.92rem;
 }
 
@@ -290,7 +290,7 @@
     font-size: 0.72rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--blue-text);
     font-weight: bold;
     margin-bottom: 12px;
 }
@@ -300,7 +300,7 @@
 }
 
 .callout--warn h4 {
-    color: var(--pink);
+    color: var(--pink-text);
 }
 
 .callout p {
@@ -385,7 +385,7 @@
     height: 26px;
     border-radius: 50%;
     border: 1px solid var(--pink);
-    color: var(--pink);
+    color: var(--pink-text);
     font-size: 0.78rem;
     display: flex;
     align-items: center;
@@ -415,13 +415,13 @@
 }
 
 .biblio a {
-    color: var(--blue);
+    color: var(--blue-text);
     text-decoration: none;
     border-bottom: 1px solid rgba(78, 139, 196, 0.35);
 }
 
 .biblio a:hover {
-    color: var(--pink);
+    color: var(--pink-text);
     border-bottom-color: var(--pink);
 }
 

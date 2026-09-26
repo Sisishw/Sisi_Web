@@ -36,14 +36,52 @@
     document.body.appendChild(gate);
   }
 
+  /* ---------- POND DOODLE ----------
+     A hand-drawn arrow and a scribbled "come swim!" pointing at the
+     Pond nav item, so it reads as a playful detour rather than a logo.
+     It draws itself in once, then nudges now and again. It steps aside
+     as soon as you scroll into a page, and isn't shown on the Pond
+     page itself. The styling is in site-controls.css. */
+  var ARROW_SVG =
+    '<svg class="pond-doodle-arrow" viewBox="0 0 60 48" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path class="pd-line" pathLength="1" d="M4 44 C 18 46, 40 40, 52 12"/>' +
+    '<path class="pd-head" pathLength="1" d="M44.8 17.4 L52 12 L53.1 20.9"/></svg>';
+
+  function buildPondDoodle() {
+    var link = document.querySelector('a.nav-pond');
+    if (!link) return;
+
+    // Already in the pond: no need to point the way.
+    var here = location.href.split('#')[0].split('?')[0];
+    if (link.href.split('#')[0] === here) return;
+
+    var doodle = document.createElement('span');
+    doodle.className = 'pond-doodle';
+    doodle.setAttribute('aria-hidden', 'true');
+    doodle.innerHTML = '<span class="pond-doodle-note">come swim!</span>' + ARROW_SVG;
+    link.appendChild(doodle);
+
+    function onScroll() {
+      doodle.classList.toggle('is-away', window.scrollY > 60);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   /* ---------- INIT ---------- */
   // The font goes on immediately so there's no flash of the fallback;
-  // the gate needs <body>, so it waits for the DOM.
+  // the gate and doodle need <body>, so they wait for the DOM.
   applyFont();
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', buildMobileGate);
-  } else {
+  function onReady() {
     buildMobileGate();
+    buildPondDoodle();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onReady);
+  } else {
+    onReady();
   }
 })();

@@ -376,7 +376,7 @@ body {
   text-transform: uppercase;
   font-weight: bold;
   color: var(--pink);
-  opacity: 0.75;
+  opacity: 1;
   transition: opacity 0.35s ease;
   pointer-events: none;
 }
@@ -572,7 +572,7 @@ body {
 .footer-year {
   margin-top: 6px;
   font-size: 12px;
-  opacity: 0.75;
+  opacity: 1;
   letter-spacing: 1px;
 }
 

@@ -111,6 +111,7 @@ body {
   justify-content: flex-end;
   align-items: center;
   z-index: 1000;
+  cursor: default;               /* the normal arrow here; links get the hand */
 }
 
 .nav-list {
@@ -324,6 +325,70 @@ body {
   border-top: 1px solid var(--pg-line);
 }
 
+/* ---- Zoom control ----
+   Sits beside the minimap, bottom-aligned with it, in the same
+   thin-line, frosted language, so the two read as one navigation
+   corner. (Above it would collide with "Back to surface".) */
+.pg-zoom {
+  position: absolute;
+  right: 224px;                  /* minimap's 44px + 168px + a 12px gap */
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--pg-line);
+  border-radius: 999px;
+  /* Opposite polarity to the ink, like the viewer arrows, so it stays
+     legible whether it's floating over shallows or the deep. */
+  background: var(--pg-ink-halo);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+.pg-zoom-btn,
+.pg-zoom-read {
+  font: inherit;
+  color: var(--pg-ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-shadow: 0 1px 2px var(--pg-ink-halo, transparent);
+  transition: background 0.25s, color 0.25s, opacity 0.25s;
+}
+
+.pg-zoom-btn {
+  width: 34px;
+  height: 32px;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.pg-zoom-read {
+  min-width: 52px;
+  padding: 0 4px;
+  height: 32px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--pg-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-zoom-btn:hover:not(:disabled),
+.pg-zoom-read:hover {
+  background: var(--pg-accent);
+  color: #fff;
+  text-shadow: none;
+}
+
+.pg-zoom-btn:disabled { opacity: 0.3; cursor: default; }
+
+.pg-zoom-btn:focus-visible,
+.pg-zoom-read:focus-visible {
+  outline: 2px solid var(--pg-accent);
+  outline-offset: 1px;
+}
+
 /* ---- Surface button ----
    Docked under the depth gauge rather than under the title: it is a
    depth control, and the left column sits on top of the cards. */
@@ -459,8 +524,10 @@ body {
     0 0 10px  var(--pg-ink-halo, transparent);
 }
 
+/* --pg-text-boost (set by playground.js) grows the words back when
+   the pond is zoomed out, so they stay readable at overview size. */
 .pg-cap-title {
-  font-size: 17px;
+  font-size: calc(17px * var(--pg-text-boost, 1));
   line-height: 1.25;
   color: var(--pg-ink);
 }
@@ -471,16 +538,20 @@ body {
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--pg-ink-soft);
+  opacity: var(--pg-tag-o, 1);   /* fades out when zoomed far out */
 }
 
 /* ---- Text-only drift cards ---- */
 .pg-note {
   padding: 22px 24px;
   border-left: 2px solid var(--pg-accent);
-  font-size: 17px;
+  font-size: calc(17px * var(--pg-text-boost, 1));
   line-height: 1.6;
   color: var(--pg-ink);
   background: rgba(255, 255, 255, 0.16);
+  /* A wash of the halo colour, so the note has a quiet panel of the
+     opposite polarity to its text at every depth. */
+  background: color-mix(in srgb, var(--pg-ink-halo) 40%, transparent);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   text-shadow: 0 1px 2px var(--pg-ink-halo, transparent);
@@ -697,6 +768,7 @@ body {
 
 @media (max-width: 1100px) {
   .pg-map { display: none; }
+  .pg-zoom { right: 44px; }      /* no minimap to sit beside */
   .pg-lb-body { padding: 84px 34px 44px; }
 }
 
@@ -736,6 +808,8 @@ body {
   .pg-depth { right: 16px; }
   .pg-depth-rail { height: 130px; }
   .pg-depth-read { display: none; }
+  .pg-zoom { right: 12px; bottom: 96px; }   /* above the hint's line */
+  .pg-zoom-read { min-width: 44px; font-size: 10px; letter-spacing: 1px; }
 
   .pg-surface-btn {
     right: 12px;

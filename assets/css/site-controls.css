@@ -122,6 +122,119 @@ a.nav-pond {
 /* The script has no room for an underline under its descenders. */
 a.nav-pond::after { bottom: -3px; }
 
+/* ------------------------------------------------------------
+   Pond: a ripple instead of an underline
+   Always there, gently flowing, so the item reads as water rather
+   than as a wordmark. It's the page's own hover underline redrawn as
+   a wave (a mask over currentColor), so it takes each page's nav
+   colour for free. Hover makes the water move faster.
+
+   `.nav-list li a.nav-pond` outranks every page's `.nav-list li a`
+   rules, and this file loads last, so it wins the ties.
+   ------------------------------------------------------------ */
+.nav-list li a.nav-pond::after,
+.nav-list li a.nav-pond:hover::after {
+  width: 100%;
+  height: 6px;
+  bottom: -8px;
+  background: currentColor;
+  opacity: 0.7;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0.5 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") 0 50% / 12px 6px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0.5 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") 0 50% / 12px 6px repeat-x;
+  animation: pondRipple 1.8s linear infinite;
+}
+
+.nav-list li a.nav-pond:hover::after {
+  opacity: 1;
+  animation-duration: 0.6s;
+}
+
+@keyframes pondRipple {
+  to { -webkit-mask-position: 12px 50%; mask-position: 12px 50%; }
+}
+
+/* ------------------------------------------------------------
+   Pond: the doodle (built by site-controls.js)
+   A hand-drawn arrow curling up at the word, with a note beside its
+   tail. It inherits the link's colour, draws itself in once, then
+   nudges every few seconds. Scrolling into a page tucks it away.
+   ------------------------------------------------------------ */
+.pond-doodle {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 58%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.pond-doodle.is-away {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.pond-doodle-arrow {
+  width: 46px;
+  height: 37px;
+  flex: none;
+  overflow: visible;
+  animation: pondNudge 3.6s ease-in-out 2.6s infinite;
+}
+
+/* Drawn in, line first, then the head. */
+.pond-doodle-arrow path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pondDraw 0.8s ease-out forwards;
+}
+.pond-doodle-arrow .pd-line { animation-delay: 0.9s; }
+.pond-doodle-arrow .pd-head { animation-delay: 1.6s; animation-duration: 0.3s; }
+
+@keyframes pondDraw { to { stroke-dashoffset: 0; } }
+
+/* A little poke towards the word. */
+@keyframes pondNudge {
+  0%, 70%, 100% { transform: translate(0, 0); }
+  80%           { transform: translate(3px, -4px); }
+  90%           { transform: translate(0, 0); }
+}
+
+/* Same script as the word itself; the !important gets past the
+   `body *` site-font rule, as on a.nav-pond. */
+.pond-doodle-note {
+  font-family: 'Dancing Script', 'Brush Script MT', cursive !important;
+  font-weight: 600 !important;
+  font-size: 17px !important;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  margin-bottom: -10px;
+  transform: rotate(-6deg);
+  opacity: 0;
+  animation: pondNoteIn 0.5s ease-out 1.5s forwards;
+}
+
+@keyframes pondNoteIn {
+  from { opacity: 0; transform: rotate(-6deg) translateY(4px); }
+  to   { opacity: 1; transform: rotate(-6deg) translateY(0); }
+}
+
+/* Hovering the link gets an answer from the arrow straight away. */
+a.nav-pond:hover .pond-doodle-arrow { animation-duration: 0.9s; animation-delay: 0s; }
+
+/* In the collapsed mobile menu there's nowhere for it to point. */
+@media (max-width: 768px) {
+  .pond-doodle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-list li a.nav-pond::after { animation: none; }
+  .pond-doodle-arrow,
+  .pond-doodle-arrow path,
+  .pond-doodle-note { animation: none; stroke-dashoffset: 0; opacity: 1; }
+}
+
 /* ============================================================
    RESPONSIVE — keep the controls usable at every screen size
    ============================================================ */
@@ -196,7 +309,7 @@ a.nav-pond::after { bottom: -3px; }
     width: 44px;
     height: 44px;
     margin: 0 auto 26px;
-    color: #FF99BE;
+    color: #A3285F;
   }
   .dog-icon svg { width: 100%; height: 100%; display: block; }
 
@@ -212,7 +325,7 @@ a.nav-pond::after { bottom: -3px; }
     font-family: 'Helvetica Neue', Arial, sans-serif !important;
     font-size: 0.9rem;
     line-height: 1.6;
-    color: rgba(42, 42, 42, 0.6);
+    color: rgba(42, 42, 42, 0.7);
     margin: 0;
   }
 }

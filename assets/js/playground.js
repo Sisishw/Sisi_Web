@@ -154,8 +154,28 @@
   }
   var CS = measureClientScale();
 
+  /* ---------- zoom ----------
+     A multiplier on top of SCALE, so 1 is always the designed view.
+     Zooming out stops once the whole pond fits on screen (there is
+     nothing to see past that but empty water), or earlier if the cards
+     would shrink past legibility. Zooming in stops at ZOOM_MAX, before
+     the photos start to go soft. */
+  var ZOOM_MAX = 1.6;
+  var MIN_SCREEN_SCALE = 0.38;             // screen px per world px, floor
+  var ZOOM_STEP = 1.25;                    // per button press / key
+  var zoom = 1, zoomT = 1, zoomMin = 1;
+  var anchor = { x: 0, y: 0 };             // screen point zoom pivots on
+
+  function computeZoomMin() {
+    var fit = Math.min(window.innerWidth  / (WORLD.w * CS * SCALE),
+                       window.innerHeight / (WORLD.h * CS * SCALE));
+    var floor = MIN_SCREEN_SCALE / (CS * SCALE);
+    zoomMin = Math.min(1, Math.max(fit, floor));
+  }
+  computeZoomMin();
+
   /* Screen pixels per world pixel. */
-  function px() { return CS * SCALE; }
+  function px() { return CS * SCALE * zoom; }
 
   function resolveSrc(p) {
     return encodeURI(/^[./]/.test(p) ? p : '../assets/images/' + p);
@@ -250,6 +270,12 @@
 
     el.appendChild(tilt);
     world.appendChild(el);
+
+    /* Where this item's words sit in the world: the caption under a
+       photo, or the middle of a note. Its text colour is picked from
+       the water there. */
+    item.el = el;
+    item.textY = item.kind === 'note' ? item.y + 50 : item.y + item.h + 34;
   });
 
   /* ============================================================
@@ -280,11 +306,56 @@
   cam.x = camT.x;
   cam.y = camT.y;
 
+  /* ---------- zooming ----------
+     setZoom() changes the scale while keeping the world point under
+     the anchor (the cursor, the pinch midpoint, or the screen centre)
+     exactly where it is, so the pond grows and shrinks around what
+     you are looking at rather than around the top-left corner. */
+  function setZoom(z) {
+    var p = px();
+    var wx = cam.x  + anchor.x / p, wy = cam.y  + anchor.y / p;
+    var tx = camT.x + anchor.x / p, ty = camT.y + anchor.y / p;
+    zoom = z;
+    p = px();
+    cam.x  = wx - anchor.x / p;  cam.y  = wy - anchor.y / p;
+    camT.x = tx - anchor.x / p;  camT.y = ty - anchor.y / p;
+    clampCam(cam);
+    clampCam(camT);
+  }
+
+  /* Ask for a zoom level; the main loop eases towards it. */
+  function zoomTo(z, ax, ay, instant) {
+    zoomT = clamp(z, zoomMin, ZOOM_MAX);
+    anchor.x = ax === undefined ? window.innerWidth  / 2 : ax;
+    anchor.y = ay === undefined ? window.innerHeight / 2 : ay;
+    vel.x = vel.y = 0;
+    dismissHint();
+    if (instant || reduceMotion) setZoom(zoomT);
+  }
+
   /* ---------- dragging ---------- */
   var dragging = false, dragId = null, dragMoved = false;
   var last = { x: 0, y: 0 };
   var hint = document.getElementById('pgHint');
   var hintDone = false;
+
+  /* Two fingers down turns a drag into a pinch. */
+  var touches = {};
+  var pinch = null;                        // { dist, mx, my } while pinching
+
+  function touchList() {
+    return Object.keys(touches).map(function (k) { return touches[k]; });
+  }
+
+  function pinchState() {
+    var t = touchList();
+    var dx = t[1].x - t[0].x, dy = t[1].y - t[0].y;
+    return {
+      dist: Math.max(Math.sqrt(dx * dx + dy * dy), 1),
+      mx: (t[0].x + t[1].x) / 2,
+      my: (t[0].y + t[1].y) / 2
+    };
+  }
 
   function dismissHint() {
     if (hintDone || !hint) return;
@@ -298,6 +369,18 @@
      drag alive outside the element without stealing the click. */
   view.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0) return;
+
+    if (e.pointerType === 'touch') {
+      touches[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (touchList().length === 2) {
+        dragging = false;
+        dragMoved = true;                  // a pinch never opens a card
+        vel.x = vel.y = 0;
+        pinch = pinchState();
+        return;
+      }
+    }
+
     dragging = true;
     dragMoved = false;
     dragId = e.pointerId;
@@ -308,6 +391,23 @@
   });
 
   window.addEventListener('pointermove', function (e) {
+    if (touches[e.pointerId]) {
+      touches[e.pointerId].x = e.clientX;
+      touches[e.pointerId].y = e.clientY;
+    }
+
+    if (pinch && touchList().length >= 2) {
+      var now = pinchState();
+      /* Pan with the midpoint, then scale around it. */
+      camT.x -= (now.mx - pinch.mx) / px();
+      camT.y -= (now.my - pinch.my) / px();
+      cam.x = camT.x;
+      cam.y = camT.y;
+      zoomTo(zoomT * now.dist / pinch.dist, now.mx, now.my, true);
+      pinch = now;
+      return;
+    }
+
     if (!dragging || e.pointerId !== dragId) return;
     var dx = e.clientX - last.x;
     var dy = e.clientY - last.y;
@@ -329,6 +429,16 @@
   });
 
   function endDrag(e) {
+    if (e && touches[e.pointerId]) {
+      delete touches[e.pointerId];
+      if (pinch) {
+        /* Don't hand the leftover finger a drag — it would jump. */
+        if (touchList().length < 2) pinch = null;
+        setTimeout(function () { dragMoved = false; }, 0);
+        return;
+      }
+    }
+    if (!e) { touches = {}; pinch = null; }
     if (!dragging || (e && e.pointerId !== dragId)) return;
     dragging = false;
     view.classList.remove('is-dragging');
@@ -349,14 +459,74 @@
     vel.x = vel.y = 0;
     /* Line-mode wheels report ~3 lines per notch; normalise to pixels. */
     var k = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? window.innerHeight : 1;
+
+    /* Trackpad pinch arrives as a wheel with ctrlKey set; Ctrl/⌘ +
+       wheel on a mouse does the same. Both zoom around the cursor.
+       The clamp keeps a coarse mouse notch from leaping. */
+    if (e.ctrlKey || e.metaKey) {
+      var f = Math.exp(clamp(-e.deltaY * k * 0.01, -0.22, 0.22));
+      zoomTo(zoomT * f, e.clientX, e.clientY);
+      return;
+    }
+
     camT.x += (e.deltaX * k) / px();
     camT.y += (e.deltaY * k) / px();
     clampCam(camT);
   }, { passive: false });
 
+  /* Safari reports trackpad pinches as gesture events instead. */
+  var gestureBase = 1;
+  view.addEventListener('gesturestart', function (e) {
+    e.preventDefault();
+    gestureBase = zoomT;
+  });
+  view.addEventListener('gesturechange', function (e) {
+    e.preventDefault();
+    zoomTo(gestureBase * e.scale, e.clientX, e.clientY);
+  });
+  view.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+  /* ---------- zoom control ---------- */
+  var zoomIn   = document.getElementById('pgZoomIn');
+  var zoomOut  = document.getElementById('pgZoomOut');
+  var zoomRead = document.getElementById('pgZoomRead');
+  var shownZoom = null;
+
+  zoomIn.addEventListener('click',   function () { zoomTo(zoomT * ZOOM_STEP); });
+  zoomOut.addEventListener('click',  function () { zoomTo(zoomT / ZOOM_STEP); });
+  zoomRead.addEventListener('click', function () { zoomTo(1); });
+
+  function paintZoom() {
+    var pct = Math.round(zoom * 100);
+    if (pct === shownZoom) return;
+    shownZoom = pct;
+    zoomRead.textContent = pct + '%';
+
+    /* Zoomed out, the words would shrink with the cards until they
+       were unreadable. They grow back part of the way instead — enough
+       to stay legible, not so much that they crowd the photos — and
+       the small uppercase tags, which can't be rescued at that size,
+       fade out so the overview stays clean. */
+    var boost = zoom < 1 ? Math.pow(1 / zoom, 0.6) : 1;
+    world.style.setProperty('--pg-text-boost', boost.toFixed(3));
+    world.style.setProperty('--pg-tag-o', clamp((zoom - 0.45) / 0.15, 0, 1).toFixed(2));
+    zoomOut.disabled = zoomT <= zoomMin + 0.001;
+    zoomIn.disabled  = zoomT >= ZOOM_MAX - 0.001;
+  }
+
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', function (e) {
     if (lbOpen) return;                    // the lightbox owns the keys
+
+    /* + / − / 0 zoom, but leave Ctrl/⌘ combos to the browser. */
+    if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+      var z = null;
+      if (e.key === '+' || e.key === '=') z = zoomT * ZOOM_STEP;
+      else if (e.key === '-' || e.key === '_') z = zoomT / ZOOM_STEP;
+      else if (e.key === '0') z = 1;
+      if (z !== null) { e.preventDefault(); zoomTo(z); return; }
+    }
+
     var step = e.shiftKey ? 520 : 180;
     var moved = true;
     switch (e.key) {
@@ -428,6 +598,59 @@
   var ACC_TOP   = [255, 153, 190];
   var ACC_DEEP  = [255, 194, 217];
 
+  var WATER_SAMPLES = 6;
+  var waterEl = document.querySelector('.pg-water');
+  var bottomHud = [].slice.call(document.querySelectorAll('.pg-hint, .pg-map, .pg-zoom'));
+  var depthHud  = document.querySelector('.pg-depth');
+
+  function luminance(c) {
+    function ch(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * ch(c[0]) + 0.7152 * ch(c[1]) + 0.0722 * ch(c[2]);
+  }
+
+  /* 0 = dark ink, 1 = pale ink, for text sitting on water of depth d.
+     Dark and pale ink give equal contrast where the water's luminance
+     is about 0.21. The switch is kept very short either side of that:
+     any wider and text sitting near it settles on mid-grey, which reads
+     on nothing. */
+  function inkAtDepth(d) {
+    return clamp((0.22 - luminance(waterAt(d))) / 0.02, 0, 1);
+  }
+
+  /* The photo mats go dark only in genuinely dark water. On the mid
+     blues a white mat still reads as paper, and a navy one there just
+     looks grubby next to its white neighbours. */
+  function cardAtDepth(d) {
+    return clamp((0.1 - luminance(waterAt(d))) / 0.04, 0, 1);
+  }
+
+  /* Every depth-driven variable for one piece of the page, set on that
+     element so its children inherit it. Skips the write when nothing
+     has changed, since this runs every frame. */
+  function setInk(el, t, tc) {
+    if (!el) return;
+    if (tc === undefined) tc = t;
+    var key = t.toFixed(3) + '/' + tc.toFixed(3);
+    if (el._pgInk === key) return;
+    el._pgInk = key;
+    var ink = mix(INK_LIGHT, INK_DARK, t);
+    var st = el.style;
+    st.setProperty('--pg-ink', rgb(ink));
+    st.setProperty('--pg-ink-soft', rgba(ink, 0.72));
+    /* Captions sit straight on the water, so they carry a halo of the
+       opposite polarity to the ink — pale behind dark text, near-black
+       behind pale text. */
+    st.setProperty('--pg-ink-halo', rgba(mix([255, 255, 255], [3, 16, 32], t), 0.75));
+    st.setProperty('--pg-card', rgb(mix(CARD_TOP, CARD_DEEP, tc)));
+    st.setProperty('--pg-accent', rgb(mix(ACC_TOP, ACC_DEEP, t)));
+    st.setProperty('--pg-line',
+      t < 0.5 ? 'rgba(78,139,196,' + (0.35 - t * 0.1).toFixed(2) + ')'
+              : 'rgba(194,225,252,' + (0.20 + t * 0.16).toFixed(2) + ')');
+    st.setProperty('--pg-shadow',
+      'rgba(' + Math.round(78 - 72 * tc) + ',' + Math.round(139 - 127 * tc) + ',' +
+      Math.round(196 - 166 * tc) + ',' + (0.22 + tc * 0.3).toFixed(2) + ')');
+  }
+
   var knob   = document.getElementById('pgKnob');
   var readEl = document.getElementById('pgRead');
   var rays   = document.getElementById('pgRays');
@@ -441,9 +664,13 @@
      in from each edge, so raw y/WORLD.h could never reach either end of
      the ramp — the bottom would stay mid-blue instead of going black.
      This way 0 is "scrolled to the top" and 1 is "scrolled to the
-     bottom" whatever size the world or the window is. */
+     bottom" whatever size the world or the window is.
+
+     The range is taken from the view height at 100% zoom, so a given
+     spot in the pond always has the same water colour: zooming out
+     just shows more of the ramp at once instead of re-stretching it. */
   function depthAt(y) {
-    var vh = viewH();
+    var vh = window.innerHeight / (CS * SCALE);
     var lo = vh / 2;
     var hi = WORLD.h - vh / 2;
     return hi > lo ? clamp((y - lo) / (hi - lo), 0, 1) : 0;
@@ -459,30 +686,38 @@
     root.style.setProperty('--pg-water-top', rgb(waterAt(topD)));
     root.style.setProperty('--pg-water-bot', rgb(waterAt(botD)));
 
-    /* Text flips from near-black to near-white halfway down. The flip
-       is deliberately quick: the water passes through a mid-tone there,
-       so a slow crossfade would leave mid-grey text on mid-blue water
-       for a third of the page. A narrow band makes it read as the light
-       changing as you descend, which is what it looks like anyway. */
-    var t = clamp((midD - 0.47) / 0.06, 0, 1);
-    var ink = mix(INK_LIGHT, INK_DARK, t);
-    root.style.setProperty('--pg-ink', rgb(ink));
-    root.style.setProperty('--pg-ink-soft', rgba(ink, 0.6));
+    /* The water is painted from several samples down the screen, not
+       just its two ends — zoomed out, a straight top-to-bottom blend
+       would skip the mid-blues entirely and misstate what sits behind
+       every card in between. */
+    var stops = [];
+    for (var s = 0; s <= WATER_SAMPLES; s++) {
+      var k = s / WATER_SAMPLES;
+      stops.push(rgb(waterAt(depthAt(cam.y + vh * k))) + ' ' + (k * 100).toFixed(1) + '%');
+    }
+    waterEl.style.background = 'linear-gradient(180deg,' + stops.join(',') + ')';
 
-    /* Captions sit straight on the water, so they carry a halo of the
-       opposite polarity to whatever the ink is doing — pale behind dark
-       text up top, near-black behind pale text down deep. It crosses on
-       the same narrow band as the ink, so the two never cancel out. */
-    root.style.setProperty('--pg-ink-halo',
-      rgba(mix([255, 255, 255], [3, 16, 32], t), 0.7));
-    root.style.setProperty('--pg-card', rgb(mix(CARD_TOP, CARD_DEEP, t)));
-    root.style.setProperty('--pg-accent', rgb(mix(ACC_TOP, ACC_DEEP, t)));
-    root.style.setProperty('--pg-line',
-      t < 0.5 ? 'rgba(78,139,196,' + (0.35 - t * 0.1).toFixed(2) + ')'
-              : 'rgba(194,225,252,' + (0.20 + t * 0.16).toFixed(2) + ')');
-    root.style.setProperty('--pg-shadow',
-      'rgba(' + Math.round(78 - 72 * t) + ',' + Math.round(139 - 127 * t) + ',' +
-      Math.round(196 - 166 * t) + ',' + (0.22 + t * 0.3).toFixed(2) + ')');
+    /* Text colour is decided locally, from the water actually behind
+       it, rather than once for the whole screen. At 100% the screen
+       holds a narrow band of depth so it barely matters, but zoomed
+       out the same view runs from pale shallows to near-black, and no
+       single ink works on both.
+
+       Root carries the centre of the screen (the viewer reads it);
+       the chrome up top, the controls along the bottom and the gauge
+       in the middle each read their own strip; every card reads the
+       water at its own caption. */
+    setInk(root, inkAtDepth(midD), cardAtDepth(midD));
+    setInk(navbar, inkAtDepth(depthAt(cam.y + vh * 0.06)));
+    setInk(titleBlock, inkAtDepth(depthAt(cam.y + vh * 0.1)));
+    var bottomInk = inkAtDepth(depthAt(cam.y + vh * 0.93));
+    bottomHud.forEach(function (el) { setInk(el, bottomInk); });
+    setInk(depthHud, inkAtDepth(midD));
+    setInk(surfaceBtn, inkAtDepth(depthAt(cam.y + vh * 0.69)));   // docked below the gauge
+    ITEMS.forEach(function (item) {
+      var d = depthAt(item.textY);
+      setInk(item.el, inkAtDepth(d), cardAtDepth(d));
+    });
 
     rays.style.opacity = clamp(1 - topD * 3.4, 0, 1).toFixed(3);
 
@@ -517,8 +752,10 @@
       /* Invisible links must not keep swallowing drags in that corner. */
       navbar.style.pointerEvents = o < 0.05 ? 'none' : '';
     }
-    /* Inside .pg-hud, which is already pointer-events: none. */
-    if (titleBlock) titleBlock.style.opacity = o;
+    /* Inside .pg-hud, which is already pointer-events: none. Zoomed
+       out, the top row of cards slides up under the masthead, so it
+       steps aside then too; the navbar stays put as the way out. */
+    if (titleBlock) titleBlock.style.opacity = o * clamp((zoom - 0.62) / 0.3, 0, 1);
   }
 
   /* ============================================================
@@ -728,11 +965,19 @@
     }
   }
 
+  /* Over the navbar or the pond's own controls the fish steps aside
+     and the ordinary cursor comes back, so it's never unclear what a
+     click will hit. The fish keeps tracking the pointer while hidden,
+     so it reappears right where you are rather than swimming over. */
+  var UI_SELECTOR = '.navbar, .pg-zoom, .pg-map, .pg-surface-btn';
+  var fishAlpha = 1;
+
   if (fishOn) {
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      mouse.ui = !!(e.target && e.target.closest && e.target.closest(UI_SELECTOR));
       if (!mouse.has) {
         mouse.has = true;
         /* Drop it on the cursor so it doesn't streak in from the
@@ -802,6 +1047,8 @@
     /* Down deep the water is nearly black and an orange fish would
        disappear into it, so it carries its own pool of light. The
        sprite itself is never recoloured. */
+    ctx.globalAlpha = fishAlpha;           // fades out over the nav / controls
+
     var glow = clamp((fishDepth - 0.35) / 0.5, 0, 1);
     if (glow > 0.01) {
       var halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 0.85);
@@ -820,6 +1067,7 @@
     if (fish.flip) ctx.scale(1, -1);
     ctx.drawImage(img, -w / 2, -h / 2, w, h);
     ctx.restore();
+    ctx.globalAlpha = 1;
 
     /* Hand the snout position to spawnBubbles, in world terms, with
        the roll and mirroring already applied. */
@@ -920,20 +1168,32 @@
       vel.y *= 0.93;
     }
 
+    /* Ease the zoom towards its target, pivoting on the anchor. */
+    if (zoom !== zoomT) {
+      setZoom(Math.abs(zoomT - zoom) < 0.0015 ? zoomT : zoom + (zoomT - zoom) * 0.2);
+    }
+
     /* Dragging wants to track the hand; drifting wants to glide. */
     var ease = dragging ? 0.55 : 0.12;
     cam.x += (camT.x - cam.x) * ease;
     cam.y += (camT.y - cam.y) * ease;
 
+    var s = SCALE * zoom;
     world.style.transform =
-      'translate3d(' + (-cam.x * SCALE).toFixed(2) + 'px,' +
-                       (-cam.y * SCALE).toFixed(2) + 'px,0) scale(' + SCALE + ')';
+      'translate3d(' + (-cam.x * s).toFixed(2) + 'px,' +
+                       (-cam.y * s).toFixed(2) + 'px,0) scale(' + s + ')';
 
     paintDepth();
     paintChrome();
     paintMap();
+    paintZoom();
 
     if (fishOn && ctx) {
+      /* Hide over the UI, but not mid-drag — a swim that happens to
+         pass under the navbar is still a swim. */
+      var fishWant = (mouse.ui && !dragging) ? 0 : 1;
+      fishAlpha += (fishWant - fishAlpha) * 0.3;
+
       ctx.clearRect(0, 0, cw, ch);
       if (!lbOpen && mouse.has) {
         /* Order matters: bubbles are drawn before the fish so it swims
@@ -943,7 +1203,8 @@
            snout instead of sitting on it. */
         drawSnow(dt);
         drawBubbles(dt);
-        spawnBubbles(drawFish(dt), dt);
+        var swim = drawFish(dt);
+        if (fishAlpha > 0.5) spawnBubbles(swim, dt);   // no bubbles from a hidden fish
       } else if (!lbOpen) {
         drawSnow(dt);
         drawBubbles(dt);
@@ -962,6 +1223,9 @@
     resizeTimer = setTimeout(function () {
       SCALE = scaleFor(window.innerWidth);
       CS = measureClientScale();
+      computeZoomMin();
+      zoom = zoomT = clamp(zoomT, zoomMin, ZOOM_MAX);
+      shownZoom = null;
       clampCam(camT);
       clampCam(cam);
       sizeCanvas();

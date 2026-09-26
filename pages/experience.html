@@ -28,30 +28,34 @@
     </nav>
   </header>
 
-  <!-- Timeline Side Nav -->
-  <nav class="timeline-nav" id="timelineNav">
-    <div class="timeline-track"></div>
-    <div class="timeline-dot" data-target="sec-intern">
-      <span class="timeline-dot-label">Internship</span>
-    </div>
-    <div class="timeline-dot" data-target="sec-clubs">
-      <span class="timeline-dot-label">Clubs</span>
-    </div>
-    <div class="timeline-dot" data-target="sec-iasas">
-      <span class="timeline-dot-label">IASAS</span>
-    </div>
-    <div class="timeline-dot" data-target="sec-service">
-      <span class="timeline-dot-label">Service</span>
-    </div>
-    <div class="timeline-dot" data-target="sec-leadership">
-      <span class="timeline-dot-label">Leadership</span>
-    </div>
-    <div class="timeline-dot" data-target="sec-multicultural">
-      <span class="timeline-dot-label">Multicultural</span>
-    </div>
-    <div class="timeline-dot" data-target="sec-covid">
-      <span class="timeline-dot-label">COVID-19</span>
-    </div>
+  <!-- Section Nav
+       Dots at rest; hover or tab in for the full list. Internship holds
+       one entry per internship; Clubs and Past Highlights are single
+       stops. Plain links, so it works with a keyboard and a screen
+       reader as-is — the script only marks where you are. -->
+  <nav class="timeline-nav" id="timelineNav" aria-label="Sections on this page">
+    <ol class="toc">
+      <li class="toc-group" data-group="intern">
+        <a class="toc-link toc-link--group" href="#sec-stepfun">
+          <span class="toc-dot" aria-hidden="true"></span><span class="toc-label">Internship</span>
+        </a>
+        <ol class="toc-sub">
+          <li><a class="toc-link toc-link--sub" href="#sec-stepfun"><span class="toc-dot" aria-hidden="true"></span><span class="toc-label">StepFun AI</span></a></li>
+          <li><a class="toc-link toc-link--sub" href="#sec-cfd"><span class="toc-dot" aria-hidden="true"></span><span class="toc-label">Center for Design</span></a></li>
+          <li><a class="toc-link toc-link--sub" href="#sec-ubtech"><span class="toc-dot" aria-hidden="true"></span><span class="toc-label">UBTech</span></a></li>
+        </ol>
+      </li>
+      <li class="toc-group">
+        <a class="toc-link toc-link--group" href="#sec-clubs">
+          <span class="toc-dot" aria-hidden="true"></span><span class="toc-label">Clubs</span>
+        </a>
+      </li>
+      <li class="toc-group">
+        <a class="toc-link toc-link--group" href="#hscrollSection">
+          <span class="toc-dot" aria-hidden="true"></span><span class="toc-label">Past Highlights</span>
+        </a>
+      </li>
+    </ol>
   </nav>
 
   <!-- ==================== HERO WITH VIDEO ==================== -->
@@ -73,7 +77,7 @@
   <section class="intern-section" id="sec-intern" data-bg="#C2E1FC">
 
     <!-- ==================== STEP FUN AI ==================== -->
-    <div class="intern-header reveal-up">
+    <div class="intern-header reveal-up" id="sec-stepfun">
       <span class="intern-tag">Professional Experience</span>
       <h2 class="intern-title">AI User Experience Design Intern</h2>
       <span class="intern-role">Step Fun AI, Beijing, China &mdash; Summer 2026</span>
@@ -189,7 +193,7 @@
     <div class="intern-divider"></div>
 
     <!-- ==================== COOP ==================== -->
-    <div class="intern-header reveal-up">
+    <div class="intern-header reveal-up" id="sec-cfd">
       <span class="intern-tag">Professional Experience</span>
       <h2 class="intern-title">UX & Design Research Co-op</h2>
       <span class="intern-role">Center for Design at Northeastern University, MA &mdash; Spring 2026</span>
@@ -284,7 +288,7 @@
 
     <div class="intern-divider"></div>
 
-    <div class="intern-header reveal-up">
+    <div class="intern-header reveal-up" id="sec-ubtech">
       <span class="intern-tag">Professional Experience</span>
       <h2 class="intern-title">E-commerce Digital Design Intern</h2>
       <span class="intern-role">UBTech Robotics, Shenzhen, China &mdash; Summer 2025</span>
@@ -372,7 +376,23 @@
 
   </section>
 
-  <!-- ==================== CLUB INVOLVEMENT ==================== -->
+  <!-- ==================== CLUB INVOLVEMENT ====================
+       Club cards on the left pick what shows on the right: the write-up,
+       then that club's work and photos.
+
+       TO ADD WORK OR PHOTOS: drop the files at the paths already listed
+       in a club's .club-works-grid (assets/images/clubs/...), or add
+       another line in the same shape:
+
+         <a class="club-work" href="../assets/images/clubs/NAME.jpg">
+           <img src="../assets/images/clubs/NAME.jpg" alt="What it shows">
+           <span class="club-work-cap">Short caption</span>
+         </a>
+
+       href can point at a project page or PDF instead of the image.
+       Any entry whose picture is missing is dropped on load, and a
+       club with nothing left shows a quiet placeholder instead.
+       ============================================================ -->
   <section class="clubs-section" id="sec-clubs" data-bg="#FFC2D9">
     <div class="clubs-head reveal-up">
       <span class="intern-tag">Club Involvement</span>
@@ -380,82 +400,115 @@
       <span class="intern-role">Northeastern University, Boston MA</span>
     </div>
 
-    <div class="clubs-list" id="clubsList">
-      <article class="club is-open reveal-up">
-        <button class="club-head" type="button" aria-expanded="true" aria-controls="clubPanel1">
+    <div class="clubs reveal-up" id="clubs">
+
+      <div class="club-tabs" role="tablist" aria-label="Clubs" aria-orientation="vertical">
+        <button class="club-tab" type="button" role="tab" id="clubTab1" aria-controls="clubPanel1" aria-selected="true">
           <span class="club-index">01</span>
           <span class="club-id">
             <span class="club-name">Entrepreneurship Club</span>
             <span class="club-role">Designer</span>
           </span>
-          <i class="em em-spark"><i></i><i></i><i></i></i>
-          <span class="club-chev" aria-hidden="true"></span>
+          <i class="em em-spark" aria-hidden="true"><i></i><i></i><i></i></i>
         </button>
-        <div class="club-panel" id="clubPanel1" role="region">
-          <div class="club-inner">
-            <p class="club-text">Being a Designer for Northeastern's Entrepreneurship Club gave me the opportunity to explore design in a collaborative, student-led environment. Working with people from different backgrounds taught me how to understand different perspectives, communicate ideas clearly, and adapt my designs based on the team's needs. Since the club often moves quickly, I also learned to be flexible and comfortable with feedback while balancing creativity with practical goals. This experience helped me see how design can bring ideas and people together, while becoming more confident in contributing my perspective as a designer.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="club reveal-up">
-        <button class="club-head" type="button" aria-expanded="false" aria-controls="clubPanel2">
+        <button class="club-tab" type="button" role="tab" id="clubTab2" aria-controls="clubPanel2" aria-selected="false" tabindex="-1">
           <span class="club-index">02</span>
           <span class="club-id">
             <span class="club-name">Oasis</span>
             <span class="club-role">Member &middot; MUDLE team</span>
           </span>
-          <i class="em em-ship"><i></i><i></i><i></i></i>
-          <span class="club-chev" aria-hidden="true"></span>
+          <i class="em em-ship" aria-hidden="true"><i></i><i></i><i></i></i>
         </button>
-        <div class="club-panel" id="clubPanel2" role="region">
-          <div class="club-inner">
-            <p class="club-text">As a member of Oasis, I experienced what it was like to work with a team to take an idea from concept to a finished project in just 8&ndash;10 weeks. Our team developed MUDLE, a web-based game, and worked together through the entire process, from brainstorming and planning to designing, developing, testing, and preparing our final pitch. The fast-paced environment pushed me to communicate clearly, manage my time, and stay flexible as ideas changed throughout the process. More than just learning how to build a project, Oasis taught me how important teamwork and communication are when everyone is working toward the same goal, and gave me a chance to experience the full process of turning an idea into something people can actually interact with.</p>
-            <a class="club-link" href="projects.html">See the MUDLE project <span>&#8599;</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="club club-wip reveal-up">
-        <button class="club-head" type="button" aria-expanded="false" aria-controls="clubPanel3">
+        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab3" aria-controls="clubPanel3" aria-selected="false" tabindex="-1">
           <span class="club-index">03</span>
           <span class="club-id">
             <span class="club-name">Generate</span>
-            <span class="club-role">Member</span>
+            <span class="club-role">Member &middot; <span class="club-status">In progress</span></span>
           </span>
-          <i class="em em-wip"><i></i></i>
-          <span class="club-chev" aria-hidden="true"></span>
+          <i class="em em-wip" aria-hidden="true"><i></i></i>
         </button>
-        <div class="club-panel" id="clubPanel3" role="region">
-          <div class="club-inner">
-            <p class="club-text is-wip">Under construction &mdash; write-up on the way.</p>
-            <div class="club-bar"><span></span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="club club-wip reveal-up">
-        <button class="club-head" type="button" aria-expanded="false" aria-controls="clubPanel4">
+        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab4" aria-controls="clubPanel4" aria-selected="false" tabindex="-1">
           <span class="club-index">04</span>
           <span class="club-id">
             <span class="club-name">SCOUT Lab</span>
-            <span class="club-role">Member</span>
+            <span class="club-role">Member &middot; <span class="club-status">In progress</span></span>
           </span>
-          <i class="em em-wip"><i></i></i>
-          <span class="club-chev" aria-hidden="true"></span>
+          <i class="em em-wip" aria-hidden="true"><i></i></i>
         </button>
-        <div class="club-panel" id="clubPanel4" role="region">
-          <div class="club-inner">
-            <p class="club-text is-wip">Under construction &mdash; write-up on the way.</p>
-            <div class="club-bar"><span></span></div>
-          </div>
-        </div>
-      </article>
+      </div>
 
+      <div class="club-panels">
+
+        <article class="club-panel" role="tabpanel" id="clubPanel1" aria-labelledby="clubTab1" tabindex="0">
+          <header class="club-panel-head">
+            <span class="intern-tag">Designer</span>
+            <h3 class="club-panel-title">Entrepreneurship Club</h3>
+          </header>
+          <p class="club-text">Being a Designer for Northeastern's Entrepreneurship Club gave me the opportunity to explore design in a collaborative, student-led environment. Working with people from different backgrounds taught me how to understand different perspectives, communicate ideas clearly, and adapt my designs based on the team's needs. Since the club often moves quickly, I also learned to be flexible and comfortable with feedback while balancing creativity with practical goals. This experience helped me see how design can bring ideas and people together, while becoming more confident in contributing my perspective as a designer.</p>
+          <section class="club-works" aria-label="Entrepreneurship Club work and photos">
+            <h4 class="club-works-title">Work &amp; photos</h4>
+            <div class="club-works-grid">
+              <a class="club-work" href="../assets/images/clubs/eclub-1.jpg"><img src="../assets/images/clubs/eclub-1.jpg" alt="Entrepreneurship Club design work 1"><span class="club-work-cap">Design work</span></a>
+              <a class="club-work" href="../assets/images/clubs/eclub-2.jpg"><img src="../assets/images/clubs/eclub-2.jpg" alt="Entrepreneurship Club design work 2"><span class="club-work-cap">Design work</span></a>
+              <a class="club-work" href="../assets/images/clubs/eclub-3.jpg"><img src="../assets/images/clubs/eclub-3.jpg" alt="Entrepreneurship Club event photo"><span class="club-work-cap">With the team</span></a>
+            </div>
+            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
+          </section>
+        </article>
+
+        <article class="club-panel" role="tabpanel" id="clubPanel2" aria-labelledby="clubTab2" tabindex="0" hidden>
+          <header class="club-panel-head">
+            <span class="intern-tag">Member &middot; MUDLE team</span>
+            <h3 class="club-panel-title">Oasis</h3>
+          </header>
+          <p class="club-text">As a member of Oasis, I experienced what it was like to work with a team to take an idea from concept to a finished project in just 8&ndash;10 weeks. Our team developed MUDLE, a web-based game, and worked together through the entire process, from brainstorming and planning to designing, developing, testing, and preparing our final pitch. The fast-paced environment pushed me to communicate clearly, manage my time, and stay flexible as ideas changed throughout the process. More than just learning how to build a project, Oasis taught me how important teamwork and communication are when everyone is working toward the same goal, and gave me a chance to experience the full process of turning an idea into something people can actually interact with.</p>
+          <a class="club-link" href="projects.html">See the MUDLE project <span aria-hidden="true">&#8599;</span></a>
+          <section class="club-works" aria-label="Oasis work and photos">
+            <h4 class="club-works-title">Work &amp; photos</h4>
+            <div class="club-works-grid">
+              <a class="club-work" href="projects.html"><img src="../assets/images/mudle.png" alt="MUDLE, the web game our Oasis team built"><span class="club-work-cap">MUDLE</span></a>
+              <a class="club-work" href="../assets/images/clubs/oasis-1.jpg"><img src="../assets/images/clubs/oasis-1.jpg" alt="Oasis team photo"><span class="club-work-cap">Demo day</span></a>
+            </div>
+            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
+          </section>
+        </article>
+
+        <article class="club-panel club-panel--wip" role="tabpanel" id="clubPanel3" aria-labelledby="clubTab3" tabindex="0" hidden>
+          <header class="club-panel-head">
+            <span class="intern-tag">Member</span>
+            <h3 class="club-panel-title">Generate</h3>
+          </header>
+          <p class="club-text is-wip">Write-up on the way.</p>
+          <div class="club-bar" aria-hidden="true"><span></span></div>
+          <section class="club-works" aria-label="Generate work and photos">
+            <h4 class="club-works-title">Work &amp; photos</h4>
+            <div class="club-works-grid">
+              <a class="club-work" href="../assets/images/clubs/generate-1.jpg"><img src="../assets/images/clubs/generate-1.jpg" alt="Generate project work"><span class="club-work-cap">Project work</span></a>
+            </div>
+            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
+          </section>
+        </article>
+
+        <article class="club-panel club-panel--wip" role="tabpanel" id="clubPanel4" aria-labelledby="clubTab4" tabindex="0" hidden>
+          <header class="club-panel-head">
+            <span class="intern-tag">Member</span>
+            <h3 class="club-panel-title">SCOUT Lab</h3>
+          </header>
+          <p class="club-text is-wip">Write-up on the way.</p>
+          <div class="club-bar" aria-hidden="true"><span></span></div>
+          <section class="club-works" aria-label="SCOUT Lab work and photos">
+            <h4 class="club-works-title">Work &amp; photos</h4>
+            <div class="club-works-grid">
+              <a class="club-work" href="../assets/images/clubs/scout-1.jpg"><img src="../assets/images/clubs/scout-1.jpg" alt="SCOUT Lab project work"><span class="club-work-cap">Project work</span></a>
+            </div>
+            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
+          </section>
+        </article>
+
+      </div>
     </div>
   </section>
 
-  
   <!-- ==================== CONTINUED ==================== -->
   <div class="continued reveal-up">TO BE CONTINUED...</div>
 
@@ -478,7 +531,7 @@
         <div class="card-inner">
           <div class="card-visual">
             <div class="card-img-wrap">
-              <img src="../assets/images/IASAS.JPG" alt="IASAS">
+              <img src="../assets/images/iasas.jpg" alt="IASAS">
             </div>
             <div class="card-deco deco-tr">
               <svg viewBox="0 0 80 80"><rect x="0" y="0" width="20" height="20" fill="none" stroke="#96CBFC" stroke-width="1.5"/><rect x="30" y="0" width="20" height="20" fill="none" stroke="#96CBFC" stroke-width="1.5"/><rect x="60" y="0" width="20" height="20" fill="none" stroke="#96CBFC" stroke-width="1.5"/><rect x="0" y="30" width="20" height="20" fill="none" stroke="#96CBFC" stroke-width="1.5"/><rect x="30" y="30" width="20" height="20" fill="#C2E1FC" opacity="0.3"/><rect x="60" y="30" width="20" height="20" fill="none" stroke="#96CBFC" stroke-width="1.5"/><rect x="0" y="60" width="20" height="20" fill="none" stroke="#96CBFC" stroke-width="1.5"/><rect x="30" y="60" width="20" height="20" fill="none" stroke="#96CBFC" stroke-width="1.5"/><rect x="60" y="60" width="20" height="20" fill="#FF99BE" opacity="0.3"/></svg>
@@ -498,7 +551,7 @@
         <div class="card-inner">
           <div class="card-visual">
             <div class="card-img-wrap">
-              <img src="../assets/images/service.JPG" alt="Service and Volunteering">
+              <img src="../assets/images/service.jpg" alt="Service and Volunteering">
             </div>
             <div class="card-deco deco-bl">
               <svg viewBox="0 0 80 80"><circle cx="10" cy="10" r="8" fill="none" stroke="#FF99BE" stroke-width="1.5"/><circle cx="40" cy="10" r="8" fill="none" stroke="#FF99BE" stroke-width="1.5"/><circle cx="70" cy="10" r="8" fill="#FFC2D9" opacity="0.4"/><circle cx="10" cy="40" r="8" fill="none" stroke="#FF99BE" stroke-width="1.5"/><circle cx="40" cy="40" r="8" fill="#96CBFC" opacity="0.3"/><circle cx="70" cy="40" r="8" fill="none" stroke="#FF99BE" stroke-width="1.5"/><circle cx="10" cy="70" r="8" fill="#FFC2D9" opacity="0.4"/><circle cx="40" cy="70" r="8" fill="none" stroke="#FF99BE" stroke-width="1.5"/><circle cx="70" cy="70" r="8" fill="none" stroke="#FF99BE" stroke-width="1.5"/></svg>
@@ -729,7 +782,6 @@
       if (bg && sectionInView) document.body.style.backgroundColor = bg;
 
       if (hint) hint.classList.toggle('hidden', index > 0);
-      syncTimelineDots();
     }
 
     /* --- autoplay --- */
@@ -759,7 +811,6 @@
         if (e.isIntersecting) {
           const bg = cards[index].dataset.bg;
           if (bg) document.body.style.backgroundColor = bg;
-          syncTimelineDots();
         }
       });
     }, { threshold: 0.35 }).observe(section);
@@ -805,47 +856,66 @@
       cards.forEach(card => { card.classList.add('reveal-up'); revealObs.observe(card); });
     }
 
-    /* ===== Timeline Nav ===== */
+    /* ===== Section Nav ===== */
     const timelineNav = document.getElementById('timelineNav');
-    const dots = document.querySelectorAll('.timeline-dot');
-    const cardIds = cards.map(c => c.id);
+    const tocLinks = [...timelineNav.querySelectorAll('.toc-link')];
+    const leafLinks = tocLinks.filter(a => !a.parentElement.matches('[data-group="intern"]'));
+    const targetOf = a => document.getElementById(a.getAttribute('href').slice(1));
+
+    // Sections in page order. The one whose top has most recently
+    // passed the upper third of the screen is the one being read.
+    const spyTargets = [...new Set(leafLinks.map(targetOf))].filter(Boolean);
 
     function syncTimelineDots() {
-      if (!sectionInView) return;
-      dots.forEach(d => d.classList.toggle('active', d.dataset.target === cardIds[index]));
+      const line = window.innerHeight * 0.35;
+      let current = null;
+      spyTargets.forEach(el => { if (el.getBoundingClientRect().top <= line) current = el; });
+      const id = current ? current.id : null;
+
+      // Each internship is its own stop; the Internship entry is only
+      // ever "the group you're in", never the current stop itself.
+      leafLinks.forEach(a => {
+        if (targetOf(a) && targetOf(a).id === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      timelineNav.querySelectorAll('.toc-group').forEach(g => {
+        g.classList.toggle('is-current', !!g.querySelector('[aria-current="true"]'));
+      });
     }
 
+    window.addEventListener('scroll', syncTimelineDots, { passive: true });
+    window.addEventListener('resize', syncTimelineDots);
+    syncTimelineDots();
+
+    // The first time the rail appears it opens briefly, so it reads as
+    // a menu rather than decoration.
+    let peeked = false;
     const timelineObs = new IntersectionObserver(entries => {
       entries.forEach(e => {
         timelineNav.classList.toggle('visible', !e.isIntersecting);
+        if (!e.isIntersecting && !peeked) {
+          peeked = true;
+          timelineNav.classList.add('is-peek');
+          setTimeout(() => timelineNav.classList.remove('is-peek'), 2600);
+        }
       });
     }, { threshold: 0.5 });
     timelineObs.observe(document.getElementById('hero'));
 
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        const cardIdx = cardIds.indexOf(dot.dataset.target);
-        if (cardIdx > -1) {
-          // Highlight cards live inside the carousel — scroll to it, then select.
-          section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          goTo(cardIdx);
-          restart();
-          return;
-        }
-        const el = document.getElementById(dot.dataset.target);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    tocLinks.forEach(a => {
+      a.addEventListener('click', e => {
+        const el = targetOf(a);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Move keyboard focus to the section too, without a second jump.
+        el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+        // A mouse click shouldn't leave the panel pinned open by focus.
+        if (e.detail > 0) a.blur();
+        timelineNav.classList.remove('is-peek');
       });
     });
-
-    const dotObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          dots.forEach(d => d.classList.toggle('active', d.dataset.target === e.target.id));
-        }
-      });
-    }, { threshold: 0.25 });
-    const internEl = document.getElementById('sec-intern');
-    if (internEl) dotObs.observe(internEl);
 
     /* kick things off */
     goTo(0);
@@ -915,27 +985,52 @@
     }
     drawGrid();
 
-    /* ===== Club list =====
-       One club open at a time. The panel animates on grid-template-rows
-       so it can slide open without anyone measuring heights. */
-    (function () {
-      const list = document.getElementById('clubsList');
-      if (!list) return;
-      const clubs = [...list.querySelectorAll('.club')];
+    /* ===== Clubs =====
+       A vertical tab list: the club cards choose which panel shows.
+       Standard tabs keyboard pattern — arrows move between clubs,
+       Home/End jump to the ends, and only the selected tab is in the
+       Tab order.
 
-      clubs.forEach(function (club) {
-        const head = club.querySelector('.club-head');
-        head.addEventListener('click', function () {
-          const open = club.classList.contains('is-open');
-          clubs.forEach(function (c) {
-            c.classList.remove('is-open');
-            c.querySelector('.club-head').setAttribute('aria-expanded', 'false');
-          });
-          if (!open) {
-            club.classList.add('is-open');
-            head.setAttribute('aria-expanded', 'true');
-          }
+       Work items whose picture hasn't been added yet are dropped, and
+       a club left with none shows its placeholder instead. */
+    (function () {
+      const root = document.getElementById('clubs');
+      if (!root) return;
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+
+      function select(tab, focus) {
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
+        if (focus) tab.focus();
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab, false));
+        tab.addEventListener('keydown', e => {
+          let n = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft')    n = (i - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') n = 0;
+          if (e.key === 'End')  n = tabs.length - 1;
+          if (n === null) return;
+          e.preventDefault();
+          select(tabs[n], true);
+        });
+      });
+
+      root.querySelectorAll('.club-works').forEach(works => {
+        const grid = works.querySelector('.club-works-grid');
+        const update = () => works.classList.toggle('is-empty', !grid.querySelector('.club-work'));
+        grid.querySelectorAll('.club-work img').forEach(img => {
+          const drop = () => { img.closest('.club-work').remove(); update(); };
+          if (img.complete && img.naturalWidth === 0) drop();
+          else img.addEventListener('error', drop, { once: true });
+        });
+        update();
       });
     })();
 

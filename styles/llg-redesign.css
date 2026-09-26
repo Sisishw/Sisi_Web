@@ -18,6 +18,9 @@ html {
     --pink: #FF99BE;
     --blue: #4E8BC4;
     --sky: #96CBFC;
+    /* The same pink and blue, deepened for text so it stays readable. */
+    --pink-text: #A3285F;
+    --blue-text: #2A5A88;
     --ink: #2a2a2a;
     --bg: #f8f4f1;
 }
@@ -73,7 +76,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.28em;
     font-size: 0.72rem;
-    color: var(--pink);
+    color: var(--pink-text);
     font-weight: bold;
     margin-bottom: 18px;
 }
@@ -87,7 +90,7 @@ body {
 
 .case-title em {
     font-style: italic;
-    color: var(--pink);
+    color: var(--pink-text);
 }
 
 .case-subtitle {
@@ -116,7 +119,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.18em;
     font-size: 0.65rem;
-    color: rgba(42, 42, 42, 0.5);
+    color: rgba(42, 42, 42, 0.7);
 }
 
 .meta-value {
@@ -147,7 +150,7 @@ body {
 
 .case-jumpnav a:hover {
     border-color: var(--pink);
-    color: var(--pink);
+    color: var(--pink-text);
     background: rgba(255, 153, 190, 0.08);
 }
 
@@ -183,14 +186,14 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.18em;
     font-size: 0.65rem;
-    color: var(--pink);
+    color: var(--pink-text);
     font-weight: bold;
     margin-bottom: 8px;
 }
 
 .reasoning-box p {
     font-style: italic;
-    color: rgba(42, 42, 42, 0.6);
+    color: rgba(42, 42, 42, 0.7);
     font-size: 0.94rem;
 }
 
@@ -219,7 +222,7 @@ body {
 
 .section-num {
     font-size: 1.1rem;
-    color: var(--pink);
+    color: var(--pink-text);
     font-weight: bold;
     letter-spacing: 0.05em;
 }
@@ -265,7 +268,7 @@ body {
     padding: 10px 14px;
     font-size: 0.72rem;
     letter-spacing: 0.05em;
-    color: rgba(42, 42, 42, 0.5);
+    color: rgba(42, 42, 42, 0.7);
     border-top: 1px solid rgba(42, 42, 42, 0.06);
 }
 
@@ -348,7 +351,7 @@ body {
     font-size: 0.68rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(42, 42, 42, 0.4);
+    color: rgba(42, 42, 42, 0.7);
     padding: 8px 0 0;
 }
 
@@ -366,7 +369,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.18em;
     font-size: 0.68rem;
-    color: rgba(42, 42, 42, 0.5);
+    color: rgba(42, 42, 42, 0.7);
     margin-bottom: 14px;
 }
 
@@ -460,7 +463,7 @@ body {
 
 .footer-name {
     font-weight: bold;
-    color: var(--pink);
+    color: var(--pink-text);
 }
 
 .footer-year {

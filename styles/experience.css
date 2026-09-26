@@ -119,77 +119,173 @@ body {
   transform: translateY(0);
 }
 
-/* ===== Timeline Side Nav ===== */
+/* ===== Section Nav =====
+   A slim rail of dots that opens into a small table of contents.
+
+   Resting, it's dots only, so nothing sits over the writing; the
+   section you're in and its parent group are filled pink, so you can
+   still tell where you are at a glance. Hovering (or tabbing into it)
+   opens a frosted panel with every label.
+
+   Hierarchy is carried by type, not scale: the three top-level stops
+   are small caps, the internships are indented sentence-case beneath
+   Internship. Nothing is ever transform-scaled, so a label can't come
+   out bigger than its parent. */
 .timeline-nav {
   position: fixed;
-  left: 28px;
+  left: 22px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.6s;
 }
 
-.timeline-nav.visible { opacity: 1; }
+.timeline-nav.visible { opacity: 1; pointer-events: auto; }
 
-.timeline-track {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(78,139,196,0.15);
-  z-index: -1;
+.toc {
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 10px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.timeline-dot {
-  width: 10px;
-  height: 10px;
+/* The line the dots sit on, through the centre of the dot column. */
+.toc::before {
+  content: '';
+  position: absolute;
+  left: 17px;                    /* padding 10 + half the 14px dot box */
+  top: 22px;
+  bottom: 22px;
+  width: 1px;
+  background: rgba(78, 139, 196, 0.25);
+}
+
+.timeline-nav:hover .toc,
+.timeline-nav:focus-within .toc,
+.timeline-nav.is-peek .toc {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: rgba(78, 139, 196, 0.16);
+  box-shadow: 0 12px 34px rgba(78, 139, 196, 0.16);
+}
+
+.toc-sub {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.toc-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #2A5A88;
+  border-radius: 999px;
+  outline: none;
+}
+
+.toc-link:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2A5A88;
+}
+
+/* A fixed-width box keeps every dot centred on the rail whatever its size. */
+.toc-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.toc-dot::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
   border-radius: 50%;
   border: 2px solid #96CBFC;
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.35s;
-  position: relative;
-  z-index: 1;
+  background: #fff;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-.timeline-dot.active {
+.toc-link--sub .toc-dot::before {
+  width: 7px;
+  height: 7px;
+  border-width: 1.5px;
+}
+
+.toc-link:hover .toc-dot::before { border-color: #FF99BE; }
+
+/* Where you are: the current stop, and the group it belongs to. */
+.toc-link[aria-current="true"] .toc-dot::before,
+.toc-group.is-current > .toc-link .toc-dot::before {
   background: #FF99BE;
   border-color: #FF99BE;
-  transform: scale(1.5);
-  box-shadow: 0 0 12px rgba(255,153,190,0.4);
+  box-shadow: 0 0 0 4px rgba(255, 153, 190, 0.22);
 }
 
-.timeline-dot:hover { border-color: #FF99BE; transform: scale(1.3); }
-
-.timeline-dot-label {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #4E8BC4;
+/* Labels collapse to nothing at rest and slide out with the panel. */
+.toc-label {
+  max-width: 0;
+  overflow: hidden;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-  font-weight: bold;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 3px 9px;
-  border-radius: 20px;
-  border: 1px solid rgba(78, 139, 196, 0.15);
+  transition: max-width 0.35s ease, opacity 0.25s ease, margin 0.35s ease;
 }
 
-.timeline-dot:hover .timeline-dot-label,
-.timeline-dot.active .timeline-dot-label { opacity: 1; }
+.timeline-nav:hover .toc-label,
+.timeline-nav:focus-within .toc-label,
+.timeline-nav.is-peek .toc-label {
+  max-width: 190px;
+  opacity: 1;
+  margin: 0 8px 0 12px;
+}
+
+.toc-link--group .toc-label {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.toc-link--sub .toc-label {
+  font-size: 12px;              /* x-height sits well under the caps above */
+  letter-spacing: 0.2px;
+  padding-left: 12px;            /* sits in under its group's label */
+}
+
+.toc-link:hover .toc-label { color: #A3285F; }
+
+.toc-link[aria-current="true"] .toc-label,
+.toc-group.is-current > .toc-link .toc-label {
+  color: #A3285F;
+  font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc, .toc-label, .toc-dot::before { transition: none; }
+}
+
+/* Land section headings clear of the top edge when jumped to. */
+#sec-stepfun, #sec-cfd, #sec-ubtech, #sec-clubs, #hscrollSection {
+  scroll-margin-top: 60px;
+}
+
+/* They take focus when jumped to (for keyboard and screen-reader
+   users); the scroll itself is the visual cue, so no ring. */
+#sec-stepfun:focus, #sec-cfd:focus, #sec-ubtech:focus,
+#sec-clubs:focus, #hscrollSection:focus { outline: none; }
 
 
 /* ========================================
@@ -305,7 +401,7 @@ body {
   font-size: 11px;
   letter-spacing: 5px;
   text-transform: uppercase;
-  color: #4E8BC4;
+  color: #2A5A88;
   font-weight: bold;
 }
 
@@ -335,7 +431,7 @@ body {
 
 .hsh-arrow {
   font-size: 16px;
-  color: #FF99BE;
+  color: #A3285F;
   animation: hshNudge 2.2s ease-in-out infinite;
   display: block;
   line-height: 1;
@@ -349,7 +445,7 @@ body {
   font-size: 11px;
   letter-spacing: 5px;
   text-transform: uppercase;
-  color: #4E8BC4;
+  color: #2A5A88;
   font-weight: bold;
 }
 
@@ -407,7 +503,7 @@ body {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #4E8BC4;
+  color: #2A5A88;
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
@@ -506,22 +602,35 @@ body {
   overflow: hidden;
 }
 
+/* The photo is shown whole, at its own proportions, like a print
+   laid on the card — never cropped to fill the column. It scales to
+   fit whichever way it's taller, and the space around it takes a soft
+   wash instead. */
 .card-img-wrap {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  box-sizing: border-box;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, rgba(194,225,252,0.28), rgba(255,194,217,0.22));
 }
 
 .card-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border: 6px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 14px 34px rgba(78, 139, 196, 0.2);
   transition: transform 0.6s ease;
 }
 
 .hscroll-card:hover .card-img-wrap img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 /* Card decorations */
@@ -569,7 +678,7 @@ body {
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #FF99BE;
+  color: #A3285F;
   margin-bottom: 12px;
   font-weight: bold;
 }
@@ -577,7 +686,7 @@ body {
 .card-title {
   font-size: 28px;
   font-weight: bold;
-  color: #4E8BC4;
+  color: #2A5A88;
   margin-bottom: 16px;
   line-height: 1.2;
 }
@@ -592,7 +701,7 @@ body {
   margin-top: 24px;
   font-size: 18px;
   font-style: italic;
-  color: #FF99BE;
+  color: #A3285F;
   line-height: 1.5;
   padding-left: 16px;
   border-left: 3px solid #FFC2D9;
@@ -651,7 +760,7 @@ body {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(255, 153, 190, 0.3);
-  color: #FF99BE;
+  color: #A3285F;
   font-size: 0.9rem;
   display: flex;
   align-items: center;
@@ -763,7 +872,7 @@ body {
   border-radius: 50%;
   border: 1.5px solid rgba(225, 118, 195, 0.45);
   background: rgba(255, 255, 255, 0.6);
-  color: #E176C3;
+  color: #8E2878;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -803,7 +912,7 @@ body {
   margin-left: auto;
   font-size: 11px;
   letter-spacing: 2px;
-  color: #E176C3;
+  color: #8E2878;
   font-weight: bold;
 }
 
@@ -828,7 +937,7 @@ body {
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #E176C3;
+  color: #8E2878;
   display: block;
   margin-bottom: 10px;
   font-weight: bold;
@@ -844,7 +953,7 @@ body {
 .intern-role {
   font-size: 14px;
   letter-spacing: 2px;
-  color: #E176C3;
+  color: #8E2878;
   margin-top: 10px;
   display: block;
 }
@@ -895,7 +1004,7 @@ body {
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 3px;
-  color: #E176C3;
+  color: #8E2878;
   margin-bottom: 14px;
 }
 
@@ -971,7 +1080,7 @@ body {
   letter-spacing: 3px;
   text-transform: uppercase;
   font-weight: bold;
-  color: #E176C3;
+  color: #8E2878;
   text-align: center;
 }
 
@@ -984,7 +1093,7 @@ body {
   font-size: 9px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: rgba(225, 118, 195, 0.75);
+  color: #8E2878;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -1066,12 +1175,12 @@ body {
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 1.5px;
-  color: #4E8BC4;
+  color: #2A5A88;
   opacity: 0;
   transition: opacity 0.35s ease;
 }
 
-.sk-readout span.on { opacity: 1; color: #E176C3; }
+.sk-readout span.on { opacity: 1; color: #8E2878; }
 
 /* --- 02 flow: an idea travelling need -> interaction -> product --- */
 .sk-flow { display: flex; align-items: center; gap: 10px; }
@@ -1084,15 +1193,15 @@ body {
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 0.6px;
-  color: #4E8BC4;
+  color: #2A5A88;
   white-space: nowrap;
   animation: skPulse 4.2s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.65s);
 }
 
 @keyframes skPulse {
-  0%, 62%, 100% { border-color: rgba(78, 139, 196, 0.4); color: #4E8BC4; transform: translateY(0); box-shadow: none; }
-  18%           { border-color: #E176C3; color: #E176C3; transform: translateY(-5px);
+  0%, 62%, 100% { border-color: rgba(78, 139, 196, 0.4); color: #2A5A88; transform: translateY(0); box-shadow: none; }
+  18%           { border-color: #E176C3; color: #8E2878; transform: translateY(-5px);
                   box-shadow: 0 8px 18px rgba(225, 118, 195, 0.25); }
 }
 
@@ -1131,7 +1240,7 @@ body {
   place-items: center;
   font-size: 17px;
   font-weight: bold;
-  color: #4E8BC4;
+  color: #2A5A88;
 }
 
 @keyframes skBob {
@@ -1154,9 +1263,9 @@ body {
 }
 
 @keyframes skFlip {
-  0%, 30%  { content: '?'; color: #4E8BC4; }
-  45%, 85% { content: '!'; color: #E176C3; }
-  100%     { content: '?'; color: #4E8BC4; }
+  0%, 30%  { content: '?'; color: #2A5A88; }
+  45%, 85% { content: '!'; color: #8E2878; }
+  100%     { content: '?'; color: #2A5A88; }
 }
 
 /* --- 04 balance: responsibilities finding their level --- */
@@ -1324,10 +1433,11 @@ body {
 
 /* ========================================
    CLUB INVOLVEMENT
-   A list you open rather than four blocks of text to wade through:
-   one club at a time, each with a small emblem that keeps ticking
-   over on its own. Same dashed-and-rounded language as the chapter
-   sketches, so the section still reads as part of the page.
+   Club cards down the left choose what the panel on the right shows:
+   the write-up, then that club's work and photos. Built to grow — a
+   new club is one more card and panel, new work is one more tile.
+   Same glassy cards, pink tags and ticking emblems as before, so it
+   still reads as part of the page.
    ======================================== */
 .clubs-section {
   padding: 40px 80px 100px;
@@ -1337,70 +1447,84 @@ body {
 
 .clubs-head { margin-bottom: 40px; }
 
-.clubs-list {
+.clubs {
   display: grid;
-  gap: 14px;
-  max-width: 940px;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
 }
 
-.club {
+/* ---- the club cards (tabs) ---- */
+.club-tabs {
+  display: grid;
+  gap: 10px;
+  /* Stays in view beside a long panel. */
+  position: sticky;
+  top: 90px;
+}
+
+.club-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 18px;
   border-radius: 16px;
   border: 1px solid rgba(225, 118, 195, 0.2);
   background: rgba(255, 255, 255, 0.42);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  overflow: hidden;
-  transition: border-color 0.35s ease, background 0.35s ease,
-              box-shadow 0.35s ease;
-}
-
-.club:hover {
-  border-color: rgba(225, 118, 195, 0.45);
-  background: rgba(255, 255, 255, 0.58);
-}
-
-.club.is-open {
-  border-color: rgba(225, 118, 195, 0.5);
-  background: rgba(255, 255, 255, 0.66);
-  box-shadow: 0 16px 40px rgba(225, 118, 195, 0.14);
-}
-
-.club-wip { border-style: dashed; }
-
-/* --- the row you click --- */
-.club-head {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  width: 100%;
-  padding: 24px 26px;
-  border: 0;
-  background: none;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  position: relative;
+  transition: border-color 0.3s ease, background 0.3s ease,
+              box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.club-head:focus-visible {
-  outline: 2px solid #E176C3;
-  outline-offset: -3px;
-  border-radius: 16px;
+.club-tab:hover {
+  border-color: rgba(225, 118, 195, 0.45);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.club-tab[aria-selected="true"] {
+  border-color: rgba(225, 118, 195, 0.55);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 34px rgba(225, 118, 195, 0.16);
+}
+
+/* A pink bar on the selected card's edge, pointing at its panel. */
+.club-tab[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #FF99BE, #96CBFC);
+}
+
+.club-tab--wip { border-style: dashed; }
+
+.club-tab:focus-visible {
+  outline: 2px solid #8E2878;
+  outline-offset: 2px;
 }
 
 .club-index {
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
-  color: #E176C3;
-  opacity: 0.85;
+  color: #8E2878;
   flex: none;
 }
 
-.club-id { flex: 1; }
+.club-id { flex: 1; min-width: 0; }
 
 .club-name {
   display: block;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: bold;
   color: #2a2a2a;
   line-height: 1.25;
@@ -1410,58 +1534,76 @@ body {
   display: block;
   margin-top: 5px;
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: #E176C3;
+  color: #8E2878;
 }
 
-/* The chevron doubles as the open/closed state. */
-.club-chev {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid #E176C3;
-  border-bottom: 2px solid #E176C3;
-  transform: rotate(45deg);
-  margin-top: -4px;
-  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+.club-status {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  font-size: 11px;
 }
 
-.club.is-open .club-chev { transform: rotate(-135deg); margin-top: 3px; }
-
-/* --- the panel, opened by animating the row from 0fr to 1fr --- */
+/* ---- the panel ---- */
 .club-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border-radius: 20px;
+  border: 1px solid rgba(225, 118, 195, 0.25);
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 50px rgba(225, 118, 195, 0.12);
+  padding: 34px 38px 36px;
+  min-height: 420px;
+  animation: clubIn 0.4s ease;
 }
 
-.club.is-open .club-panel { grid-template-rows: 1fr; }
+.club-panel[hidden] { display: none; }
 
-.club-inner {
-  overflow: hidden;
-  padding: 0 26px 0 66px;
-  opacity: 0;
-  transition: opacity 0.3s ease, padding-bottom 0.45s ease;
+.club-panel--wip { border-style: dashed; }
+
+.club-panel:focus-visible {
+  outline: 2px solid #8E2878;
+  outline-offset: 3px;
 }
 
-.club.is-open .club-inner {
-  opacity: 1;
-  padding-bottom: 26px;
-  transition: opacity 0.4s ease 0.12s, padding-bottom 0.45s ease;
+@keyframes clubIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.club-panel-head { margin-bottom: 18px; }
+
+.club-panel-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2a2a2a;
+  line-height: 1.2;
+}
+
+/* Same rule under the heading as the internship chapters. */
+.club-panel-title::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #FF99BE, #96CBFC);
 }
 
 .club-text {
   font-size: 16px;
   line-height: 1.9;
   color: #3d3d3d;
-  max-width: 62ch;
+  max-width: 64ch;
 }
 
 .club-text.is-wip {
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
-  color: #777;
+  color: #5c5c5c;
 }
 
 .club-link {
@@ -1469,15 +1611,119 @@ body {
   margin-top: 16px;
   font-size: 13px;
   letter-spacing: 1px;
-  color: #E176C3;
+  color: #8E2878;
   text-decoration: none;
-  border-bottom: 1px solid rgba(225, 118, 195, 0.35);
+  border-bottom: 1px solid rgba(225, 118, 195, 0.45);
   padding-bottom: 2px;
   transition: border-color 0.3s ease;
 }
 
-.club-link:hover { border-color: #E176C3; }
+.club-link:hover { border-color: #8E2878; }
+.club-link:focus-visible { outline: 2px solid #8E2878; outline-offset: 3px; border-radius: 2px; }
 .club-link span { font-size: 11px; }
+
+/* ---- work & photos ---- */
+.club-works {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(225, 118, 195, 0.2);
+}
+
+.club-works-title {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8E2878;
+  margin-bottom: 14px;
+}
+
+/* Every piece keeps its own proportions: the tiles share a height
+   cap, not a shape, so a wide banner and a tall poster sit side by
+   side at different widths and nothing is ever cropped. */
+.club-works-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 18px 16px;
+}
+
+.club-work {
+  display: block;
+  flex: 0 1 auto;
+  max-width: 100%;
+  text-decoration: none;
+  color: #2a2a2a;
+  border-radius: 12px;
+  outline: none;
+}
+
+.club-work img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 190px;
+  border-radius: 12px;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 26px rgba(225, 118, 195, 0.18);
+  background: rgba(194, 225, 252, 0.4);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.club-work:hover img,
+.club-work:focus-visible img {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(225, 118, 195, 0.26);
+}
+
+.club-work:focus-visible img { outline: 2px solid #8E2878; outline-offset: 2px; }
+
+.club-work-cap {
+  display: block;
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #3d3d3d;
+}
+
+/* Nothing added yet: a quiet dashed slot instead of an empty gap. */
+.club-works-empty {
+  display: none;
+  padding: 26px 22px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(225, 118, 195, 0.4);
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  font-style: italic;
+  color: #5c5c5c;
+  text-align: center;
+}
+
+.club-works.is-empty .club-works-grid { display: none; }
+.club-works.is-empty .club-works-empty { display: block; }
+
+/* Narrower screens: the cards become a row above the panel. */
+@media (max-width: 1000px) {
+  .clubs { grid-template-columns: 1fr; }
+  .club-tabs {
+    position: static;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 1fr);
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .club-tab[aria-selected="true"]::after {
+    top: auto; bottom: -1px; right: 22%; left: 22%;
+    width: auto; height: 3px;
+  }
+  .club-panel { min-height: 0; padding: 28px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .club-panel { animation: none; }
+  .club-tab, .club-work img { transition: none; }
+}
 
 .club-bar {
   width: 120px;
@@ -1558,7 +1804,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .em i, .club-bar span { animation: none !important; }
-  .club-panel, .club-inner, .club-chev { transition-duration: 0.01ms !important; }
 }
 
 /* Two columns need room. Below this the picture goes above its
@@ -1591,7 +1836,7 @@ body {
   padding: 70px 40px 30px;
   font-size: 26px;
   font-weight: bold;
-  color: #E176C3;
+  color: #8E2878;
   letter-spacing: 4px;
   opacity: 0.55;
 }
@@ -1603,7 +1848,7 @@ body {
 .site-footer {
   text-align: center;
   padding: 40px 20px 50px;
-  color: #4E8BC4;
+  color: #2A5A88;
   font-size: 13px;
   letter-spacing: 1.5px;
 }
@@ -1616,9 +1861,9 @@ body {
   border-radius: 2px;
 }
 
-.footer-name { font-weight: bold; color: #FF99BE; }
+.footer-name { font-weight: bold; color: #A3285F; }
 
-.footer-year { margin-top: 6px; font-size: 12px; opacity: 0.6; }
+.footer-year { margin-top: 6px; font-size: 12px; }
 
 
 /* ========================================
@@ -1769,9 +2014,9 @@ body {
 
   /* Clubs */
   .clubs-section { padding: 60px 20px; }
-  .club-head { padding: 20px 18px; gap: 14px; }
-  .club-name { font-size: 18px; }
-  .club-inner { padding-left: 18px; padding-right: 18px; }
+  .club-tab { padding: 16px; gap: 12px; }
+  .club-name { font-size: 16px; }
+  .club-panel-title { font-size: 23px; }
   .chapter-sketch { min-height: 240px; }
 
   /* Continued */
