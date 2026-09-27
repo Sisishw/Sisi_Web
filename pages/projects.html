@@ -53,45 +53,6 @@
 
         <div class="proj-cards">
 
-            <!-- Work Portfolio — Featured Highlight -->
-            <div class="proj-card featured-card reveal-card">
-                <div class="card-visual portfolio-bg">
-                    <div class="portfolio-art">
-                        <div class="pa-spread">
-                            <div class="pa-scard psc-back"></div>
-                            <div class="pa-scard psc-mid">
-                                <div class="psc-bar"></div>
-                                <div class="psc-img"></div>
-                            </div>
-                            <div class="pa-scard psc-front">
-                                <div class="psc-bar"></div>
-                                <div class="psc-lines">
-                                    <span></span><span></span><span></span>
-                                </div>
-                                <div class="psc-grid">
-                                    <span></span><span></span><span></span><span></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="highlight-label">&#9670; Featured Work</div>
-                    <div class="badge badge-pink">Figma</div>
-                    <h3>Work Portfolio Overview</h3>
-                    <p>Before diving into the bigger projects below, take a look at this Figma overview — a collection of design work I've done, from final deliverables to process notes and iterations. It's a glimpse into how I think and work, before getting into the full detail.</p>
-                    <span class="card-link-btn card-link-btn--disabled" aria-disabled="true">
-                        Under Construction <span class="btn-arrow">&#9888;</span>
-                    </span>
-                    <div class="tech-tags">
-                        <span>Figma</span>
-                        <span>UI/UX</span>
-                        <span>Interaction Design</span>
-                        <span>Prototyping</span>
-                    </div>
-                </div>
-            </div>
-
             <!-- Web Design subsection -->
             <div class="proj-subsection reveal-card">
                 <div class="subsection-header">
@@ -101,8 +62,8 @@
                 </div>
                 <div class="proj-cards-sub">
 
-                    <!-- MUDLE -->
-                    <div class="proj-card reveal-card">
+                    <!-- MUDLE (experience.html#oasis links back here) -->
+                    <div class="proj-card reveal-card" id="mudle">
                         <div class="card-visual mudle-bg">
                             <div class="mudle-art">
                                 <div class="mudle-bars" id="mudleBars">
@@ -115,9 +76,14 @@
                             <div class="badge badge-outline">Team of 5</div>
                             <h3>MUDLE: Music Wordle Game</h3>
                             <p>An 8-week collaborative web game — players guess songs from short audio previews. I designed the UI and built the hangman-style visual guess tracker, powered by the Spotify API.</p>
-                            <a href="https://oasis-2025-mudle.github.io/app/" target="_blank" class="card-link-btn">
-                                Play Now <span class="btn-arrow">&#8599;</span>
-                            </a>
+                            <div class="card-links">
+                                <a href="https://oasis-2025-mudle.github.io/app/" target="_blank" class="card-link-btn">
+                                    Play Now <span class="btn-arrow">&#8599;</span>
+                                </a>
+                                <a href="experience.html#oasis" class="card-link-btn card-link-btn--secondary">
+                                    See full experience <span class="btn-arrow">&rarr;</span>
+                                </a>
+                            </div>
                             <div class="tech-tags">
                                 <span>React</span>
                                 <span>Spotify API</span>
@@ -354,6 +320,92 @@
                                 <span>Information Architecture</span>
                                 <span>Knowledge Design</span>
                                 <span>UX Research</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Other Internship Projects subsection
+                 Newest first. Each card links to its own project page,
+                 which is an "under construction" placeholder for now. -->
+            <div class="proj-subsection reveal-card">
+                <div class="subsection-header">
+                    <span class="subsection-rule"></span>
+                    <span class="subsection-label">Other Internship Projects</span>
+                    <span class="subsection-rule"></span>
+                </div>
+                <div class="proj-cards-sub">
+
+                    <!-- StepFun -->
+                    <div class="proj-card reveal-card">
+                        <div class="card-visual stepfun-bg">
+                            <div class="stepfun-art" aria-hidden="true">
+                                <div class="sf-window">
+                                    <div class="sf-bubble sf-user"><span></span><span></span></div>
+                                    <div class="sf-bubble sf-ai">
+                                        <span class="sf-spark">&#10022;</span>
+                                        <span class="sf-typing"><i></i><i></i><i></i></span>
+                                    </div>
+                                    <div class="sf-input"><span></span><b></b></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="badge badge-pink">Summer 2026 Internship</div>
+                            <h3>StepFun: AI User Experience Design</h3>
+                            <p>Designed AI product experiences as a UX design intern at StepFun in Beijing &mdash; thinking through what users need at each step and how the product should respond, and working across product, development and visual design to take ideas from a user need to a working interaction.</p>
+                            <div class="card-links">
+                                <a href="stepfun.html" class="card-link-btn">
+                                    Under Construction <span class="btn-arrow">&#9888;</span>
+                                </a>
+                                <a href="experience.html#sec-stepfun" class="card-link-btn card-link-btn--secondary">
+                                    See full experience <span class="btn-arrow">&rarr;</span>
+                                </a>
+                            </div>
+                            <div class="tech-tags">
+                                <span>UX Design</span>
+                                <span>AI Products</span>
+                                <span>Interaction Design</span>
+                                <span>Cross-functional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UBTech Robotics -->
+                    <div class="proj-card reveal-card">
+                        <div class="card-visual ubtech-bg">
+                            <div class="ubtech-art" aria-hidden="true">
+                                <div class="ub-listing">
+                                    <div class="ub-photo">
+                                        <div class="ub-robot">
+                                            <span class="ub-antenna"></span>
+                                            <span class="ub-head"><i></i><i></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="ub-lines"><span></span><span></span></div>
+                                    <div class="ub-buy"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="badge badge-pink">Summer 2025 Internship</div>
+                            <h3>UBTech Robotics: E-commerce Digital Design</h3>
+                            <p>My first internship: creating visual content for UBTech's online marketing in Shenzhen, working mainly in Photoshop and Illustrator and experimenting with AI tools to raise the quality and speed of the design work.</p>
+                            <div class="card-links">
+                                <a href="ubtech.html" class="card-link-btn">
+                                    Under Construction <span class="btn-arrow">&#9888;</span>
+                                </a>
+                                <a href="experience.html#sec-ubtech" class="card-link-btn card-link-btn--secondary">
+                                    See full experience <span class="btn-arrow">&rarr;</span>
+                                </a>
+                            </div>
+                            <div class="tech-tags">
+                                <span>Photoshop</span>
+                                <span>Illustrator</span>
+                                <span>AI Tools</span>
+                                <span>E-commerce Visuals</span>
                             </div>
                         </div>
                     </div>

@@ -881,12 +881,13 @@ body .menu-toggle {
     50%      { transform: translateY(-8px) scaleY(1.1); opacity: 0.7; }
 }
 
-/* Portfolio art — mini Figma-style canvas */
-.portfolio-bg {
-    background: linear-gradient(135deg, rgba(255, 100, 160, 0.12) 0%, rgba(60, 130, 210, 0.15) 100%);
+/* StepFun art — a small AI chat: a question going in, an answer
+   being written back. */
+.stepfun-bg {
+    background: linear-gradient(135deg, rgba(120, 190, 255, 0.2) 0%, rgba(255, 153, 190, 0.16) 100%);
 }
 
-.portfolio-art {
+.stepfun-art {
     width: 100%;
     height: 100%;
     display: flex;
@@ -894,105 +895,216 @@ body .menu-toggle {
     justify-content: center;
 }
 
-/* Scattered design cards — suggests a body of past work */
-.pa-spread {
-    position: relative;
-    width: 180px;
-    height: 155px;
-}
-
-.pa-scard {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.82);
-    border-radius: 8px;
-    border: 1px solid rgba(255, 153, 190, 0.18);
-    padding: 10px 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
-}
-
-.psc-back {
-    width: 98px;
-    height: 74px;
-    top: 8px;
-    left: 4px;
-    transform: rotate(-7deg);
-    opacity: 0.4;
-    background: linear-gradient(135deg, rgba(255, 153, 190, 0.2), rgba(78, 139, 196, 0.18));
-}
-
-.psc-mid {
-    width: 98px;
-    height: 76px;
-    top: 38px;
-    left: 62px;
-    transform: rotate(5.5deg);
-    opacity: 0.68;
-    z-index: 1;
-}
-
-.psc-front {
-    width: 106px;
-    height: 84px;
-    top: 18px;
-    left: 30px;
-    transform: rotate(-1.5deg);
-    z-index: 2;
-    animation: paFloat 4s ease-in-out infinite;
-}
-
-.psc-bar {
-    height: 5px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, #FF99BE, #78BEFF);
-    margin-bottom: 8px;
-    opacity: 0.78;
-}
-
-.psc-img {
-    height: 36px;
-    border-radius: 4px;
-    background: linear-gradient(135deg, rgba(255, 153, 190, 0.3), rgba(78, 139, 196, 0.22));
-}
-
-.psc-lines {
+.sf-window {
+    width: 200px;
+    padding: 14px 14px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(78, 139, 196, 0.18);
+    box-shadow: 0 8px 26px rgba(78, 139, 196, 0.16);
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: 9px;
 }
 
-.psc-lines span {
+.sf-bubble {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    max-width: 78%;
+}
+
+.sf-user {
+    align-self: flex-end;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    background: linear-gradient(135deg, rgba(255, 153, 190, 0.55), rgba(255, 153, 190, 0.35));
+    border-bottom-right-radius: 4px;
+}
+
+.sf-user span {
     display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.9);
+}
+.sf-user span:first-child  { width: 78px; }
+.sf-user span:nth-child(2) { width: 46px; }
+
+.sf-ai {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(78, 139, 196, 0.2);
+    border-bottom-left-radius: 4px;
+}
+
+.sf-spark {
+    font-size: 11px;
+    line-height: 1;
+    color: #2A5A88;
+    animation: sfSpin 5s linear infinite;
+}
+
+.sf-typing { display: flex; gap: 4px; }
+
+.sf-typing i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #96CBFC;
+    animation: sfType 1.3s ease-in-out infinite;
+}
+.sf-typing i:nth-child(2) { animation-delay: 0.18s; }
+.sf-typing i:nth-child(3) { animation-delay: 0.36s; }
+
+.sf-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    padding: 6px 6px 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(78, 139, 196, 0.16);
+}
+
+.sf-input span {
+    flex: 1;
     height: 3px;
     border-radius: 2px;
     background: rgba(42, 42, 42, 0.1);
 }
 
-.psc-lines span:first-child  { width: 75%; }
-.psc-lines span:nth-child(2) { width: 52%; }
-.psc-lines span:nth-child(3) { width: 66%; }
+.sf-input b {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF99BE, #96CBFC);
+}
 
-.psc-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+@keyframes sfType {
+    0%, 60%, 100% { transform: translateY(0);    opacity: 0.45; }
+    30%           { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes sfSpin { to { transform: rotate(360deg); } }
+
+/* UBTech art — a product listing, with one of the robots as its photo. */
+.ubtech-bg {
+    background: linear-gradient(135deg, rgba(255, 153, 190, 0.16) 0%, rgba(60, 130, 210, 0.18) 100%);
+}
+
+.ubtech-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ub-listing {
+    width: 132px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 153, 190, 0.22);
+    box-shadow: 0 8px 26px rgba(78, 139, 196, 0.15);
+    transform: rotate(-2deg);
+    animation: ubFloat 4.2s ease-in-out infinite;
+}
+
+.ub-photo {
+    height: 88px;
+    border-radius: 8px;
+    background: linear-gradient(160deg, rgba(194, 225, 252, 0.7), rgba(255, 194, 217, 0.55));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 12px;
+}
+
+.ub-robot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ub-antenna {
+    width: 2px;
+    height: 9px;
+    background: #2A5A88;
+    position: relative;
+}
+
+.ub-antenna::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: #FF99BE;
+}
+
+.ub-head {
+    width: 46px;
+    height: 34px;
+    border-radius: 12px;
+    background: #fff;
+    border: 2px solid #2A5A88;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ub-head i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2A5A88;
+    animation: ubBlink 4s ease-in-out infinite;
+}
+
+.ub-lines {
+    display: flex;
+    flex-direction: column;
     gap: 5px;
+    margin: 10px 0 9px;
 }
 
-.psc-grid span {
-    height: 16px;
-    border-radius: 4px;
-    background: rgba(78, 139, 196, 0.13);
-    border: 1px solid rgba(78, 139, 196, 0.12);
+.ub-lines span {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(42, 42, 42, 0.12);
+}
+.ub-lines span:first-child  { width: 85%; }
+.ub-lines span:nth-child(2) { width: 45%; background: rgba(255, 153, 190, 0.55); }
+
+.ub-buy {
+    height: 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FF99BE, #96CBFC);
 }
 
-.psc-grid span:nth-child(odd) {
-    background: rgba(255, 153, 190, 0.13);
-    border-color: rgba(255, 153, 190, 0.12);
+@keyframes ubBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96%           { transform: scaleY(0.1); }
 }
 
-@keyframes paFloat {
-    0%, 100% { opacity: 1; transform: rotate(-1.5deg) translateY(0); }
-    50%       { opacity: 0.9; transform: rotate(-1.5deg) translateY(-5px); }
+@keyframes ubFloat {
+    0%, 100% { transform: rotate(-2deg) translateY(0); }
+    50%      { transform: rotate(-2deg) translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-spark, .sf-typing i, .ub-head i, .ub-listing { animation: none; }
 }
 
 /* Card content */
@@ -1066,90 +1178,6 @@ body .menu-toggle {
 .card-link-btn--secondary:hover {
     color: #2A5A88;
     border-color: #96CBFC;
-}
-
-.card-link-btn--disabled {
-    cursor: not-allowed;
-    color: rgba(42, 42, 42, 0.7);
-    border-bottom-color: rgba(42, 42, 42, 0.15);
-}
-
-.card-link-btn--disabled:hover {
-    color: rgba(42, 42, 42, 0.7);
-    border-color: rgba(42, 42, 42, 0.15);
-    gap: 8px;
-}
-
-.card-link-btn--disabled .btn-arrow {
-    transition: none;
-}
-
-/* ===== Featured Highlight Card (Work Portfolio) ===== */
-.featured-card {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: row;
-    border: 1px solid rgba(255, 153, 190, 0.55);
-    background: rgba(255, 248, 251, 0.72);
-    box-shadow: 0 20px 80px rgba(255, 153, 190, 0.22), 0 4px 24px rgba(255, 153, 190, 0.1);
-    position: relative;
-}
-
-.featured-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #FF99BE, #96CBFC, #4E8BC4);
-    border-radius: 20px 20px 0 0;
-    z-index: 1;
-}
-
-.featured-card .card-visual {
-    width: 44%;
-    height: auto;
-    min-height: 360px;
-    flex-shrink: 0;
-}
-
-.featured-card .card-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 44px 48px;
-}
-
-.featured-card .card-content h3 {
-    font-size: 1.9rem;
-    margin-bottom: 16px;
-}
-
-.featured-card .card-content p {
-    font-size: 0.95rem;
-    color: rgba(42, 42, 42, 0.7);
-}
-
-.highlight-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 0.57rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: #A3285F;
-    margin-bottom: 10px;
-}
-
-.highlight-label::before {
-    content: '';
-    flex-shrink: 0;
-    width: 22px;
-    height: 1px;
-    background: linear-gradient(90deg, #FF99BE, #96CBFC);
 }
 
 /* ===== Article Card (Disability × Fashion — full-width featured) ===== */
@@ -1617,16 +1645,6 @@ body .menu-toggle {
     .proj-cards { grid-template-columns: 1fr; gap: 18px; }
     .proj-cards-sub { grid-template-columns: 1fr; gap: 18px; }
 
-    /* Featured card: revert to vertical on mobile */
-    .featured-card {
-        flex-direction: column;
-    }
-    .featured-card .card-visual {
-        width: 100%;
-        height: 220px;
-        min-height: auto;
-    }
-
     /* Article card: revert to vertical on mobile */
     .article-card {
         flex-direction: column;
@@ -1648,3 +1666,7 @@ body .menu-toggle {
     .count-num { font-size: 1.7rem; }
     .panel-title { font-size: 1.3rem; }
 }
+
+/* Cards linked to from the Experience page (e.g. projects.html#mudle)
+   land clear of the top edge. */
+.proj-card[id] { scroll-margin-top: 90px; }

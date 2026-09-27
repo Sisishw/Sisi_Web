@@ -1,0 +1,7 @@
+# Full-size originals. The site uses the compressed copies
+# (assets/videos/mudle-presentation.mp4, assets/images/clubs/mudle-team.jpg);
+# the originals stay on disk but are too big for GitHub (100 MB file limit).
+assets/videos/MUDLE Presentation.MOV
+assets/images/MUDLE Team.JPG
+
+.DS_Store

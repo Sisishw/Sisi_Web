@@ -61,7 +61,7 @@
   <!-- ==================== HERO WITH VIDEO ==================== -->
   <section class="hero" id="hero">
     <video class="hero-video" autoplay muted loop playsinline>
-      <source src="../assets/videos/Experience.MOV" type="video/mp4">
+      <source src="../assets/videos/experience.mov" type="video/mp4">
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -382,16 +382,19 @@
 
        TO ADD WORK OR PHOTOS: drop the files at the paths already listed
        in a club's .club-works-grid (assets/images/clubs/...), or add
-       another line in the same shape:
+       another tile in the same shape:
 
-         <a class="club-work" href="../assets/images/clubs/NAME.jpg">
-           <img src="../assets/images/clubs/NAME.jpg" alt="What it shows">
-           <span class="club-work-cap">Short caption</span>
-         </a>
+         <figure class="club-work">
+           <button class="club-zoom" type="button" aria-label="View larger: What it shows">
+             <img src="../assets/images/clubs/NAME.jpg" alt="What it shows">
+           </button>
+           <figcaption class="club-work-cap"><span class="club-kind">Photo</span>Short caption</figcaption>
+         </figure>
 
-       href can point at a project page or PDF instead of the image.
-       Any entry whose picture is missing is dropped on load, and a
-       club with nothing left shows a quiet placeholder instead.
+       Clicking a photo opens it larger on the page; nothing links away.
+       Tiles share a row height and keep their own proportions, so
+       nothing is cropped. Any entry whose picture is missing is dropped
+       on load, and a club with nothing left shows a quiet placeholder.
        ============================================================ -->
   <section class="clubs-section" id="sec-clubs" data-bg="#FFC2D9">
     <div class="clubs-head reveal-up">
@@ -403,7 +406,7 @@
     <div class="clubs reveal-up" id="clubs">
 
       <div class="club-tabs" role="tablist" aria-label="Clubs" aria-orientation="vertical">
-        <button class="club-tab" type="button" role="tab" id="clubTab1" aria-controls="clubPanel1" aria-selected="true">
+        <button class="club-tab" type="button" role="tab" id="clubTab1" data-club="eclub" aria-controls="clubPanel1" aria-selected="true">
           <span class="club-index">01</span>
           <span class="club-id">
             <span class="club-name">Entrepreneurship Club</span>
@@ -411,7 +414,7 @@
           </span>
           <i class="em em-spark" aria-hidden="true"><i></i><i></i><i></i></i>
         </button>
-        <button class="club-tab" type="button" role="tab" id="clubTab2" aria-controls="clubPanel2" aria-selected="false" tabindex="-1">
+        <button class="club-tab" type="button" role="tab" id="clubTab2" data-club="oasis" aria-controls="clubPanel2" aria-selected="false" tabindex="-1">
           <span class="club-index">02</span>
           <span class="club-id">
             <span class="club-name">Oasis</span>
@@ -419,7 +422,7 @@
           </span>
           <i class="em em-ship" aria-hidden="true"><i></i><i></i><i></i></i>
         </button>
-        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab3" aria-controls="clubPanel3" aria-selected="false" tabindex="-1">
+        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab3" data-club="generate" aria-controls="clubPanel3" aria-selected="false" tabindex="-1">
           <span class="club-index">03</span>
           <span class="club-id">
             <span class="club-name">Generate</span>
@@ -427,7 +430,7 @@
           </span>
           <i class="em em-wip" aria-hidden="true"><i></i></i>
         </button>
-        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab4" aria-controls="clubPanel4" aria-selected="false" tabindex="-1">
+        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab4" data-club="scout" aria-controls="clubPanel4" aria-selected="false" tabindex="-1">
           <span class="club-index">04</span>
           <span class="club-id">
             <span class="club-name">SCOUT Lab</span>
@@ -448,9 +451,9 @@
           <section class="club-works" aria-label="Entrepreneurship Club work and photos">
             <h4 class="club-works-title">Work &amp; photos</h4>
             <div class="club-works-grid">
-              <a class="club-work" href="../assets/images/clubs/eclub-1.jpg"><img src="../assets/images/clubs/eclub-1.jpg" alt="Entrepreneurship Club design work 1"><span class="club-work-cap">Design work</span></a>
-              <a class="club-work" href="../assets/images/clubs/eclub-2.jpg"><img src="../assets/images/clubs/eclub-2.jpg" alt="Entrepreneurship Club design work 2"><span class="club-work-cap">Design work</span></a>
-              <a class="club-work" href="../assets/images/clubs/eclub-3.jpg"><img src="../assets/images/clubs/eclub-3.jpg" alt="Entrepreneurship Club event photo"><span class="club-work-cap">With the team</span></a>
+              <figure class="club-work"><button class="club-zoom" type="button" aria-label="View larger: Entrepreneurship Club design work 1"><img src="../assets/images/clubs/eclub-1.jpg" alt="Entrepreneurship Club design work 1"></button><figcaption class="club-work-cap"><span class="club-kind">Photo</span>Design work</figcaption></figure>
+              <figure class="club-work"><button class="club-zoom" type="button" aria-label="View larger: Entrepreneurship Club design work 2"><img src="../assets/images/clubs/eclub-2.jpg" alt="Entrepreneurship Club design work 2"></button><figcaption class="club-work-cap"><span class="club-kind">Photo</span>Design work</figcaption></figure>
+              <figure class="club-work"><button class="club-zoom" type="button" aria-label="View larger: Entrepreneurship Club event photo"><img src="../assets/images/clubs/eclub-3.jpg" alt="Entrepreneurship Club event photo"></button><figcaption class="club-work-cap"><span class="club-kind">Photo</span>With the team</figcaption></figure>
             </div>
             <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
           </section>
@@ -461,13 +464,27 @@
             <span class="intern-tag">Member &middot; MUDLE team</span>
             <h3 class="club-panel-title">Oasis</h3>
           </header>
+          <figure class="club-logo">
+            <span class="club-logo-label">Our project</span>
+            <img src="../assets/images/mudle.png" alt="MUDLE">
+          </figure>
           <p class="club-text">As a member of Oasis, I experienced what it was like to work with a team to take an idea from concept to a finished project in just 8&ndash;10 weeks. Our team developed MUDLE, a web-based game, and worked together through the entire process, from brainstorming and planning to designing, developing, testing, and preparing our final pitch. The fast-paced environment pushed me to communicate clearly, manage my time, and stay flexible as ideas changed throughout the process. More than just learning how to build a project, Oasis taught me how important teamwork and communication are when everyone is working toward the same goal, and gave me a chance to experience the full process of turning an idea into something people can actually interact with.</p>
-          <a class="club-link" href="projects.html">See the MUDLE project <span aria-hidden="true">&#8599;</span></a>
+          <a class="club-link" href="projects.html#mudle">See the MUDLE project <span aria-hidden="true">&#8599;</span></a>
           <section class="club-works" aria-label="Oasis work and photos">
             <h4 class="club-works-title">Work &amp; photos</h4>
             <div class="club-works-grid">
-              <a class="club-work" href="projects.html"><img src="../assets/images/mudle.png" alt="MUDLE, the web game our Oasis team built"><span class="club-work-cap">MUDLE</span></a>
-              <a class="club-work" href="../assets/images/clubs/oasis-1.jpg"><img src="../assets/images/clubs/oasis-1.jpg" alt="Oasis team photo"><span class="club-work-cap">Demo day</span></a>
+              <figure class="club-work club-work--video" style="--r: 1.778">
+                <video controls preload="none" playsinline poster="../assets/images/clubs/mudle-presentation-poster.jpg" aria-label="MUDLE final presentation at Oasis Demo Day">
+                  <source src="../assets/videos/mudle-presentation.mp4" type="video/mp4">
+                </video>
+                <figcaption class="club-work-cap"><span class="club-kind club-kind--video">&#9654; Video &middot; 5:12</span>Our final presentation at Oasis Demo Day</figcaption>
+              </figure>
+              <figure class="club-work" style="--r: 1.5">
+                <button class="club-zoom" type="button" aria-label="View larger: the MUDLE team presenting on stage">
+                  <img src="../assets/images/clubs/mudle-team.jpg" alt="The five of us on the MUDLE team presenting on stage">
+                </button>
+                <figcaption class="club-work-cap"><span class="club-kind">Photo</span>The MUDLE team on stage</figcaption>
+              </figure>
             </div>
             <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
           </section>
@@ -483,7 +500,7 @@
           <section class="club-works" aria-label="Generate work and photos">
             <h4 class="club-works-title">Work &amp; photos</h4>
             <div class="club-works-grid">
-              <a class="club-work" href="../assets/images/clubs/generate-1.jpg"><img src="../assets/images/clubs/generate-1.jpg" alt="Generate project work"><span class="club-work-cap">Project work</span></a>
+              <figure class="club-work"><button class="club-zoom" type="button" aria-label="View larger: Generate project work"><img src="../assets/images/clubs/generate-1.jpg" alt="Generate project work"></button><figcaption class="club-work-cap"><span class="club-kind">Photo</span>Project work</figcaption></figure>
             </div>
             <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
           </section>
@@ -499,7 +516,7 @@
           <section class="club-works" aria-label="SCOUT Lab work and photos">
             <h4 class="club-works-title">Work &amp; photos</h4>
             <div class="club-works-grid">
-              <a class="club-work" href="../assets/images/clubs/scout-1.jpg"><img src="../assets/images/clubs/scout-1.jpg" alt="SCOUT Lab project work"><span class="club-work-cap">Project work</span></a>
+              <figure class="club-work"><button class="club-zoom" type="button" aria-label="View larger: SCOUT Lab project work"><img src="../assets/images/clubs/scout-1.jpg" alt="SCOUT Lab project work"></button><figcaption class="club-work-cap"><span class="club-kind">Photo</span>Project work</figcaption></figure>
             </div>
             <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
           </section>
@@ -507,6 +524,16 @@
 
       </div>
     </div>
+
+    <!-- Photo viewer for the club tiles. A native <dialog>, so focus,
+         Esc and the page behind are handled by the browser. -->
+    <dialog class="club-lightbox" id="clubLightbox" aria-label="Photo viewer">
+      <form method="dialog"><button class="club-lightbox-close" type="submit" aria-label="Close">&times;</button></form>
+      <figure>
+        <img id="clubLightboxImg" alt="">
+        <figcaption id="clubLightboxCap"></figcaption>
+      </figure>
+    </dialog>
   </section>
 
   <!-- ==================== CONTINUED ==================== -->
@@ -1026,13 +1053,63 @@
         const grid = works.querySelector('.club-works-grid');
         const update = () => works.classList.toggle('is-empty', !grid.querySelector('.club-work'));
         grid.querySelectorAll('.club-work img').forEach(img => {
-          const drop = () => { img.closest('.club-work').remove(); update(); };
-          if (img.complete && img.naturalWidth === 0) drop();
-          else img.addEventListener('error', drop, { once: true });
+          const tile = img.closest('.club-work');
+          const drop = () => { tile.remove(); update(); };
+          // Each tile's width follows its picture's real proportions, so
+          // a row lines up at one height without cropping anything.
+          const fit = () => tile.style.setProperty('--r', (img.naturalWidth / img.naturalHeight).toFixed(3));
+          if (img.complete) { img.naturalWidth ? fit() : drop(); }
+          else {
+            img.addEventListener('load', fit, { once: true });
+            img.addEventListener('error', drop, { once: true });
+          }
         });
         update();
       });
+
+      /* Photo viewer: a click opens the picture larger, on the page. */
+      const box = document.getElementById('clubLightbox');
+      const boxImg = document.getElementById('clubLightboxImg');
+      const boxCap = document.getElementById('clubLightboxCap');
+      root.parentElement.addEventListener('click', e => {
+        const zoom = e.target.closest('.club-zoom');
+        if (zoom) {
+          const img = zoom.querySelector('img');
+          const cap = zoom.closest('.club-work').querySelector('.club-work-cap');
+          boxImg.src = img.currentSrc || img.src;
+          boxImg.alt = img.alt;
+          boxCap.textContent = cap ? cap.lastChild.textContent : '';
+          box.showModal();
+        }
+      });
+      // A click on the dim backdrop (outside the picture) closes it too.
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+      /* Deep links from other pages: experience.html#oasis opens that
+         club and brings the section into view. */
+      function openFromHash() {
+        const slug = location.hash.slice(1);
+        const tab = tabs.find(t => t.dataset.club === slug);
+        if (!tab) return;
+        select(tab, false);
+        document.getElementById('sec-clubs').scrollIntoView({ block: 'start' });
+      }
+      window.addEventListener('hashchange', openFromHash);
+      if (location.hash) {
+        select(tabs.find(t => t.dataset.club === location.hash.slice(1)) || tabs[0], false);
+        // Wait for the photos above to take their space, then land.
+        window.addEventListener('load', openFromHash, { once: true });
+      }
     })();
+
+    /* Arriving on a section link (e.g. from the Projects page): the
+       galleries above only take their full height once their photos
+       load, which would leave the jump short. Land again after load. */
+    if (location.hash && document.getElementById(location.hash.slice(1))) {
+      window.addEventListener('load', () => {
+        document.getElementById(location.hash.slice(1)).scrollIntoView({ block: 'start' });
+      }, { once: true });
+    }
 
     /* ===== Chapter sketches =====
        The stand-in drawings idle by themselves in CSS. This only

@@ -1,0 +1,272 @@
+/* ============================================================
+   INTERNSHIP PROJECT PAGES — pages/stepfun.html, pages/ubtech.html
+   Placeholders while each case study is written. One screen,
+   centred, saying plainly what it is and what will go here.
+
+   The same layout as the Z&Y placeholder, in the site's own pink
+   and blue. Text uses the deepened versions of both so it stays
+   readable; the light ones are only used for fills and lines.
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #2B4A6F;
+    --ink-soft: #435C79;
+    --pink: #FF99BE;              /* fills, lines */
+    --blue: #96CBFC;              /* fills, lines */
+    --pink-text: #A3285F;         /* the same pink, readable as text */
+    --blue-text: #2A5A88;
+    --paper: #FAF6F3;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(900px 500px at 20% -10%, rgba(255, 153, 190, 0.18), transparent 70%),
+        radial-gradient(900px 500px at 85% -10%, rgba(150, 203, 252, 0.2), transparent 70%),
+        var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Back button (same as the case-study pages) ===== */
+.back-button {
+    position: fixed;
+    top: 26px;
+    left: 26px;
+    z-index: 200;
+}
+
+.back-button a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(42, 42, 42, 0.1);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.back-button a:hover {
+    background: var(--pink);
+    color: #2a2a2a;
+    transform: translateX(-4px);
+    box-shadow: 0 6px 22px rgba(255, 153, 190, 0.4);
+}
+
+.back-button a:focus-visible,
+.uc-foot a:focus-visible,
+.uc-back:focus-visible {
+    outline: 2px solid var(--blue-text);
+    outline-offset: 3px;
+}
+
+/* ===== Layout ===== */
+.uc-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 132px 32px 96px;
+    text-align: center;
+}
+
+/* ===== The sign: the company name, on the card's gradient ===== */
+.uc-sign {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 22px 34px;
+    margin-bottom: 38px;
+    border: 1.5px solid rgba(78, 139, 196, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(78, 139, 196, 0.12);
+}
+
+.uc-mark {
+    font-size: 2.1rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    color: var(--blue-text);
+    line-height: 1;
+}
+
+.uc-rule {
+    width: 54px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+}
+
+.uc-sub {
+    font-size: 0.66rem;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+/* ===== Headings ===== */
+.uc-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: var(--pink-text);
+    margin-bottom: 16px;
+}
+
+.uc-title {
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+}
+
+.uc-title em {
+    font-style: italic;
+    color: var(--pink-text);
+}
+
+/* ===== Progress bar =====
+   Decorative: it says "being worked on", not "42% complete". */
+.uc-bar {
+    width: 210px;
+    height: 5px;
+    margin: 0 auto 32px;
+    border-radius: 4px;
+    background: rgba(150, 203, 252, 0.3);
+    overflow: hidden;
+}
+
+.uc-bar-fill {
+    display: block;
+    width: 38%;
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+    animation: ucSlide 2.6s ease-in-out infinite;
+}
+
+@keyframes ucSlide {
+    0%, 100% { transform: translateX(-18%); }
+    50%      { transform: translateX(150%); }
+}
+
+.uc-lede {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    margin: 0 auto 60px;
+}
+
+/* ===== What's coming ===== */
+.uc-plan {
+    text-align: left;
+    padding: 36px 40px 32px;
+    border: 1px solid rgba(255, 153, 190, 0.3);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.uc-plan-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--pink-text);
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.uc-list {
+    list-style: none;
+    display: grid;
+    gap: 22px;
+}
+
+.uc-list li {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.uc-step {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    color: var(--pink-text);
+    border: 1px solid rgba(255, 153, 190, 0.6);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.uc-list h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.uc-list p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+}
+
+/* ===== Foot ===== */
+.uc-foot {
+    margin-top: 44px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+}
+
+.uc-foot a {
+    color: var(--pink-text);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(163, 40, 95, 0.35);
+    padding-bottom: 1px;
+    transition: border-color 0.3s ease;
+}
+
+.uc-foot a:hover { border-color: var(--pink-text); }
+
+.uc-back {
+    display: inline-block;
+    margin-top: 40px;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.uc-back:hover {
+    color: var(--pink-text);
+    transform: translateX(-4px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .uc-wrap { padding: 108px 22px 72px; }
+    .uc-plan { padding: 28px 24px 26px; }
+    .back-button { top: 18px; left: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uc-bar-fill { animation: none; width: 42%; }
+}

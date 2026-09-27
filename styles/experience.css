@@ -1638,9 +1638,11 @@ body {
   margin-bottom: 14px;
 }
 
-/* Every piece keeps its own proportions: the tiles share a height
-   cap, not a shape, so a wide banner and a tall poster sit side by
-   side at different widths and nothing is ever cropped. */
+/* A justified mosaic. Each tile grows in proportion to its picture's
+   aspect ratio (--r, measured by the script, or set inline for video),
+   so every tile in a row lands at the same height while each picture
+   keeps its own shape — nothing is cropped. Rows aim for ~160px tall (before they stretch to fill)
+   and wrap when they run out of room. */
 .club-works-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1649,43 +1651,184 @@ body {
 }
 
 .club-work {
-  display: block;
-  flex: 0 1 auto;
-  max-width: 100%;
-  text-decoration: none;
+  margin: 0;
+  flex: var(--r, 1.5) 1 calc(var(--r, 1.5) * 160px);
+  min-width: 0;
   color: #2a2a2a;
-  border-radius: 12px;
-  outline: none;
 }
 
-.club-work img {
+.club-zoom {
   display: block;
-  width: auto;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 14px;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.club-work img,
+.club-work video {
+  display: block;
+  width: 100%;
   height: auto;
-  max-width: 100%;
-  max-height: 190px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 5px solid #fff;
-  box-shadow: 0 10px 26px rgba(225, 118, 195, 0.18);
+  box-shadow: 0 12px 30px rgba(225, 118, 195, 0.2);
   background: rgba(194, 225, 252, 0.4);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.club-work:hover img,
-.club-work:focus-visible img {
+.club-zoom:hover img,
+.club-zoom:focus-visible img {
   transform: translateY(-3px);
-  box-shadow: 0 16px 34px rgba(225, 118, 195, 0.26);
+  box-shadow: 0 18px 38px rgba(225, 118, 195, 0.28);
 }
 
-.club-work:focus-visible img { outline: 2px solid #8E2878; outline-offset: 2px; }
+.club-zoom:focus-visible { outline: 2px solid #8E2878; outline-offset: 3px; }
+
+/* The "tap to enlarge" hint, only while you're on the picture. */
+.club-zoom::after {
+  content: '\2922';
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: #8E2878;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.club-zoom:hover::after,
+.club-zoom:focus-visible::after { opacity: 1; transform: translateY(0); }
 
 .club-work-cap {
-  display: block;
-  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
   font-size: 13px;
-  line-height: 1.35;
+  line-height: 1.4;
   color: #3d3d3d;
 }
+
+/* What kind of piece it is, as a small chip — the same pink-to-blue
+   pill language as the badges on the Projects page. */
+.club-kind {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8E2878;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(225, 118, 195, 0.35);
+}
+
+.club-kind--video {
+  color: #2a2a2a;
+  border-color: transparent;
+  background: linear-gradient(135deg, #FF99BE, #96CBFC);
+}
+
+/* The project's logo, above the write-up. */
+.club-logo {
+  margin: 0 0 20px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(225, 118, 195, 0.22);
+}
+
+.club-logo-label {
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #8E2878;
+}
+
+.club-logo img {
+  display: block;
+  height: 52px;
+  width: auto;                   /* its own proportions */
+}
+
+/* ---- photo viewer ---- */
+/* Viewport units are divided by --site-zoom, as everywhere else on the
+   site, or the baked-in 120% zoom pushes the picture off screen. */
+.club-lightbox {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  max-width: min(calc(92vw / var(--site-zoom, 1)), 1200px);
+  max-height: calc(92vh / var(--site-zoom, 1));
+  background: transparent;
+  overflow: visible;
+}
+
+.club-lightbox::backdrop {
+  background: rgba(42, 30, 50, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.club-lightbox[open] { animation: clubIn 0.3s ease; }
+
+.club-lightbox figure { margin: 0; }
+
+.club-lightbox img {
+  display: block;
+  max-width: min(calc(92vw / var(--site-zoom, 1)), 1200px);
+  max-height: calc(80vh / var(--site-zoom, 1) - 40px);
+  width: auto;
+  height: auto;                  /* whole picture, never cropped */
+  border-radius: 14px;
+  border: 6px solid #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.club-lightbox figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+  color: #fff;
+}
+
+.club-lightbox-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 24px;
+  line-height: 1;
+  color: #8E2878;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.club-lightbox-close:hover { background: #FF99BE; color: #2a2a2a; }
+.club-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* Nothing added yet: a quiet dashed slot instead of an empty gap. */
 .club-works-empty {
@@ -1722,7 +1865,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .club-panel { animation: none; }
-  .club-tab, .club-work img { transition: none; }
+  .club-tab, .club-work img, .club-zoom::after { transition: none; }
+  .club-lightbox[open] { animation: none; }
 }
 
 .club-bar {
