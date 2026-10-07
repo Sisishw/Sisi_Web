@@ -530,27 +530,43 @@
         setTimeout(cyclePhrases, 3000);
 
         // ===== Course project data =====
+        // Newest first. An entry with `wip: true` is still being built:
+        // its tab says "In progress" and its button reads Under Construction.
         const projects = [
+            {
+                num: '01', year: 'Fall 2026', wip: true,
+                title: 'Principles of Human-Computer Interaction',
+                desc: 'My class project for CS 2484, Principles of Human-Computer Interaction. I\'m still building it — the full write-up goes up as the work takes shape.',
+                tags: ['CS 2484', 'Human-Computer Interaction', 'In Progress'],
+                link: { href: 'hci.html', label: 'Under Construction', icon: '&#9888;' }
+            },
+            {
+                num: '02', year: 'Fall 2026', wip: true,
+                title: 'Design Process + Practice',
+                desc: 'My class project for ARTG 1270, Design Process + Practice. Still under construction — the full write-up goes up as the work takes shape.',
+                tags: ['ARTG 1270', 'Design Process', 'In Progress'],
+                link: { href: 'design-process.html', label: 'Under Construction', icon: '&#9888;' }
+            },
         {
-                num: '01', year: 'Fall 2025', title: 'Typographic System',
+                num: '03', year: 'Fall 2025', title: 'Typographic System',
                 desc: 'Explored grid-based typographic layouts and hierarchies through systematic design — understanding how type guides attention, creates rhythm, and communicates mood.',
                 tags: ['Typography', 'Grid Systems', 'Visual Hierarchy'],
                 link: { href: 'type.html', label: 'View Project' }
             },
             {
-                num: '02', year: 'Fall 2025', title: 'Prototyping with Code',
+                num: '04', year: 'Fall 2025', title: 'Prototyping with Code',
                 desc: 'Bridging design and development through hands-on coding prototypes and interactive experiments. Using the browser itself as a design tool.',
                 tags: ['HTML/CSS', 'JavaScript', 'Interaction Design'],
                 link: { href: 'prototype.html', label: 'View Project' }
             },
             {
-                num: '03', year: 'Fall 2025', title: 'Designing Interactive Experiences',
+                num: '05', year: 'Fall 2025', title: 'Designing Interactive Experiences',
                 desc: 'A deep dive into crafting engaging digital experiences from concept to code — exploring what makes a digital moment feel alive and worth returning to.',
                 tags: ['UX Design', 'Prototyping', 'User Research'],
                 link: { href: '1250page.html', label: 'View Project' }
             },
             {
-                num: '04', year: 'Spring 2024', title: 'Lyric Video',
+                num: '06', year: 'Spring 2024', title: 'Lyric Video',
                 desc: 'Created a lyric video focused on conveying emotional depth through visual storytelling. My first experience with Adobe After Effects — learning motion design from scratch.',
                 tags: ['After Effects', 'Motion Design', 'Storytelling'],
                 link: { href: 'https://youtu.be/UfnGzoyE9AU', label: 'Watch on YouTube', external: true }
@@ -567,7 +583,7 @@
                 <span class="tab-num">${p.num}</span>
                 <div class="tab-info">
                     <span class="tab-title">${p.title}</span>
-                    <span class="tab-year">${p.year}</span>
+                    <span class="tab-year">${p.year}${p.wip ? ' &middot; In progress' : ''}</span>
                 </div>
                 <span class="tab-arr">&#8594;</span>
             `;
@@ -584,7 +600,7 @@
             let actionHTML = '';
             if (p.link) {
                 const target = p.link.external ? ' target="_blank" rel="noopener"' : '';
-                const arrow = p.link.external ? '&#8599;' : '&#8594;';
+                const arrow = p.link.icon || (p.link.external ? '&#8599;' : '&#8594;');
                 actionHTML = `<a href="${p.link.href}"${target} class="panel-open-btn">${p.link.label} <span>${arrow}</span></a>`;
             }
 

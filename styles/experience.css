@@ -1743,16 +1743,48 @@ body {
   background: linear-gradient(135deg, #FF99BE, #96CBFC);
 }
 
-/* The project's logo, above the write-up. */
+/* The project's logo, above the write-up — a link to the live game.
+   It lifts and its arrow nudges on hover, like the site's other links. */
 .club-logo {
   margin: 0 0 20px;
   display: inline-flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px 18px 16px;
+  padding: 14px 18px 14px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(225, 118, 195, 0.22);
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.club-logo:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225, 118, 195, 0.55);
+  box-shadow: 0 14px 30px rgba(225, 118, 195, 0.2);
+}
+
+.club-logo:focus-visible { outline: 2px solid #8E2878; outline-offset: 3px; }
+
+.club-logo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #8E2878;
+}
+
+.club-logo-arrow {
+  display: inline-block;
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.club-logo:hover .club-logo-arrow { transform: translate(2px, -2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .club-logo, .club-logo-arrow { transition: none; }
 }
 
 .club-logo-label {
