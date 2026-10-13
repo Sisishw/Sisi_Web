@@ -97,10 +97,10 @@
 
   <!-- ==========================================================
        VIEWER
-       One picture at a time, with its note beside it. There is no
-       intermediate "spread" step: clicking a photo opens that photo,
-       and the arrows step through the rest of its set.
-       Clicking the water behind it closes.
+       A small gallery: one picture large, with its note beside it and
+       the rest of its set as thumbnails underneath. Arrows, the arrow
+       keys or a thumbnail move between them. Clicking the water
+       behind it closes.
        ========================================================== -->
   <div class="pg-lb" id="pgLb" role="dialog" aria-modal="true" aria-labelledby="pgLbTitle">
     <div class="pg-lb-veil" id="pgLbVeil"></div>
@@ -111,10 +111,18 @@
 
       <div class="pg-view">
 
-        <div class="pg-stage">
-          <img class="pg-stage-img" id="pgFocusImg" alt="" draggable="false">
-          <button class="pg-arrow is-prev" id="pgPrev" type="button" aria-label="Previous">&#8592;</button>
-          <button class="pg-arrow is-next" id="pgNext" type="button" aria-label="Next">&#8594;</button>
+        <!-- Gallery: the picture, with every photo in the set as a strip
+             of thumbnails underneath to jump between. -->
+        <div class="pg-gallery">
+          <div class="pg-stage">
+            <!-- The next and previous prints, peeking out from behind. -->
+            <img class="pg-peek is-next" id="pgPeekNext" alt="" draggable="false" hidden>
+            <img class="pg-peek is-prev" id="pgPeekPrev" alt="" draggable="false" hidden>
+            <img class="pg-stage-img" id="pgFocusImg" alt="" draggable="false">
+            <button class="pg-arrow is-prev" id="pgPrev" type="button" aria-label="Previous">&#8592;</button>
+            <button class="pg-arrow is-next" id="pgNext" type="button" aria-label="Next">&#8594;</button>
+          </div>
+          <div class="pg-thumbs" id="pgThumbs" aria-label="Photos in this set"></div>
         </div>
 
         <!-- The brief, kept alongside the picture rather than above it. -->

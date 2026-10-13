@@ -49,28 +49,29 @@
   var ITEMS = [
     /* ===== SURFACE — the loud, outdoor, competitive ones ===== */
     {
-      title: 'Tennis', tag: 'Varsity · 4 years',
+      title: 'Tennis', tag: 'Varsity',
       x: 168, y: 232, w: 250, h: 195, rot: -0.8,
       note: 'Picked it up my first week of high school and finished as a varsity player. We took the championship — the first one in fourteen years.',
-      images: ['tennis.jpg']
+      images: ['tennis.jpg', 'pond/tennis-2.webp', 'pond/tennis-3.webp', 'pond/tennis-4.webp']
     },
     {
-      title: 'Volleyball', tag: 'Self-taught',
+      title: 'Volleyball', tag: 'Varsity',
       x: 636, y: 151, w: 225, h: 250, rot: 3.5,
       note: 'Taught myself the basics in 9th grade out of pure stubbornness, made varsity, finished second at a major tournament. Still playing intramural.',
-      images: ['volleyball.jpg']
+      images: ['volleyball.jpg', 'pond/volleyball-2.webp']
     },
     {
-      title: 'Track & Field', tag: 'Throw · Top 5',
+      title: 'Track & Field', tag: 'Varsity',
       x: 1085, y: 268, w: 245, h: 200, rot: 3.7,
       note: 'The sport where I found out I had a natural talent. No formal training, first place two years running, then top five throughout the circuit.',
-      images: ['tandf.jpeg']
+      images: ['tandf.jpeg', 'pond/track-2.webp']
     },
     {
-      title: 'Art & Drawing', tag: 'Exhibited · Awarded',
+      title: 'Art & Drawing', tag: 'Self-learned',
       x: 1567, y: 207, w: 255, h: 215, rot: -2.2,
       note: 'On the school art team through high school, with work exhibited internationally and a few pieces that picked up awards. Still the fastest way I have of saying something.',
-      images: ['drawing2.jpg']
+      images: ['drawing2.jpg', 'pond/drawing-a.webp', 'pond/drawing-b.webp', 'pond/drawing-c.webp',
+               'pond/drawing-d.webp', 'pond/drawing-e.webp', 'pond/drawing-f.webp']
     },
     {
       kind: 'note',
@@ -95,7 +96,7 @@
       title: 'Piano', tag: 'Since age five',
       x: 1331, y: 723, w: 240, h: 225, rot: 1.2,
       note: 'Five years old, then a long break, then self-teaching hard classical pieces to audition for the school music team. Two years of auditions before I got the spot.',
-      images: ['piano.jpg']
+      images: ['piano.jpg', 'pond/piano-2.webp']
     },
     {
       title: 'Crochet', tag: 'Quiet hours',
@@ -812,6 +813,9 @@
   var stageMeta = document.getElementById('pgFocusMeta');
   var prevBtn = document.getElementById('pgPrev');
   var nextBtn = document.getElementById('pgNext');
+  var thumbsEl = document.getElementById('pgThumbs');
+  var peekNext = document.getElementById('pgPeekNext');
+  var peekPrev = document.getElementById('pgPeekPrev');
 
   var lbOpen = false, lbItem = null, lbIndex = 0;
 
@@ -837,18 +841,79 @@
     nextBtn.hidden = !many;
     stageMeta.hidden = !many;
 
+    /* The rest of the set as thumbnails. Each keeps its own shape (one
+       height, its own width), so they read as the photos themselves. */
+    thumbsEl.innerHTML = '';
+    thumbsEl.hidden = !many;
+    if (many) {
+      item.images.forEach(function (src, k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pg-thumb';
+        /* Tossed into a loose pile rather than lined up. */
+        b.style.setProperty('--r', ((rand(k + 3) - 0.5) * 16).toFixed(1) + 'deg');
+        b.style.setProperty('--y', ((rand(k + 11) - 0.5) * 12).toFixed(1) + 'px');
+        b.setAttribute('aria-label', 'Photo ' + (k + 1) + ' of ' + item.images.length);
+        var im = document.createElement('img');
+        im.src = resolveSrc(src);
+        im.alt = '';
+        im.draggable = false;
+        b.appendChild(im);
+        b.addEventListener('click', function () { show(k, k > lbIndex ? 1 : -1); });
+        thumbsEl.appendChild(b);
+      });
+    }
+
+    /* The veil and the text are picked from the same water colour —
+       the water at the centre of the view — so the words always have
+       the right contrast against what's actually behind them, at any
+       depth or zoom. */
+    lbVeil.style.background = rgb(waterAt(fishDepth));
+    var lbT = inkAtDepth(fishDepth);
+    setInk(lb, lbT, cardAtDepth(fishDepth));
+    /* The note and tag are read as paragraphs here, not glanced at on
+       the water, so they get a firmer ink (about 4.7:1 or better). */
+    lb.style.setProperty('--pg-ink-soft', rgba(mix(INK_LIGHT, INK_DARK, lbT), 0.86));
+
     lb.classList.add('is-open');
-    show(0);
+    show(0, 0);
     lbClose.focus();
   }
 
-  function show(i) {
+  /* dir: 1 = moving forward (the print comes in from the right),
+     -1 = back (from the left), 0 = just opened (dropped onto the pile). */
+  function show(i, dir) {
     var n = lbItem.images.length;
     lbIndex = (i + n) % n;                 // arrows wrap around
     stageImg.src = resolveSrc(lbItem.images[lbIndex]);
+
+    /* Each print lands at its own slight angle, like a real pile. */
+    stageImg.style.setProperty('--tilt', ((rand(lbIndex + 5) - 0.5) * 5).toFixed(1) + 'deg');
+    stageImg.classList.remove('from-next', 'from-prev', 'from-drop');
+    stageImg.classList.add(dir > 0 ? 'from-next' : dir < 0 ? 'from-prev' : 'from-drop');
+
+    /* The neighbours peek out from behind; click one to pull it out. */
+    function peek(el, k, on) {
+      el.hidden = !on;
+      if (on) el.src = resolveSrc(lbItem.images[(k + n) % n]);
+      else el.removeAttribute('src');
+    }
+    peek(peekNext, lbIndex + 1, n > 1);
+    peek(peekPrev, lbIndex - 1, n > 2);
     stageImg.alt = lbItem.title + (n > 1 ? ' — ' + (lbIndex + 1) : '');
     stageMeta.textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' +
                             String(n).padStart(2, '0');
+
+    [].forEach.call(thumbsEl.children, function (t, k) {
+      var on = k === lbIndex;
+      t.classList.toggle('is-active', on);
+      if (on) {
+        t.setAttribute('aria-current', 'true');
+        t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      } else {
+        t.removeAttribute('aria-current');
+      }
+    });
 
     /* Restart the entry animation on every change. */
     stageImg.style.animation = 'none';
@@ -861,12 +926,17 @@
     lbItem = null;
     lb.classList.remove('is-open');
     stageImg.removeAttribute('src');
+    thumbsEl.innerHTML = '';
+    peekNext.removeAttribute('src');
+    peekPrev.removeAttribute('src');
   }
 
   lbVeil.addEventListener('click', closeViewer);
   lbClose.addEventListener('click', closeViewer);
-  prevBtn.addEventListener('click', function () { show(lbIndex - 1); });
-  nextBtn.addEventListener('click', function () { show(lbIndex + 1); });
+  prevBtn.addEventListener('click', function () { show(lbIndex - 1, -1); });
+  nextBtn.addEventListener('click', function () { show(lbIndex + 1, 1); });
+  peekNext.addEventListener('click', function () { show(lbIndex + 1, 1); });
+  peekPrev.addEventListener('click', function () { show(lbIndex - 1, -1); });
 
   /* Clicking the padding around the picture is still "clicking elsewhere". */
   document.getElementById('pgLbBody').addEventListener('click', function (e) {
@@ -877,8 +947,8 @@
     if (!lbOpen) return;
     if (e.key === 'Escape') closeViewer();
     else if (lbItem.images.length > 1) {
-      if (e.key === 'ArrowRight') show(lbIndex + 1);
-      if (e.key === 'ArrowLeft')  show(lbIndex - 1);
+      if (e.key === 'ArrowRight') show(lbIndex + 1, 1);
+      if (e.key === 'ArrowLeft')  show(lbIndex - 1, -1);
     }
   });
 
