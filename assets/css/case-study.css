@@ -544,9 +544,11 @@ body {
     pointer-events: auto;
 }
 
+/* Viewport units divided by --site-zoom, as elsewhere on the site, or
+   the baked-in 120% zoom pushes tall pictures off screen. */
 .lightbox img {
-    max-width: 90vw;
-    max-height: 90vh;
+    max-width: calc(90vw / var(--site-zoom, 1));
+    max-height: calc(90vh / var(--site-zoom, 1));
     border-radius: 6px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
