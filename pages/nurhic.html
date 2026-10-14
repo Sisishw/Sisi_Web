@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NURHIC Website | Sisi Wang</title>
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <!-- Only for the type specimens in the design-system section. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@400;700&display=swap">
+    <link rel="stylesheet" href="../assets/css/case-study.css">
+    <link rel="stylesheet" href="../styles/nurhic.css">
+    <link rel="stylesheet" href="../assets/css/site-controls.css">
+</head>
+
+<body>
+
+    <!-- Back Button: returns to this project's card, not the top -->
+    <div class="back-button">
+        <a href="projects.html#nurhic">&larr; Back to Projects</a>
+    </div>
+
+    <!-- Hero -->
+    <header class="case-hero">
+        <p class="case-kicker">Case Study &middot; Team Project</p>
+        <h1 class="case-title">NURHIC <em>Website</em></h1>
+        <p class="case-subtitle">An online archive for the Northeastern Rural Health Interdisciplinary Collaborative &mdash; built with the Northeastern University Library's CERES Exhibit Toolkit, and designed so a scholarly body of work reads as a story.</p>
+
+        <div class="case-meta">
+            <div class="meta-item">
+                <span class="meta-label">Role</span>
+                <span class="meta-value">Web Design &middot; Storytelling</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Partner</span>
+                <span class="meta-value">Northeastern University Library</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Platform</span>
+                <span class="meta-value">CERES Exhibit Toolkit</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Focus</span>
+                <span class="meta-value">Hierarchy &middot; IA &middot; UX</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Jump Nav -->
+    <nav class="case-jumpnav" aria-label="Section navigation">
+        <a href="#system">Design System</a>
+        <a href="#structure">Site Structure</a>
+        <a href="#brainstorm">Brainstorm</a>
+        <a href="#home">Home</a>
+        <a href="#featured">Featured Projects</a>
+        <a href="#browse">Browse</a>
+        <a href="#about">About</a>
+        <a href="#conclusion">Conclusion</a>
+    </nav>
+
+    <!-- Overview -->
+    <section class="case-overview">
+        <h2>Overview</h2>
+        <p>NURHIC &mdash; the Northeastern Rural Health Interdisciplinary Collaborative &mdash; is a group of scholars at Northeastern working on rural health across disciplines. Together with the Northeastern University Library, we used the Library's CERES Exhibit Toolkit to build an archive of the collaborative's work.</p>
+
+        <div class="nh-brief">
+            <div class="nh-brief-card">
+                <span class="nh-brief-label">The challenge</span>
+                <p>A collaborative's archive holds a lot: projects, stories, maps, timelines, people. Shown all at once, it's a wall of information. The work was deciding what a visitor should meet first, and what can wait.</p>
+            </div>
+            <div class="nh-brief-card">
+                <span class="nh-brief-label">My part</span>
+                <p>I was part of the team building the website and shaping its storytelling &mdash; thinking through the hierarchy of the information, so the site is readable, and works from the visitor's side.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="case-sections">
+
+        <!-- 01 Design system -->
+        <section class="case-section" id="system">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2>Design System</h2>
+            </div>
+            <p class="section-intro">A small, calm system that sits inside the Library's toolkit: a scholarly serif for headings, a plain sans for reading, and a palette where every colour has one job.</p>
+
+            <div class="nh-system">
+                <ul class="nh-swatches" aria-label="Colour palette">
+                    <li style="--c:#2F5D50"><span class="nh-chip"></span><b>#2F5D50</b><span>Forest &middot; Library identity bars</span></li>
+                    <li style="--c:#1F3A5F"><span class="nh-chip"></span><b>#1F3A5F</b><span>Navy &middot; headings, links, buttons</span></li>
+                    <li style="--c:#A7B8A3"><span class="nh-chip"></span><b>#A7B8A3</b><span>Sage &middot; soft supporting tone</span></li>
+                    <li style="--c:#6B7280"><span class="nh-chip"></span><b>#6B7280</b><span>Slate &middot; secondary text</span></li>
+                    <li style="--c:#F8F6F2"><span class="nh-chip"></span><b>#F8F6F2</b><span>Paper &middot; page background</span></li>
+                    <li style="--c:#C96E4B"><span class="nh-chip"></span><b>#C96E4B</b><span>Terracotta &middot; "you are here" &amp; key actions</span></li>
+                </ul>
+
+                <div class="nh-type">
+                    <div class="nh-type-row">
+                        <span class="nh-type-label">Headings &middot; Merriweather</span>
+                        <p class="nh-serif">Rural Health Interdisciplinary Collaborative</p>
+                    </div>
+                    <div class="nh-type-row">
+                        <span class="nh-type-label">Body &middot; Inter</span>
+                        <p class="nh-sans">A community at Northeastern &mdash; description about the story, direct to the detail page.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>Merriweather gives the archive the voice of a library; Inter keeps long descriptions easy to read. Terracotta is used sparingly &mdash; for the page you're on and the action to take next &mdash; so it always means something when it appears.</p>
+            </div>
+        </section>
+
+        <!-- 02 Site structure: the hierarchy, clickable -->
+        <section class="case-section" id="structure">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2>Site Structure</h2>
+            </div>
+            <p class="section-intro">Three doors off the Home page, each with a clear job: <strong>Featured Projects</strong> tell the stories, <strong>Browse</strong> holds the full collection, and <strong>About</strong> covers who the collaborative is. Click any page to jump to its design.</p>
+
+            <div class="nh-tree" role="list" aria-label="Site map">
+                <a class="nh-node nh-node--root" href="#home" role="listitem">Home <small>Story map &middot; Featured &middot; Shortcuts</small></a>
+                <div class="nh-branches">
+                    <div class="nh-branch">
+                        <a class="nh-node" href="#featured" role="listitem">Featured Projects <small>The stories</small></a>
+                        <div class="nh-leaves">
+                            <a class="nh-leaf" href="#featured">Knox Clinic</a>
+                            <a class="nh-leaf" href="#featured">Rural Health Innovation</a>
+                            <a class="nh-leaf" href="#featured">Community Needs Assessment</a>
+                        </div>
+                    </div>
+                    <div class="nh-branch">
+                        <a class="nh-node" href="#browse" role="listitem">Browse <small>The whole collection</small></a>
+                        <div class="nh-leaves">
+                            <a class="nh-leaf" href="#browse">Filter by category</a>
+                        </div>
+                    </div>
+                    <div class="nh-branch">
+                        <a class="nh-node" href="#about" role="listitem">About <small>The people</small></a>
+                        <div class="nh-leaves">
+                            <a class="nh-leaf" href="#about">History</a>
+                            <a class="nh-leaf" href="#about">Credits &amp; People</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>Every page is at most two clicks from Home, and the navigation is the same everywhere, with dropdowns for the sub-pages &mdash; so a visitor always knows where they are and how to get back.</p>
+            </div>
+        </section>
+
+        <!-- 03 Brainstorm -->
+        <section class="case-section" id="brainstorm">
+            <div class="section-head">
+                <span class="section-num">03</span>
+                <h2>Brainstorm &amp; Flow</h2>
+            </div>
+            <p class="section-intro">Before the wireframes, we mapped the main idea and the existing materials onto rough page layouts, and traced how a visitor would move from the story map into each project.</p>
+            <div class="media-stage nh-board nh-board--tinted">
+                <span class="frame-body"><img src="../assets/images/NURHIC/brainstorm.webp" width="3600" height="1663" alt="Brainstorm board mapping the project brief and existing materials onto early page layouts, with arrows showing the flow between pages" loading="lazy"></span>
+            </div>
+            <p class="frame-hint">Click to enlarge &middot; <a class="nh-full" href="../assets/images/NURHIC/brainstorm.webp" target="_blank" rel="noopener">open full size &#8599;</a></p>
+        </section>
+
+        <!-- 04 Home, with a guided tour of its hierarchy -->
+        <section class="case-section" id="home">
+            <div class="section-head">
+                <span class="section-num">04</span>
+                <h2>Home Page</h2>
+            </div>
+            <p class="section-intro">The Home page is ordered by what a visitor needs, top to bottom. Hover a step to see where it sits on the page.</p>
+
+            <div class="nh-tour" data-tour>
+                <div class="nh-tour-frame nh-page">
+                    <span class="nh-page-label">Page &middot; Home</span>
+                    <span class="frame-body nh-tour-body">
+                        <img src="../assets/images/NURHIC/home.webp" width="1440" height="2909" alt="NURHIC Home page wireframe: header and navigation, a story map, featured projects, shortcuts to the collection and about pages, and the credit footer" loading="lazy">
+                        <!-- Highlights, positioned in % of the wireframe -->
+                        <span class="nh-zone" data-step="1" style="--t:0.4%; --h:12.4%"><b>1</b></span>
+                        <span class="nh-zone" data-step="2" style="--t:13.1%; --h:25.4%"><b>2</b></span>
+                        <span class="nh-zone" data-step="3" style="--t:39.4%; --h:38.6%"><b>3</b></span>
+                        <span class="nh-zone" data-step="4" style="--t:79%; --h:9.2%"><b>4</b></span>
+                        <span class="nh-zone" data-step="5" style="--t:88.6%; --h:11%"><b>5</b></span>
+                    </span>
+                </div>
+
+                <ol class="nh-steps">
+                    <li class="nh-step" data-step="1" tabindex="0">
+                        <span class="nh-step-num">1</span>
+                        <div><h3>Who this is</h3><p>The Library bar and the collaborative's name come first, so visitors know whose archive they're in. The navigation sits right beside it.</p></div>
+                    </li>
+                    <li class="nh-step" data-step="2" tabindex="0">
+                        <span class="nh-step-num">2</span>
+                        <div><h3>The hook: "What have we done?"</h3><p>A question, answered with a story map. It shows the reach of the work at a glance before asking anyone to read.</p></div>
+                    </li>
+                    <li class="nh-step" data-step="3" tabindex="0">
+                        <span class="nh-step-num">3</span>
+                        <div><h3>The stories</h3><p>Featured projects alternate image and text left and right, so the eye zig-zags down the page and each project gets its own moment, with one button to go deeper.</p></div>
+                    </li>
+                    <li class="nh-step" data-step="4" tabindex="0">
+                        <span class="nh-step-num">4</span>
+                        <div><h3>Where to next</h3><p>Two shortcuts close the page: the full collection, and who the collaborative is &mdash; for visitors who want more than the highlights.</p></div>
+                    </li>
+                    <li class="nh-step" data-step="5" tabindex="0">
+                        <span class="nh-step-num">5</span>
+                        <div><h3>Credit</h3><p>The footer credits the CERES Exhibit Toolkit and the Library's Digital Scholar Group on every page.</p></div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>The order is the hierarchy: identity, then the most visual summary of the work, then the stories, then the paths deeper in. Each block asks a little more of the visitor than the one before.</p>
+            </div>
+        </section>
+
+        <!-- 05 Featured projects -->
+        <section class="case-section" id="featured">
+            <div class="section-head">
+                <span class="section-num">05</span>
+                <h2>Featured Projects</h2>
+            </div>
+            <p class="section-intro">One overview page, then a page for each project. Each project uses the storytelling tool that fits its material: a story map, a timeline, or a set of products.</p>
+            <div class="nh-pages nh-pages--2">
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page 01 &middot; Overview</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/featured-overview.webp" width="1440" height="2422" alt="Featured Projects overview wireframe: an image carousel, a short intro, and a card for each project" loading="lazy"></span></div>
+                    <figcaption class="nh-page-note"><b>Overview</b>An image carousel, a short intro, and a card for each project.</figcaption>
+                </figure>
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page 02 &middot; Knox Clinic</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/knox-clinic.webp" width="1440" height="2802" alt="Knox Clinic wireframe: a story map and a timeline, then more description and credits" loading="lazy"></span></div>
+                    <figcaption class="nh-page-note"><b>Knox Clinic</b>A story map and a timeline, then more description and credits.</figcaption>
+                </figure>
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page 03 &middot; Rural Health Innovation</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/rural-health-innovation.webp" width="1440" height="1949" alt="Rural Health Innovation wireframe, told along a timeline" loading="lazy"></span></div>
+                    <figcaption class="nh-page-note"><b>Rural Health Innovation</b>Told along a timeline.</figcaption>
+                </figure>
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page 04 &middot; Community Needs Assessment</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/community-needs.webp" width="1440" height="2193" alt="Community Needs Assessment wireframe: its products, alternating picture and text" loading="lazy"></span></div>
+                    <figcaption class="nh-page-note"><b>Community Needs Assessment</b>Its products, alternating picture and text.</figcaption>
+                </figure>
+            </div>
+            <p class="frame-hint">Scroll inside a page &middot; click to enlarge</p>
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>The project pages share one skeleton &mdash; title, the main storytelling piece, more description, credits &mdash; so after the first one, visitors already know how to read the rest. The dropdown highlights the project you're on.</p>
+            </div>
+        </section>
+
+        <!-- 06 Browse -->
+        <section class="case-section" id="browse">
+            <div class="section-head">
+                <span class="section-num">06</span>
+                <h2>Browse the Collection</h2>
+            </div>
+            <p class="section-intro">The full archive, for visitors who want to look for something rather than be told a story.</p>
+            <div class="nh-split">
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page &middot; Browse</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/browse.webp" width="1440" height="1350" alt="Browse page wireframe: category filters on the left, a grid of items, and sorting and paging controls above" loading="lazy"></span></div>
+                </figure>
+                <ul class="nh-points">
+                    <li><b>Filter</b>Categories down the left narrow a large collection quickly.</li>
+                    <li><b>Scan</b>Items sit in an even grid, so the eye moves across them easily.</li>
+                    <li><b>Control</b>How many to show, how to sort, and which page &mdash; all in one row above the results, with a running count.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 07 About -->
+        <section class="case-section" id="about">
+            <div class="section-head">
+                <span class="section-num">07</span>
+                <h2>About</h2>
+            </div>
+            <p class="section-intro">Who the collaborative is, split into three pages so each one does one thing.</p>
+            <div class="nh-pages nh-pages--3">
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page 01 &middot; About</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/about.webp" width="1440" height="1069" alt="About page wireframe: a short description linking to the main NURHIC page" loading="lazy"></span></div>
+                    <figcaption class="nh-page-note"><b>About</b>A short description, linking to the main NURHIC page.</figcaption>
+                </figure>
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page 02 &middot; History</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/history.webp" width="1440" height="1329" alt="History page wireframe: the collaborative's story as a timeline" loading="lazy"></span></div>
+                    <figcaption class="nh-page-note"><b>History</b>The collaborative's story, as a timeline.</figcaption>
+                </figure>
+                <figure class="nh-page">
+                    <span class="nh-page-label">Page 03 &middot; People</span>
+                    <div class="nh-page-screen"><span class="frame-body"><img src="../assets/images/NURHIC/people.webp" width="1440" height="1675" alt="People page wireframe: project staff and alumni, how to cite the project, and the toolkit behind it" loading="lazy"></span></div>
+                    <figcaption class="nh-page-note"><b>People</b>Project staff and alumni, how to cite the project, and the toolkit behind it.</figcaption>
+                </figure>
+            </div>
+            <p class="frame-hint">Click to enlarge</p>
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>For a scholarly archive, credit matters: the People page gives staff, alumni and a citation their own place instead of burying them in a footer.</p>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="case-section" id="conclusion">
+            <div class="section-head">
+                <h2>Conclusion</h2>
+            </div>
+            <p class="section-intro">Working inside the Library's toolkit meant designing with its structure rather than around it. The interesting part wasn't any one screen &mdash; it was deciding the order things are seen in, and choosing the right storytelling tool for each project.</p>
+            <div class="reasoning-box">
+                <span class="reasoning-label">Takeaway</span>
+                <p>An archive becomes readable when it's designed as a path: show the reach of the work first, let the stories carry it, and keep the full detail one clear step away.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="#" class="to-top">&uarr; Back to top</a>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-line"></div>
+        <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
+        <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+    /* Home tour: hovering or focusing a step lights up its region on
+       the wireframe, and pointing at a region lights up its step. */
+    (function () {
+        var tour = document.querySelector('[data-tour]');
+        if (!tour) return;
+        var steps = tour.querySelectorAll('.nh-step');
+        var zones = tour.querySelectorAll('.nh-zone');
+        function light(n) {
+            steps.forEach(function (s) { s.classList.toggle('is-on', s.dataset.step === n); });
+            zones.forEach(function (z) { z.classList.toggle('is-on', z.dataset.step === n); });
+        }
+        steps.forEach(function (s) {
+            s.addEventListener('mouseenter', function () { light(s.dataset.step); });
+            s.addEventListener('focus', function () { light(s.dataset.step); });
+        });
+        // The highlights let clicks through (so the wireframe still opens
+        // full size); the pointer's height on the image picks the region.
+        var img = tour.querySelector('.frame-body img');
+        img.addEventListener('mousemove', function (e) {
+            var r = img.getBoundingClientRect();
+            var y = (e.clientY - r.top) / r.height * 100, hit = null;
+            zones.forEach(function (z) {
+                var t = parseFloat(z.style.getPropertyValue('--t'));
+                var h = parseFloat(z.style.getPropertyValue('--h'));
+                if (y >= t && y <= t + h) hit = z.dataset.step;
+            });
+            light(hit);
+        });
+        tour.addEventListener('mouseleave', function () { light(null); });
+    })();
+    </script>
+    <script src="../assets/js/case-study.js"></script>
+    <script src="../assets/js/site-controls.js"></script>
+</body>
+
+</html>

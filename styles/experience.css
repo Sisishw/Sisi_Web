@@ -1878,6 +1878,321 @@ body {
 .club-works.is-empty .club-works-grid { display: none; }
 .club-works.is-empty .club-works-empty { display: block; }
 
+/* ---- E-Club: the work as three folders ----
+   At a glance: three cards, each with a small tilted pile of what's
+   inside. Opening one shows it in full below (one at a time), so the
+   panel stays short until a visitor chooses to dig in. Same pink
+   language, chips and tags as the rest of the page. */
+.ec-meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -2px 0 18px;
+}
+
+.ec-meta li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(225, 118, 195, 0.25);
+  font-size: 12.5px;
+  color: #3d3d3d;
+}
+
+.ec-meta b {
+  font-size: 9.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #8E2878;
+}
+
+.ec-folders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ec-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(225, 118, 195, 0.2);
+  background: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ec-folder:hover { transform: translateY(-3px); border-color: rgba(225, 118, 195, 0.5); }
+
+.ec-folder[aria-expanded="true"] {
+  border-color: #E176C3;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(225, 118, 195, 0.2);
+}
+
+.ec-folder:focus-visible { outline: 2px solid #8E2878; outline-offset: 3px; }
+
+/* The little pile of prints on each folder. Thumbnails are scaled to
+   fit, never cropped; they fan out on hover and when open. */
+.ec-pile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: rgba(255, 194, 217, 0.25);
+}
+
+.ec-folder--event .ec-pile {
+  background: radial-gradient(circle at 80% 20%, rgba(241, 104, 38, 0.45), transparent 60%), #1a1a1a;
+}
+
+.ec-pile img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: 62%;
+  max-height: 82px;
+  width: auto;
+  height: auto;
+  border: 3px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%) rotate(calc((var(--k) - 1) * 7deg)) translateX(calc((var(--k) - 1) * 10px));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ec-pile img:only-child { transform: translate(-50%, -50%) rotate(-3deg); max-height: 96px; }
+
+.ec-folder:hover .ec-pile img,
+.ec-folder[aria-expanded="true"] .ec-pile img {
+  transform: translate(-50%, -50%) rotate(calc((var(--k) - 1) * 12deg)) translateX(calc((var(--k) - 1) * 26px)) translateY(-3px);
+}
+
+.ec-folder:hover .ec-pile img:only-child,
+.ec-folder[aria-expanded="true"] .ec-pile img:only-child {
+  transform: translate(-50%, -52%) rotate(0deg) scale(1.06);
+}
+
+.ec-folder-num {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #8E2878;
+}
+
+.ec-folder-title {
+  margin-top: 2px;
+  font-size: 15.5px;
+  font-weight: bold;
+  color: #2a2a2a;
+}
+
+.ec-folder-meta {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #5c5c5c;
+}
+
+.ec-hint {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  font-style: italic;
+  color: #5c5c5c;
+}
+
+/* An opened folder */
+.ec-view {
+  margin-top: 16px;
+  padding: 20px 20px 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(225, 118, 195, 0.2);
+  animation: clubIn 0.4s ease;
+}
+
+.ec-view[hidden] { display: none; }
+
+.ec-group-head {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ec-step {
+  flex: none;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #8E2878;
+  padding-top: 3px;
+}
+
+.ec-group-head h5 {
+  font-size: 17px;
+  font-weight: bold;
+  color: #2a2a2a;
+  margin-bottom: 4px;
+}
+
+.ec-group-head p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4a4a4a;
+  max-width: 60ch;
+}
+
+/* 01 — the handbook large; its identities as a compact legend */
+.ec-handbook {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 20px;
+  align-items: center;
+}
+
+.ec-handbook-shot .club-work { flex: 1 1 auto; }
+
+.ec-legend {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ec-legend li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #5c5c5c;
+}
+
+.ec-legend li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--c);
+}
+
+.ec-legend b {
+  display: block;
+  font-size: 12.5px;
+  color: #2a2a2a;
+}
+
+/* 02 — the club, then its programs */
+.ec-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* "The club" and "Its programs" each sit in their own soft group, so
+   the three programs read as one family. */
+.ec-switch-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 194, 217, 0.3);
+}
+
+.ec-switch-label {
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #8E2878;
+  margin-right: 4px;
+}
+
+.ec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(42, 42, 42, 0.12);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  color: #2a2a2a;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ec-pill::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.ec-pill:hover { transform: translateY(-1px); border-color: var(--c); }
+
+.ec-pill[aria-selected="true"] {
+  border-color: var(--c);
+  box-shadow: 0 6px 16px rgba(42, 42, 42, 0.12);
+  font-weight: bold;
+}
+
+.ec-pill:focus-visible { outline: 2px solid #8E2878; outline-offset: 2px; }
+
+.ec-prog { animation: clubIn 0.35s ease; }
+.ec-prog[hidden] { display: none; }
+
+/* Each post tagged in its program's colour */
+.ec-kind[style*="--c"] {
+  color: #2a2a2a;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--c) 0 6px, rgba(255, 255, 255, 0.92) 6px);
+  padding-left: 14px;
+}
+
+/* 03 — Demo Day on a dark, warm stage */
+.ec-group--event {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(241, 104, 38, 0.35), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(80, 200, 190, 0.22), transparent 55%),
+    #141414;
+  border-color: transparent;
+}
+
+.ec-group--event .ec-group-head h5 { color: #fff; }
+.ec-group--event .ec-group-head p { color: rgba(255, 255, 255, 0.82); }
+.ec-group--event .ec-step { color: #FFB38A; }
+.ec-group--event .club-work-cap { color: rgba(255, 255, 255, 0.86); }
+.ec-group--event .club-work img { border-color: #2a2a2a; background: #1f1f1f; }
+
+.ec-group--event .club-kind {
+  color: #141414;
+  border-color: transparent;
+  background: linear-gradient(135deg, #FFB38A, #F16826);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-folder, .ec-pile img, .ec-pill { transition: none; }
+  .ec-view, .ec-prog { animation: none; }
+}
+
 /* Narrower screens: the cards become a row above the panel. */
 @media (max-width: 1000px) {
   .clubs { grid-template-columns: 1fr; }
@@ -1893,6 +2208,8 @@ body {
     width: auto; height: 3px;
   }
   .club-panel { min-height: 0; padding: 28px 24px; }
+  .ec-handbook { grid-template-columns: 1fr; }
+  .ec-folders { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,524 @@
+/* ============================================================
+   NURHIC WEBSITE — pages/nurhic.html
+   Builds on assets/css/case-study.css (hero, sections, design-note
+   boxes, lightbox, footer), with the browser frames used on the LLG
+   page. Pictures are only ever scaled, never cropped.
+
+   Additions, all aimed at reading the hierarchy quickly:
+   - the brief as two side-by-side cards
+   - the design system as live swatches and real type specimens
+   - the site map as a clickable tree
+   - a guided tour of the Home page that lights up each region
+   ============================================================ */
+
+/* ===== Browser frame (as on the LLG page) ===== */
+.browser-frame {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 34px rgba(42, 42, 42, 0.08);
+    overflow: hidden;
+}
+
+.frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    background: #efe9e4;
+}
+
+.frame-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.frame-bar i:nth-child(1) { background: var(--pink); opacity: 0.6; }
+.frame-bar i:nth-child(2) { background: var(--sky); opacity: 0.7; }
+.frame-bar i:nth-child(3) { background: var(--blue); opacity: 0.6; }
+
+.frame-body img { cursor: zoom-in; }
+
+/* Wide boards (several screens side by side): whole, at full width. */
+.nh-board { margin-top: 36px; }
+
+/* The shared stage is a fixed 4:3 box; these boards are much wider,
+   so here the frame takes the board's own shape instead of
+   letterboxing it. */
+.nh-board .frame-body {
+    display: block;
+    aspect-ratio: auto;
+    background: #fff;
+}
+
+.nh-board .frame-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.nh-full {
+    color: var(--pink-text);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(163, 40, 95, 0.35);
+}
+
+.nh-full:hover { border-color: var(--pink-text); }
+
+/* ===== Brief ===== */
+.nh-brief {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.nh-brief-card {
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(42, 42, 42, 0.06);
+    border-top: 3px solid var(--pink);
+}
+
+.nh-brief-card:nth-child(2) { border-top-color: var(--sky); }
+
+.nh-brief-label {
+    display: block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.65rem;
+    font-weight: bold;
+    color: var(--pink-text);
+}
+
+.nh-brief-card:nth-child(2) .nh-brief-label { color: var(--blue-text); }
+
+.nh-brief-card p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(42, 42, 42, 0.8);
+}
+
+/* ===== 01 Design system ===== */
+.nh-system {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 26px;
+    margin-top: 34px;
+}
+
+.nh-swatches {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.nh-swatches li {
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(42, 42, 42, 0.06);
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: rgba(42, 42, 42, 0.75);
+}
+
+.nh-chip {
+    display: block;
+    height: 58px;
+    margin-bottom: 9px;
+    border-radius: 8px;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(42, 42, 42, 0.08);
+}
+
+.nh-swatches b {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.nh-type {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.nh-type-row {
+    flex: 1;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(42, 42, 42, 0.06);
+}
+
+.nh-type-label {
+    display: block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.62rem;
+    color: rgba(42, 42, 42, 0.7);
+}
+
+/* Real specimens: these opt out of the site-wide font, like the Pond
+   nav item does, so each sample is set in the face it names. */
+.nh-serif {
+    font-family: 'Merriweather', Georgia, serif !important;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    color: #1F3A5F;
+}
+
+.nh-sans {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #374151;
+}
+
+/* ===== 02 Site structure ===== */
+.nh-tree {
+    margin-top: 36px;
+    padding: 32px 26px 28px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(255, 194, 217, 0.4), transparent 55%),
+        radial-gradient(circle at 88% 100%, rgba(194, 225, 252, 0.5), transparent 55%),
+        #fff;
+    text-align: center;
+}
+
+.nh-node,
+.nh-leaf {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.nh-node {
+    padding: 12px 20px;
+    background: #fff;
+    border: 1.5px solid rgba(42, 42, 42, 0.12);
+    font-weight: bold;
+    box-shadow: 0 6px 16px rgba(42, 42, 42, 0.06);
+}
+
+.nh-node small {
+    margin-top: 2px;
+    font-weight: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: rgba(42, 42, 42, 0.7);
+}
+
+.nh-node--root {
+    border-color: var(--pink);
+    font-size: 1.1rem;
+}
+
+.nh-node:hover,
+.nh-leaf:hover,
+.nh-node:focus-visible,
+.nh-leaf:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--pink);
+    box-shadow: 0 10px 22px rgba(255, 153, 190, 0.25);
+    outline: none;
+}
+
+.nh-branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 34px;
+}
+
+/* The connecting lines: one down from Home, one across the branches,
+   one down into each. */
+.nh-branches::before {
+    content: '';
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    width: 1.5px;
+    height: 17px;
+    background: rgba(42, 42, 42, 0.2);
+}
+
+.nh-branches::after {
+    content: '';
+    position: absolute;
+    top: -17px;
+    left: 16.6%;
+    right: 16.6%;
+    height: 1.5px;
+    background: rgba(42, 42, 42, 0.2);
+}
+
+.nh-branch { position: relative; }
+
+.nh-branch::before {
+    content: '';
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    width: 1.5px;
+    height: 17px;
+    background: rgba(42, 42, 42, 0.2);
+}
+
+.nh-leaves {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.nh-leaf {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    border: 1px dashed rgba(42, 42, 42, 0.18);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== 04 Home tour ===== */
+.nh-tour {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    margin-top: 36px;
+}
+
+.nh-tour-body { border-radius: 8px; overflow: visible; }
+
+.nh-tour-body img {
+    display: block;
+    width: 100%;
+    height: auto;                    /* the whole page, its own shape */
+    border-radius: 8px;
+}
+
+/* A highlight over one region of the wireframe. The positions are the
+   region's place on the wireframe, as % of its height. */
+.nh-zone {
+    position: absolute;
+    left: 11%;
+    right: 11%;
+    top: var(--t);
+    height: var(--h);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    pointer-events: none;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.nh-zone b {
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    line-height: 1;
+    color: #fff;
+    background: var(--pink-text);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nh-zone.is-on {
+    border-color: var(--pink);
+    background: rgba(255, 153, 190, 0.2);
+}
+
+.nh-zone.is-on b { transform: scale(1.15); }
+
+.nh-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 90px;
+}
+
+.nh-step {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1.5px solid transparent;
+    box-shadow: 0 6px 18px rgba(42, 42, 42, 0.05);
+    cursor: default;
+    outline: none;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nh-step.is-on,
+.nh-step:focus-visible {
+    border-color: var(--pink);
+    transform: translateX(4px);
+    box-shadow: 0 10px 24px rgba(255, 153, 190, 0.22);
+}
+
+.nh-step-num {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+    background: var(--pink-text);
+}
+
+.nh-step h3 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.nh-step p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: rgba(42, 42, 42, 0.75);
+}
+
+
+/* ===== Page cards =====
+   Every page screen is shown the way the design system is: a white
+   card with a small label, the page in a window, and its note
+   underneath. Screens keep their own size and shape; a long page
+   scrolls inside its window instead of being cropped. */
+.nh-pages {
+    display: grid;
+    gap: 16px;
+    margin-top: 34px;
+    align-items: start;
+}
+
+.nh-pages--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nh-pages--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.nh-page {
+    margin: 0;
+    padding: 12px 12px 14px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(42, 42, 42, 0.06);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.nh-page:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(255, 153, 190, 0.2);
+}
+
+.nh-page-label {
+    display: block;
+    margin: 2px 2px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.62rem;
+    color: rgba(42, 42, 42, 0.7);
+}
+
+.nh-page-screen {
+    max-height: 520px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(42, 42, 42, 0.08);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 153, 190, 0.6) transparent;
+}
+
+.nh-page-screen .frame-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.nh-page-note {
+    margin: 12px 4px 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: rgba(42, 42, 42, 0.75);
+}
+
+.nh-page-note b {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+/* ===== Brainstorm board on a tint =====
+   The board was trimmed of its empty margins and its outer background
+   tinted (the white pages on it keep their white), so the frame
+   carries the same soft tint instead of a white mat. */
+.nh-board--tinted .frame-body { background: #E2DCE8; }
+
+/* ===== 06 Browse ===== */
+.nh-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+    margin-top: 36px;
+}
+
+.nh-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.nh-points li {
+    padding-left: 16px;
+    border-left: 3px solid var(--pink);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(42, 42, 42, 0.75);
+}
+
+.nh-points li:nth-child(2) { border-left-color: var(--sky); }
+.nh-points li:nth-child(3) { border-left-color: var(--blue); }
+
+.nh-points b {
+    display: block;
+    color: var(--ink);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+    .nh-brief, .nh-system, .nh-tour, .nh-split { grid-template-columns: 1fr; }
+    .nh-swatches { grid-template-columns: repeat(2, 1fr); }
+    .nh-branches { grid-template-columns: 1fr; }
+    .nh-branches::before, .nh-branches::after, .nh-branch::before { display: none; }
+    .nh-steps { position: static; }
+    .nh-pages--2, .nh-pages--3 { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nh-node, .nh-leaf, .nh-step, .nh-zone, .nh-page { transition: none; }
+}
