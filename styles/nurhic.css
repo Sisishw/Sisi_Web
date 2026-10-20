@@ -522,3 +522,23 @@
 @media (prefers-reduced-motion: reduce) {
     .nh-node, .nh-leaf, .nh-step, .nh-zone, .nh-page { transition: none; }
 }
+
+/* ===== Live site link ===== */
+.nh-live { margin-top: 34px; }
+
+.case-hero .nh-live { margin-top: 38px; }
+
+.case-section .nh-live { margin-top: 26px; }
+
+.nh-live:hover { color: #2a2a2a; }            /* keeps the text readable on the pink hover */
+
+.nh-live:focus-visible { outline: 2px solid var(--pink-text); outline-offset: 3px; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
