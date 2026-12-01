@@ -958,6 +958,22 @@ body {
   display: block;
 }
 
+/* Link from an internship to its project page. */
+.intern-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #8E2878;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(225, 118, 195, 0.45);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+
+.intern-link:hover { border-color: #8E2878; }
+.intern-link:focus-visible { outline: 2px solid #8E2878; outline-offset: 3px; border-radius: 2px; }
+
 .intern-divider {
   width: 60px;
   height: 2px;
@@ -984,6 +1000,26 @@ body {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 56px;
   align-items: center;
+}
+
+/* A landscape photo beside a long paragraph: the picture gets the
+   wider column so the two sides sit at a similar height. The photo
+   only scales; its ratio never changes. */
+.exp-chapter--wide-media {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.exp-chapter--wide-media:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+/* The paragraph is still taller than a landscape photo, so the photo
+   stays in view beside it while you read, instead of leaving a gap. */
+.exp-chapter--wide-media { align-items: start; }
+
+.exp-chapter--wide-media .chapter-media {
+  position: sticky;
+  top: calc(18vh / var(--site-zoom, 1));
 }
 
 /* Every other row flips, putting the picture on the left. */
@@ -2305,12 +2341,15 @@ body {
   .exp-chapters { gap: 54px; }
 
   .exp-chapter,
-  .exp-chapter.is-solo {
+  .exp-chapter.is-solo,
+  .exp-chapter--wide-media,
+  .exp-chapter--wide-media:nth-of-type(even) {
     grid-template-columns: 1fr;
     gap: 26px;
   }
 
   .exp-chapter:nth-of-type(even) .chapter-media { order: 0; }
+  .exp-chapter--wide-media .chapter-media { position: static; }
 
   /* Stacked, the column could run the full width — but a line that
      long is hard to track back from, so the measure still holds. */

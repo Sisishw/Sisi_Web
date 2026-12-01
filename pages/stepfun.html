@@ -1,87 +1,510 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StepFun: AI User Experience Design | Sisi Wang</title>
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
-    <link rel="stylesheet" href="../styles/intern-project.css">
+    <link rel="stylesheet" href="../assets/css/case-study.css">
+    <link rel="stylesheet" href="../styles/stepfun.css">
     <link rel="stylesheet" href="../assets/css/site-controls.css">
 </head>
+
 <body>
 
-    <!-- Back Button -->
+    <!-- Back Button: returns to this project's card, not the top -->
     <div class="back-button">
-        <a href="projects.html">&larr; Back to Projects</a>
+        <a href="projects.html#stepfun">&larr; Back to Projects</a>
     </div>
 
-    <main class="uc-wrap">
+    <!-- Hero -->
+    <header class="case-hero">
+        <p class="case-kicker">Summer 2026 Internship &middot; StepFun</p>
+        <h1 class="case-title">AI User Experience <em>Design</em></h1>
+        <p class="case-subtitle">Designing how a phone's built-in AI assistant gets real things done inside other apps &mdash; messaging and calling on WeChat, playing music, using coupons &mdash; safely, clearly, and with the user in control.</p>
 
-        <div class="uc-sign" aria-hidden="true">
-            <span class="uc-mark">StepFun</span>
-            <span class="uc-rule"></span>
-            <span class="uc-sub">Beijing &middot; Summer 2026</span>
+        <div class="case-meta">
+            <div class="meta-item">
+                <span class="meta-label">Role</span>
+                <span class="meta-value">AI UX Design Intern</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Where</span>
+                <span class="meta-value">Beijing, China</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Tools</span>
+                <span class="meta-value">Figma</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">When</span>
+                <span class="meta-value">Summer 2026</span>
+            </div>
         </div>
+    </header>
 
-        <p class="uc-kicker">Summer 2026 Internship &middot; Under Construction</p>
-        <h1 class="uc-title">AI User Experience <em>Design</em></h1>
+    <!-- Jump Nav -->
+    <nav class="case-jumpnav" aria-label="Section navigation">
+        <a href="#overview">Overview</a>
+        <a href="#wechat-panel">WeChat &middot; Agent Panel</a>
+        <a href="#wechat-full">WeChat &middot; Full Screen</a>
+        <a href="#migu">Migu Music</a>
+        <a href="#alipay">Alipay Coupons</a>
+        <a href="#auth">Authorization</a>
+        <a href="#takeaways">What I Took Away</a>
+    </nav>
 
-        <div class="uc-bar" role="img" aria-label="Case study in progress">
-            <span class="uc-bar-fill"></span>
-        </div>
+    <main class="case-sections">
 
-        <p class="uc-lede">
-            This case study is still being written. It will walk through my
-            summer as an AI user experience design intern at StepFun &mdash;
-            designing for AI products in a fast-moving startup, from
-            understanding what users need to seeing an idea become a real
-            interaction.
-        </p>
+        <!-- 00 Overview -->
+        <section class="case-section" id="overview">
+            <div class="section-head">
+                <span class="section-num">00</span>
+                <h2>Overview</h2>
+                <span class="section-tag">The Internship</span>
+            </div>
 
-        <!-- What the finished case study will cover. Written as plans,
-             not claims, so nothing here reads as already done. -->
-        <section class="uc-plan">
-            <h2 class="uc-plan-title">What this page will cover</h2>
-            <ul class="uc-list">
-                <li>
-                    <span class="uc-step">01</span>
-                    <div>
-                        <h3>The problem space</h3>
-                        <p>What users were trying to accomplish, and where the experience needed to meet them.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="uc-step">02</span>
-                    <div>
-                        <h3>Designing for AI</h3>
-                        <p>How the product should respond at each step, and the interaction decisions behind it.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="uc-step">03</span>
-                    <div>
-                        <h3>Working across teams</h3>
-                        <p>Communicating with product, development and visual design, and designing within technical limits.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="uc-step">04</span>
-                    <div>
-                        <h3>Reflection</h3>
-                        <p>What the internship taught me about the kind of designer I want to become.</p>
-                    </div>
-                </li>
-            </ul>
+            <div class="sf-brief">
+                <div class="sf-brief-card">
+                    <span class="sf-brief-label">About StepFun</span>
+                    <p>StepFun is a Chinese AI company that builds large multimodal foundation models and the AI products on top of them. Its models power assistants that can understand a request and act on it &mdash; not just answer it.</p>
+                </div>
+                <div class="sf-brief-card">
+                    <span class="sf-brief-label">My summer</span>
+                    <p>I spent Summer 2026 in Beijing as an AI user experience design intern, working across product, development and visual design to turn what users need into interactions the product could actually ship.</p>
+                </div>
+                <div class="sf-brief-card">
+                    <span class="sf-brief-label">The work</span>
+                    <p>I designed the interaction flows, all in Figma, for <strong>Amoo</strong>, a system-level AI assistant that carries out tasks inside third-party apps on the user's behalf &mdash; and for the settings that let users control what it can access. I mapped every step, decision and failure state.</p>
+                </div>
+            </div>
+
+            <nav class="sf-map" aria-label="The flows on this page">
+                <a href="#wechat-panel"><b>01</b>WeChat &middot; Agent panel</a>
+                <a href="#wechat-full"><b>02</b>WeChat &middot; Full screen</a>
+                <a href="#migu"><b>03</b>Migu Music</a>
+                <a href="#alipay"><b>04</b>Alipay coupons</a>
+                <a href="#auth"><b>05</b>Third-party authorization</a>
+            </nav>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">The core problem</span>
+                <p>When an AI assistant can act inside your apps &mdash; send a message, place a call, pay with a coupon &mdash; the design has to answer three questions at every step: does it understand what I meant, did I agree to this, and what happens when something goes wrong? Every flow below is built around those three.</p>
+            </div>
         </section>
 
-        <p class="uc-foot">
-            Check back soon &mdash; or
-            <a href="contact.html">get in touch</a> if you'd like to hear about it now.
-        </p>
+        <!-- 01 WeChat A2A: Agent panel -->
+        <section class="case-section" id="wechat-panel">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2>WeChat &middot; Agent Panel</h2>
+                <span class="section-tag">First-time use</span>
+            </div>
+            <p class="section-intro"><strong>What it does:</strong> the assistant opens as a panel over whatever app you're in. Say <q>打开微信给张三发个信息</q> &mdash; &ldquo;open WeChat and message Zhang San&rdquo; &mdash; and it hands the task to WeChat (agent-to-agent, &ldquo;A2A&rdquo;). This board is the very first time, when permission has to be granted.</p>
 
-        <a class="uc-back" href="projects.html">&larr; Back to Projects</a>
+            <ol class="sf-path">
+                <li><b>Ask</b>The panel slides up over the current app; the assistant shows it's thinking.</li>
+                <li class="is-decision"><b>Is WeChat installed?</b>No: an App Store card to install it. Poor network: a toast.</li>
+                <li class="is-decision"><b>Is it a WeChat task?</b>No (e.g. <q>send a red packet</q>): a polite &ldquo;not supported yet &mdash; do it in WeChat&rdquo;.</li>
+                <li class="is-decision"><b>Agree to the terms?</b>A WeChat authorization sheet: &ldquo;Agree &amp; enable&rdquo; or &ldquo;Not now&rdquo;. Declining cancels cleanly.</li>
+                <li><b>WeChat asks too</b>WeChat requests permission for the assistant to send messages and make calls &mdash; then runs the request.</li>
+            </ol>
+
+            <div class="sf-edges">
+                <span class="sf-edges-label">Edge cases designed</span>
+                <ul>
+                    <li><b>Not installed</b> &middot; install card</li>
+                    <li><b>Weak network</b> &middot; toast</li>
+                    <li><b>Unsupported task</b> &middot; natural-language decline</li>
+                    <li><b>Authorization declined</b> &middot; task cancelled, can retry</li>
+                </ul>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>Permission is asked twice on purpose &mdash; once by the assistant, once by WeChat &mdash; so the user agrees both to the assistant acting and to the app being acted in. After the first time, the rest of the logic matches the full-screen version.</p>
+            </div>
+
+            <figure class="sf-board" data-board>
+                <div class="sf-board-bar">
+                    <span class="sf-board-title">微信A2A &middot; Agent 面板<span>WeChat A2A &middot; Agent panel</span></span>
+                    <div class="sf-zoom" role="group" aria-label="Zoom">
+                        <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+                        <output aria-live="polite">Fit</output>
+                        <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+                        <button type="button" data-zoom="0">Fit</button>
+                    </div>
+                    <a class="sf-board-open" href="../assets/images/stepFun/wechat-agent-panel.webp" target="_blank" rel="noopener">Open full size &#8599;</a>
+                </div>
+                <div class="sf-board-view" tabindex="0" role="region" aria-label="WeChat A2A agent panel flow board. Drag or scroll to move around.">
+                    <img src="../assets/images/stepFun/wechat-agent-panel.webp" width="3600" height="3761" alt="Figma flow for the first-time WeChat A2A flow from the assistant panel: install check, intent check, authorization, and WeChat's own permission request" loading="lazy">
+                </div>
+                <figcaption class="sf-board-hint">Zoom in with + and drag to explore &middot; designed in Figma</figcaption>
+            </figure>
+        </section>
+
+        <!-- 02 WeChat A2A: Full screen -->
+        <section class="case-section" id="wechat-full">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2>WeChat &middot; Full Screen</h2>
+                <span class="section-tag">Messages &amp; calls</span>
+            </div>
+            <p class="section-intro"><strong>What it does:</strong> the complete WeChat flow from the full-screen assistant &mdash; sending a message or placing a voice or video call by voice, from understanding the request through to a receipt in the conversation. It's the largest board, so it's broken into its parts here.</p>
+
+            <div class="sf-part">
+                <h3>Entry &amp; intent routing <small>入口与意图路由</small></h3>
+                <p>Four kinds of request &mdash; send a message, voice call, video call, WeChat call &mdash; each routed to the right flow. If a request is ambiguous, the assistant asks before acting: <q>帮我给张三打个电话</q> (&ldquo;call Zhang San&rdquo;) gets <q>a regular, QQ or WeChat call?</q></p>
+            </div>
+
+            <div class="sf-part">
+                <h3>First-time agreement &amp; authorization <small>首次协议与授权</small></h3>
+                <p>The manufacturer's authorization agreement is shown, and the flow only continues once the user explicitly agrees. Afterwards WeChat joins a <strong>third-party app authorization</strong> list in settings, where it can be reviewed later. If the user refuses WeChat's permission, a toast and a matching message in the conversation explain that nothing was done; if the request times out, it returns to the conversation with a plain-language failure receipt.</p>
+            </div>
+
+            <div class="sf-part">
+                <h3>Sending a message <small>文字信息处理</small></h3>
+                <ol class="sf-path">
+                    <li class="is-decision"><b>How many contacts match?</b>One: straight on. Several or unclear: <q>你要发给谁</q> &mdash; &ldquo;who to?&rdquo; with a list. None: &ldquo;contact not found&rdquo;, say it again.</li>
+                    <li><b>Dictate</b>A card shows who it's going to; hold to talk while Amoo guides by voice. Listening pauses the moment you speak.</li>
+                    <li><b>Confirm</b>The message appears &mdash; <q>我晚上七点到</q>, &ldquo;I'll be there at 7&rdquo; &mdash; with Cancel or Send.</li>
+                    <li><b>Done</b>A &ldquo;task complete&rdquo; popup holds for 2 seconds, then the conversation shows the receipt: &ldquo;message sent to Zhang San&rdquo;.</li>
+                </ol>
+            </div>
+
+            <div class="sf-part">
+                <h3>Placing a call <small>微信电话逻辑</small></h3>
+                <ol class="sf-path">
+                    <li class="is-decision"><b>Voice or video?</b>If the user didn't say, WeChat shows a confirmation card first.</li>
+                    <li><b>Several matches</b>A &ldquo;who to call?&rdquo; picker &mdash; choosing someone is the confirmation, so no second step.</li>
+                    <li><b>In the call</b>The call connects and stays in WeChat; the &ldquo;task complete&rdquo; note lasts 2 seconds.</li>
+                    <li><b>Receipt</b>Back in the conversation, the assistant keeps a record: &ldquo;voice call to Zhang San placed&rdquo;.</li>
+                </ol>
+                <div class="sf-edges">
+                    <span class="sf-edges-label">Edge cases designed</span>
+                    <ul>
+                        <li><b>Cancelled</b> &middot; &ldquo;call cancelled, task stopped&rdquo;</li>
+                        <li><b>Weak network</b> &middot; error shown inside the card</li>
+                        <li><b>Contact not found</b> &middot; retry by voice</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sf-part">
+                <h3>Second time: the short version <small>二次使用简化流程</small></h3>
+                <p>Once authorized, the agreement steps disappear. Messages and calls &mdash; to one person or picked from several &mdash; go straight from the request to WeChat and back with a receipt.</p>
+            </div>
+
+            <div class="sf-part">
+                <h3>The AI key, inside WeChat <small>微信ai键应用场景</small></h3>
+                <p>Reading a chat with a crystal shop, the user presses the phone's AI key and asks <q>这条微信如何回复</q> &mdash; &ldquo;how should I reply to this?&rdquo;. The assistant sums up the message and suggests what to say. If they want to reach out, it drafts the message to the shop for them to send, without leaving the conversation.</p>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>Every action ends in two places: a brief confirmation where it happened, and a lasting receipt in the conversation &mdash; so the user can always see what the assistant did on their behalf. Confirmation is asked only when it adds information (voice or video?), never twice for the same choice.</p>
+            </div>
+
+            <figure class="sf-board" data-board>
+                <div class="sf-board-bar">
+                    <span class="sf-board-title">微信A2A &middot; 全屏<span>WeChat A2A &middot; Full screen</span></span>
+                    <div class="sf-zoom" role="group" aria-label="Zoom">
+                        <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+                        <output aria-live="polite">Fit</output>
+                        <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+                        <button type="button" data-zoom="0">Fit</button>
+                    </div>
+                    <a class="sf-board-open" href="../assets/images/stepFun/wechat-fullscreen.webp" target="_blank" rel="noopener">Open full size &#8599;</a>
+                </div>
+                <div class="sf-board-view" tabindex="0" role="region" aria-label="WeChat A2A full screen flow board. Drag or scroll to move around.">
+                    <img src="../assets/images/stepFun/wechat-fullscreen.webp" width="6000" height="6831" alt="Figma flow for WeChat A2A in full screen: intent routing, authorization, sending messages, placing calls, the simplified repeat flow, and the AI key scenario" loading="lazy">
+                </div>
+                <figcaption class="sf-board-hint">Zoom in with + and drag to explore &middot; designed in Figma</figcaption>
+            </figure>
+        </section>
+
+        <!-- 03 Migu Music -->
+        <section class="case-section" id="migu">
+            <div class="section-head">
+                <span class="section-num">03</span>
+                <h2>Migu Music</h2>
+                <span class="section-tag">Music integration</span>
+            </div>
+            <p class="section-intro"><strong>What it does:</strong> ask Amoo for music in plain language &mdash; <q>播放Espresso这首歌</q> (&ldquo;play Espresso&rdquo;), three English R&amp;B songs, a playlist, some recommendations, or a brand-new playlist &mdash; and it answers with playable Migu Music cards right in the chat.</p>
+
+            <ol class="sf-path">
+                <li class="is-decision"><b>Understand the intent</b>Clear: go. Vague: ask &mdash; <q>pop, R&amp;B, rock, or something to study to?</q> Unrelated: just answer it.</li>
+                <li class="is-decision"><b>Fetch the music</b>Data comes through MCP. Timeout or no results: a short text reply suggesting another try.</li>
+                <li><b>Show results</b>One card per song; four for a recommendation; a scrollable playlist card that always shows four full rows.</li>
+                <li class="is-decision"><b>Play</b>Plays automatically; tapping the card opens the Migu player. New song, next song or add to a playlist all follow the same logic.</li>
+                <li><b>Keep playing</b>Leave the chat and the song carries on in the background and the Dynamic Island, with play / pause and next.</li>
+            </ol>
+
+            <div class="sf-edges">
+                <span class="sf-edges-label">Edge cases designed</span>
+                <ul>
+                    <li><b>No copyright</b> &middot; card can't be tapped</li>
+                    <li><b>Paid song</b> &middot; jumps to Migu to pay</li>
+                    <li><b>Network error</b> &middot; toast</li>
+                    <li><b>Region locked</b> &middot; toast</li>
+                    <li><b>Not installed</b> &middot; App Store card</li>
+                    <li><b>Not logged in</b> &middot; login prompt</li>
+                    <li><b>Blocked song</b> &middot; skipped quietly in playlists</li>
+                    <li><b>Playlist not found</b> &middot; &ldquo;create one?&rdquo;</li>
+                </ul>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>Fixed display rules &mdash; one card a song, four recommendations, four visible playlist rows &mdash; keep results predictable however the request is phrased. Each failure gets its own state, so the user always knows whether to wait, pay, log in or try something else.</p>
+            </div>
+
+            <figure class="sf-board" data-board>
+                <div class="sf-board-bar">
+                    <span class="sf-board-title">咪咕音乐接入<span>Migu Music integration</span></span>
+                    <div class="sf-zoom" role="group" aria-label="Zoom">
+                        <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+                        <output aria-live="polite">Fit</output>
+                        <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+                        <button type="button" data-zoom="0">Fit</button>
+                    </div>
+                    <a class="sf-board-open" href="../assets/images/stepFun/migu-music.webp" target="_blank" rel="noopener">Open full size &#8599;</a>
+                </div>
+                <div class="sf-board-view" tabindex="0" role="region" aria-label="Migu Music integration flow board. Drag or scroll to move around.">
+                    <img src="../assets/images/stepFun/migu-music.webp" width="3300" height="7442" alt="Figma flow for the Migu Music integration: intent understanding, fetching music, result layouts, playback and its failure states, and background playback" loading="lazy">
+                </div>
+                <figcaption class="sf-board-hint">Zoom in with + and drag to explore &middot; designed in Figma</figcaption>
+            </figure>
+        </section>
+
+        <!-- 04 Alipay super coupons -->
+        <section class="case-section" id="alipay">
+            <div class="section-head">
+                <span class="section-num">04</span>
+                <h2>Alipay Super Coupons</h2>
+                <span class="section-tag">Find, pay, redeem</span>
+            </div>
+            <p class="section-intro"><strong>What it does:</strong> ask <q>帮我看看附近有什么便宜的汉堡</q> &mdash; &ldquo;find me a cheap burger nearby, with a good discount&rdquo; &mdash; and the assistant finds deals, orders one, pays through Alipay and then helps you use the coupon at a store, all inside the conversation.</p>
+
+            <div class="sf-part">
+                <h3>Buying the coupon <small>购买链路</small></h3>
+                <ol class="sf-path">
+                    <li class="is-decision"><b>Location needed?</b>Only when the request says &ldquo;nearby&rdquo;. Asked with the system sheet &mdash; precise or approximate, once or while using.</li>
+                    <li class="is-decision"><b>Alipay authorized?</b>First time: an Alipay authorization dialog, then it's added to the third-party authorization list.</li>
+                    <li><b>Pick a deal</b>Store cards with distance, price and discount, each with &ldquo;Order for me&rdquo; &mdash; or just say <q>not McDonald's, try Tastien</q> for a fresh card.</li>
+                    <li class="is-decision"><b>Confirm &amp; pay</b>An order card, then the Alipay AI Pay sheet. Weak network or a timeout keeps you in the chat with a toast.</li>
+                    <li><b>Receipt &amp; coupon</b>An e-receipt, then the coupon itself with &ldquo;Use now&rdquo; and its expiry date.</li>
+                </ol>
+            </div>
+
+            <div class="sf-part">
+                <h3>Using the coupon <small>神券核销链路</small></h3>
+                <p>If the coupon isn't tied to one store, the assistant offers the three nearest with street and distance &mdash; or, without location, the user simply names one in chat. It checks the store exists and accepts the coupon before handing off to the merchant's Alipay mini-program to redeem. A second route lets the assistant open the mini-program and complete the steps automatically.</p>
+            </div>
+
+            <div class="sf-edges">
+                <span class="sf-edges-label">Edge cases designed</span>
+                <ul>
+                    <li><b>Location denied</b> &middot; name a store in chat instead</li>
+                    <li><b>Alipay not authorized</b> &middot; task ends with a plain reply</li>
+                    <li><b>Order timed out</b> &middot; toast, stay in chat</li>
+                    <li><b>Weak network</b> &middot; toast, Pay disabled</li>
+                    <li><b>Unpaid order</b> &middot; held 30 minutes, then greys out</li>
+                    <li><b>Store not found</b> &middot; check the name</li>
+                    <li><b>Store doesn't accept it</b> &middot; try another</li>
+                </ul>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>Cards that are out of date &mdash; an old option, a used coupon &mdash; turn grey and can't be tapped again, so the conversation always shows which card is the live one. Permissions are asked for only at the moment they're needed, never up front.</p>
+            </div>
+
+            <figure class="sf-board" data-board>
+                <div class="sf-board-bar">
+                    <span class="sf-board-title">支付宝神券 &middot; MCP 链路<span>Alipay super coupons</span></span>
+                    <div class="sf-zoom" role="group" aria-label="Zoom">
+                        <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+                        <output aria-live="polite">Fit</output>
+                        <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+                        <button type="button" data-zoom="0">Fit</button>
+                    </div>
+                    <a class="sf-board-open" href="../assets/images/stepFun/alipay-coupons.webp" target="_blank" rel="noopener">Open full size &#8599;</a>
+                </div>
+                <div class="sf-board-view" tabindex="0" role="region" aria-label="Alipay super coupons flow board. Drag or scroll to move around.">
+                    <img src="../assets/images/stepFun/alipay-coupons.webp" width="4200" height="5362" alt="Figma flow for Alipay super coupons: location and Alipay authorization, choosing and paying for a deal, the receipt, and redeeming the coupon at a store" loading="lazy">
+                </div>
+                <figcaption class="sf-board-hint">Zoom in with + and drag to explore &middot; designed in Figma</figcaption>
+            </figure>
+        </section>
+
+        <!-- 05 Third-party authorization -->
+        <section class="case-section" id="auth">
+            <div class="section-head">
+                <span class="section-num">05</span>
+                <h2>Third-party Authorization</h2>
+                <span class="section-tag">Trust &amp; control</span>
+            </div>
+            <p class="section-intro"><strong>What it does:</strong> a new place in Amoo's settings to see and manage every app it's allowed to use for you &mdash; plus the conversations where that access is granted and taken back. The journey: need a permission &rarr; <em>Authorization &amp; Agreement Management</em> &rarr; <em>Third-party App Authorization</em> &rarr; pick an app &rarr; revoke or re-authorize.</p>
+
+            <div class="sf-part">
+                <h3>In settings <small>授权列表与详情</small></h3>
+                <ol class="sf-path">
+                    <li><b>Find it</b>Under Authorization &amp; Agreement Management in Amoo's settings. No apps yet? A clear empty state.</li>
+                    <li><b>The list</b>Every authorized app with its type &mdash; OAuth or AppKey/Secret &mdash; and the date. Long-press for a quick revoke.</li>
+                    <li><b>The details</b>Status and time; for key-based apps, the key itself, hidden until you tap the eye.</li>
+                    <li class="is-decision"><b>Revoke?</b>A second confirmation warns that the stored credential will be deleted and the app must be authorized again.</li>
+                </ol>
+            </div>
+
+            <div class="sf-part">
+                <h3>In conversation <small>相关会话流程</small></h3>
+                <p>Mid-task &mdash; <q>buy me a ticket for the new Spider-Man</q> &mdash; an inline card asks for access only if it's missing, then the original task picks up where it left off. <strong>OAuth</strong> apps jump out to authorize and come back; <strong>key-based</strong> apps take a key pasted into the card, hidden by default and checked before it's accepted; and a <strong>guided</strong> card walks the user through finding their key step by step. Each success adds a tagged record to the list automatically. Users can also just say <q>revoke Alipay's access</q> or <q>show my authorization list</q>.</p>
+            </div>
+
+            <div class="sf-edges">
+                <span class="sf-edges-label">Edge cases designed</span>
+                <ul>
+                    <li><b>Authorization failed</b> &middot; &ldquo;re-authorize&rdquo;, task paused</li>
+                    <li><b>Wrong key</b> &middot; toast, field cleared</li>
+                    <li><b>Weak network</b> &middot; toast</li>
+                    <li><b>Changed your mind</b> &middot; nothing changes</li>
+                    <li><b>WeChat &amp; Alipay</b> &middot; can only be revoked in their own app, so the page shows where</li>
+                </ul>
+            </div>
+
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>If an assistant can act in your apps, you need one honest place to see what it can reach and take it back. Granting is quick and in context; revoking is deliberate, with a second step that says exactly what will happen.</p>
+            </div>
+
+            <figure class="sf-board" data-board>
+                <div class="sf-board-bar">
+                    <span class="sf-board-title">新增三方 app 授权凭证管理<span>Third-party authorization management</span></span>
+                    <div class="sf-zoom" role="group" aria-label="Zoom">
+                        <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+                        <output aria-live="polite">Fit</output>
+                        <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+                        <button type="button" data-zoom="0">Fit</button>
+                    </div>
+                    <a class="sf-board-open" href="../assets/images/stepFun/third-party-auth.webp" target="_blank" rel="noopener">Open full size &#8599;</a>
+                </div>
+                <div class="sf-board-view" tabindex="0" role="region" aria-label="Third-party authorization management flow board. Drag or scroll to move around.">
+                    <img src="../assets/images/stepFun/third-party-auth.webp" width="4600" height="10881" alt="Figma flow for third-party authorization management: the settings list and detail pages, revoking with a second confirmation, and granting or revoking access from the conversation" loading="lazy">
+                </div>
+                <figcaption class="sf-board-hint">Zoom in with + and drag to explore &middot; designed in Figma</figcaption>
+            </figure>
+        </section>
+
+        <!-- What I took away -->
+        <section class="case-section" id="takeaways">
+            <div class="section-head">
+                <span class="section-num">&#10022;</span>
+                <h2>What I Took Away</h2>
+            </div>
+
+            <div class="sf-chapters">
+                <article class="sf-chapter">
+                    <span class="sf-chapter-num">01</span>
+                    <h3>Finding a direction</h3>
+                    <p>Designing for AI gave me a clearer picture of the designer I want to become &mdash; working where UX meets emerging technology, where there's always something new to question and rethink.</p>
+                </article>
+                <article class="sf-chapter">
+                    <span class="sf-chapter-num">02</span>
+                    <h3>Designing in a startup</h3>
+                    <p>I learned to think from the user's side at every step &mdash; what are they trying to do, what do they need now, how should the product respond &mdash; and to work across product, development and visual design to make it real.</p>
+                </article>
+                <article class="sf-chapter">
+                    <span class="sf-chapter-num">03</span>
+                    <h3>Thinking in flows</h3>
+                    <p>An assistant that acts for you is only as good as its edge cases. Mapping every branch &mdash; not installed, declined, timed out, not found &mdash; taught me to design the whole system, not just the happy path.</p>
+                </article>
+            </div>
+        </section>
+
     </main>
 
+    <a href="#" class="to-top">&uarr; Back to top</a>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-line"></div>
+        <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
+        <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+    </footer>
+
+    <script>
+    /* Board viewer: fit to width, then zoom in step by step up to the
+       board's real size; drag or scroll to move around. Zooming keeps
+       the middle of the view where it was. */
+    document.querySelectorAll('[data-board]').forEach(function (fig) {
+        var view = fig.querySelector('.sf-board-view');
+        var img = view.querySelector('img');
+        var out = fig.querySelector('output');
+        var minus = fig.querySelector('[data-zoom="-1"]');
+        var plus = fig.querySelector('[data-zoom="1"]');
+        var STEPS = [1, 1.5, 2.25, 3.4, 5];
+        var step = 0;
+
+        function maxStep() {
+            var real = img.naturalWidth || Number(img.getAttribute('width'));
+            var fit = view.clientWidth || 1;
+            var k = 0;
+            while (k < STEPS.length - 1 && fit * STEPS[k + 1] <= real * 1.05) k++;
+            return k;
+        }
+
+        function apply(next) {
+            next = Math.max(0, Math.min(maxStep(), next));
+            var cx = (view.scrollLeft + view.clientWidth / 2) / view.scrollWidth;
+            var cy = (view.scrollTop + view.clientHeight / 2) / view.scrollHeight;
+            step = next;
+            img.style.width = step === 0 ? '100%' : (view.clientWidth * STEPS[step]) + 'px';
+            view.scrollLeft = cx * view.scrollWidth - view.clientWidth / 2;
+            view.scrollTop = cy * view.scrollHeight - view.clientHeight / 2;
+            out.textContent = step === 0 ? 'Fit' : Math.round(STEPS[step] * 100) + '%';
+            minus.disabled = step === 0;
+            plus.disabled = step >= maxStep();
+        }
+
+        fig.querySelectorAll('[data-zoom]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var d = Number(b.dataset.zoom);
+                apply(d === 0 ? 0 : step + d);
+            });
+        });
+
+        // Keyboard: + / - / 0 while the board has focus.
+        view.addEventListener('keydown', function (e) {
+            if (e.key === '+' || e.key === '=') { apply(step + 1); e.preventDefault(); }
+            if (e.key === '-' || e.key === '_') { apply(step - 1); e.preventDefault(); }
+            if (e.key === '0') { apply(0); e.preventDefault(); }
+        });
+
+        // Drag to pan.
+        var sx, sy, sl, st, dragging = false;
+        view.addEventListener('pointerdown', function (e) {
+            if (e.button !== 0) return;
+            dragging = true; sx = e.clientX; sy = e.clientY; sl = view.scrollLeft; st = view.scrollTop;
+            view.classList.add('is-dragging');
+        });
+        window.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            view.scrollLeft = sl - (e.clientX - sx);
+            view.scrollTop = st - (e.clientY - sy);
+        });
+        window.addEventListener('pointerup', function () {
+            dragging = false; view.classList.remove('is-dragging');
+        });
+        // Double-click zooms in on that spot.
+        view.addEventListener('dblclick', function () { apply(step >= maxStep() ? 0 : step + 1); });
+
+        window.addEventListener('resize', function () { apply(step); });
+        if (img.complete) apply(0); else img.addEventListener('load', function () { apply(0); });
+    });
+    </script>
     <script src="../assets/js/site-controls.js"></script>
 </body>
+
 </html>
