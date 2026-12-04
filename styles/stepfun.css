@@ -23,7 +23,7 @@
     padding: 20px 22px 22px;
     border-radius: 14px;
     background: #fff;
-    box-shadow: 0 8px 26px rgba(42, 42, 42, 0.06);
+    box-shadow: 0 0 0 1px var(--line);
     border-top: 3px solid var(--pink);
 }
 
@@ -46,7 +46,7 @@
 .sf-brief-card p {
     font-size: 0.92rem;
     line-height: 1.7;
-    color: rgba(42, 42, 42, 0.8);
+    color: rgba(23, 23, 27, 0.8);
 }
 
 /* The work at a glance: one chip per flow, linking to its section. */
@@ -64,7 +64,7 @@
     padding: 8px 14px;
     border-radius: 999px;
     background: #fff;
-    border: 1px solid rgba(42, 42, 42, 0.12);
+    border: 1px solid rgba(23, 23, 27, 0.12);
     font-size: 0.82rem;
     color: var(--ink);
     text-decoration: none;
@@ -92,7 +92,7 @@
     padding: 22px 22px 24px;
     border-radius: 14px;
     background: #fff;
-    box-shadow: 0 8px 26px rgba(42, 42, 42, 0.05);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .sf-chapter-num {
@@ -113,13 +113,13 @@
     height: 2px;
     margin: 10px 0 12px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--pink), var(--sky));
+    background: var(--pink-deep);
 }
 
 .sf-chapter p {
     font-size: 0.9rem;
     line-height: 1.75;
-    color: rgba(42, 42, 42, 0.75);
+    color: var(--ink-2);
 }
 
 /* ===== A flow, as a path of steps ===== */
@@ -140,10 +140,10 @@
     padding: 16px 16px 18px;
     border-radius: 14px;
     background: #fff;
-    box-shadow: 0 6px 18px rgba(42, 42, 42, 0.05);
+    box-shadow: 0 0 0 1px var(--line);
     font-size: 0.86rem;
     line-height: 1.6;
-    color: rgba(42, 42, 42, 0.78);
+    color: rgba(23, 23, 27, 0.78);
 }
 
 .sf-path li::before {
@@ -188,7 +188,7 @@
     letter-spacing: 0.18em;
     font-size: 0.62rem;
     font-weight: bold;
-    color: rgba(42, 42, 42, 0.7);
+    color: var(--ink-2);
 }
 
 .sf-edges ul {
@@ -218,7 +218,7 @@
     border-radius: 16px;
     overflow: hidden;
     background: #3d3d3d;
-    box-shadow: 0 14px 40px rgba(42, 42, 42, 0.14);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .sf-board-bar {
@@ -322,7 +322,7 @@
 .sf-part {
     margin-top: 40px;
     padding-top: 24px;
-    border-top: 1px dashed rgba(42, 42, 42, 0.14);
+    border-top: 1px dashed rgba(23, 23, 27, 0.14);
 }
 
 .sf-part h3 {
@@ -333,12 +333,12 @@
 .sf-part h3 small {
     margin-left: 8px;
     font-size: 0.8rem;
-    color: rgba(42, 42, 42, 0.6);
+    color: rgba(23, 23, 27, 0.6);
 }
 
 .sf-part > p {
     margin-top: 8px;
-    color: rgba(42, 42, 42, 0.72);
+    color: rgba(23, 23, 27, 0.72);
     font-size: 0.95rem;
 }
 
@@ -352,3 +352,28 @@
 @media (prefers-reduced-motion: reduce) {
     .sf-map a, .sf-zoom button { transition: none; }
 }
+
+/* ===== Document finish =====
+   The brief reads as three columns of a fact sheet rather than
+   three floating cards. */
+.sf-brief { gap: 0; border-top: 1px solid var(--ink); }
+.sf-brief-card {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: none;
+    padding: 16px 24px 4px 0;
+}
+.sf-brief-card + .sf-brief-card { padding-left: 24px; border-left: 1px solid var(--line); }
+.sf-brief-label,
+.sf-brief-card:nth-child(2) .sf-brief-label,
+.sf-brief-card:nth-child(3) .sf-brief-label {
+    font-family: var(--font-mono) !important;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--pink-deep);
+}
+.sf-brief-card p { font-size: 15px; color: var(--ink-2); }
+.sf-part { border-top: 1px solid var(--line); }
+.sf-part h3 { font-weight: 600; }

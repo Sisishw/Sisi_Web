@@ -49,25 +49,25 @@
   var ITEMS = [
     /* ===== SURFACE — the loud, outdoor, competitive ones ===== */
     {
-      title: 'Tennis', tag: 'Varsity',
+      icon: 'tennis', title: 'Tennis', tag: 'Varsity',
       x: 168, y: 232, w: 250, h: 195, rot: -0.8,
-      note: 'Picked it up my first week of high school and finished as a varsity player. We took the championship — the first one in fourteen years.',
+      note: 'Picked it up my first week of high school and finished as a varsity player. We took the championship, the first one in fourteen years.',
       images: ['tennis.jpg', 'pond/tennis-2.webp', 'pond/tennis-3.webp', 'pond/tennis-4.webp']
     },
     {
-      title: 'Volleyball', tag: 'Varsity',
+      icon: 'volleyball', title: 'Volleyball', tag: 'Varsity',
       x: 636, y: 151, w: 225, h: 250, rot: 3.5,
       note: 'Taught myself the basics in 9th grade out of pure stubbornness, made varsity, finished second at a major tournament. Still playing intramural.',
       images: ['volleyball.jpg', 'pond/volleyball-2.webp']
     },
     {
-      title: 'Track & Field', tag: 'Varsity',
+      icon: 'track', title: 'Track & Field', tag: 'Varsity',
       x: 1085, y: 268, w: 245, h: 200, rot: 3.7,
       note: 'The sport where I found out I had a natural talent. No formal training, first place two years running, then top five throughout the circuit.',
       images: ['tandf.jpeg', 'pond/track-2.webp']
     },
     {
-      title: 'Art & Drawing', tag: 'Self-learned',
+      icon: 'art', title: 'Art & Drawing', tag: 'Self-learned',
       x: 1567, y: 207, w: 255, h: 215, rot: -2.2,
       note: 'On the school art team through high school, with work exhibited internationally and a few pieces that picked up awards. Still the fastest way I have of saying something.',
       images: ['drawing2.jpg', 'pond/drawing-a.webp', 'pond/drawing-b.webp', 'pond/drawing-c.webp',
@@ -76,30 +76,30 @@
     {
       kind: 'note',
       x: 2056, y: 292, w: 330, rot: -1.3,
-      html: 'Everything here floats. Drag anywhere to swim, and the deeper you go the quieter it gets.<br><em>— none of this was assigned</em>'
+      html: 'Everything here floats. Drag anywhere to swim, and the deeper you go the quieter it gets.<br><em>none of this was assigned</em>'
     },
 
     /* ===== MID WATER — the slow, indoor, practised ones ===== */
     {
-      title: 'Peking Opera', tag: 'Since 1st grade',
+      icon: 'opera', title: 'Peking Opera', tag: 'Since 1st grade',
       x: 339, y: 811, w: 235, h: 235, rot: 2.6,
       note: 'Learning it since first grade. I have performed abroad and at the National Theatre, and kept performing at international events through high school.',
       images: ['oprea.jpg']
     },
     {
-      title: 'Calligraphy', tag: 'Certified',
+      icon: 'calligraphy', title: 'Calligraphy', tag: 'Certified',
       x: 855, y: 747, w: 250, h: 195, rot: 0.0,
       note: 'Started in first grade, certified later. In high school I ran calligraphy for the Chinese Culture Club, especially around Lunar New Year.',
       images: ['shufa.jpg']
     },
     {
-      title: 'Piano', tag: 'Since age five',
+      icon: 'piano', title: 'Piano', tag: 'Since age five',
       x: 1331, y: 723, w: 240, h: 225, rot: 1.2,
       note: 'Five years old, then a long break, then self-teaching hard classical pieces to audition for the school music team. Two years of auditions before I got the spot.',
       images: ['piano.jpg', 'pond/piano-2.webp']
     },
     {
-      title: 'Crochet', tag: 'Quiet hours',
+      icon: 'crochet', title: 'Crochet', tag: 'Quiet hours',
       x: 1819, y: 692, w: 220, h: 230, rot: -4.5,
       note: 'Taught myself in my last year of high school. It is the hobby I reach for when I need my head to go quiet.',
       images: ['crochet.jpg']
@@ -107,7 +107,7 @@
 
     /* ===== THE BOTTOM ===== */
     {
-      title: 'Scuba Diving', tag: 'Advanced certified',
+      icon: 'diving', title: 'Scuba Diving', tag: 'Advanced certified',
       x: 545, y: 1290, w: 330, h: 250, rot: -3.1,
       note: 'Advanced certified. Being underwater is the closest thing I know to entering a different world, and it is where the rest of this page came from.',
       images: ['diving.jpg']
@@ -189,11 +189,106 @@
 
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 
+
+  /* ============================================================
+     COVERS
+     Each interest is shown by a small drawing of its own, set on a
+     tile like a label in a specimen drawer; the photos wait inside
+     for the viewer. Drawn on a 120 x 120 grid, ink lines with
+     pink and blue fills.
+     ============================================================ */
+  var INK = '#17171B', PK = '#FF8FB8', PKS = '#FFE4EE', BL = '#4E8BC4', BLS = '#E2EFFC', BLD = '#1D4F86';
+  function svg(inner) {
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke="' + INK +
+           '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+  }
+  var ICONS = {
+    tennis: svg(
+      '<ellipse cx="50" cy="46" rx="24" ry="30" transform="rotate(-35 50 46)" fill="#fff"/>' +
+      '<path d="M36 30 L66 64 M30 42 L58 72 M44 24 L72 56 M58 22 L34 64 M68 30 L44 72 M48 20 L28 52" stroke-width="1.4" opacity=".5"/>' +
+      '<path d="M66 72 L88 100" stroke-width="7"/>' +
+      '<circle cx="90" cy="38" r="12" fill="' + PK + '"/>' +
+      '<path d="M80 31 Q90 38 80 46 M100 31 Q90 38 100 46" stroke="#fff" stroke-width="2"/>'),
+    volleyball: svg(
+      '<circle cx="60" cy="58" r="32" fill="#fff"/>' +
+      '<path d="M60 26 Q46 50 60 58 Q74 66 88 46" />' +
+      '<path d="M60 58 Q56 76 70 89" />' +
+      '<path d="M60 58 Q42 62 30 52" />' +
+      '<path d="M60 26 Q46 50 60 58 L30 52 Q36 34 60 26 Z" fill="' + BL + '" stroke="none" opacity=".9"/>' +
+      '<path d="M60 58 Q74 66 88 46 Q94 68 70 89 Q56 76 60 58 Z" fill="' + PK + '" stroke="none" opacity=".9"/>' +
+      '<circle cx="60" cy="58" r="32"/>' +
+      '<path d="M44 102 h32" stroke-width="2" opacity=".35"/>'),
+    track: svg(
+      '<rect x="16" y="34" width="88" height="52" rx="26" fill="' + BLS + '"/>' +
+      '<rect x="26" y="44" width="68" height="32" rx="16" fill="#fff"/>' +
+      '<rect x="36" y="54" width="48" height="12" rx="6" fill="' + PKS + '"/>' +
+      '<path d="M60 34 v10" stroke="' + PK + '" stroke-width="3"/>' +
+      '<path d="M86 22 v20 M86 22 h14 l-4 5 l4 5 h-14" fill="' + PK + '"/>'),
+    art: svg(
+      '<path d="M22 92 C34 70 48 86 60 70 S84 64 96 82" stroke="' + BL + '" stroke-width="5"/>' +
+      '<path d="M30 30 C42 26 50 40 62 36" stroke="' + PK + '" stroke-width="5"/>' +
+      '<path d="M78 18 L96 36 L52 80 L32 86 L38 66 Z" fill="#fff"/>' +
+      '<path d="M38 66 L52 80 M70 26 L88 44"/>' +
+      '<path d="M32 86 L36 74 L44 82 Z" fill="' + INK + '"/>'),
+    opera: svg(
+      '<path d="M60 18 C86 18 96 38 94 60 C92 86 76 102 60 102 C44 102 28 86 26 60 C24 38 34 18 60 18 Z" fill="#fff"/>' +
+      '<path d="M60 18 C70 34 70 50 60 60 C50 50 50 34 60 18 Z" fill="' + PK + '"/>' +
+      '<path d="M34 48 Q44 38 54 48 M66 48 Q76 38 86 48" stroke-width="4"/>' +
+      '<path d="M36 54 Q44 62 52 54 Z M68 54 Q76 62 84 54 Z" fill="' + INK + '"/>' +
+      '<path d="M32 66 Q40 78 46 70 M88 66 Q80 78 74 70" stroke="' + BL + '" stroke-width="4"/>' +
+      '<path d="M50 84 Q60 90 70 84" stroke="' + PK + '" stroke-width="4"/>'),
+    calligraphy: svg(
+      '<rect x="20" y="22" width="56" height="78" rx="2" fill="#fff"/>' +
+      '<text x="48" y="78" text-anchor="middle" font-size="50" fill="' + INK + '" stroke="none" ' +
+        'font-family="\'Songti SC\',\'STSong\',\'Noto Serif CJK SC\',\'SimSun\',serif">書</text>' +
+      '<rect x="62" y="80" width="10" height="10" fill="' + PK + '" stroke="none"/>' +
+      '<path d="M96 16 L90 70" stroke-width="5"/>' +
+      '<path d="M86 70 L94 70 L91 88 Q90 92 89 88 Z" fill="' + INK + '"/>'),
+    piano: svg(
+      '<rect x="14" y="30" width="92" height="60" rx="4" fill="#fff"/>' +
+      '<path d="M27 30 V90 M40 30 V90 M53 30 V90 M66 30 V90 M79 30 V90 M92 30 V90" stroke-width="2"/>' +
+      '<path d="M23 30 h8 v34 h-8 Z M36 30 h8 v34 h-8 Z M62 30 h8 v34 h-8 Z M75 30 h8 v34 h-8 Z M88 30 h8 v34 h-8 Z" fill="' + INK + '" stroke="none"/>' +
+      '<path d="M40 64 h13 v26 h-13 Z" fill="' + PK + '" stroke="none" opacity=".85"/>' +
+      '<path d="M84 14 v12 M84 14 l8 -2" stroke="' + BL + '"/><circle cx="81" cy="27" r="3.5" fill="' + BL + '" stroke="none"/>'),
+    crochet: svg(
+      '<circle cx="54" cy="66" r="30" fill="' + PK + '"/>' +
+      '<path d="M28 54 Q54 44 80 58 M26 68 Q54 56 84 72 M32 82 Q56 70 80 86 M44 38 Q36 64 48 94 M64 37 Q74 66 62 95" stroke="#fff" stroke-width="2.4"/>' +
+      '<circle cx="54" cy="66" r="30"/>' +
+      '<path d="M84 72 C96 80 100 96 88 102 S70 96 78 88" stroke="' + PK + '"/>' +
+      '<path d="M98 14 L72 54" stroke="' + BL + '" stroke-width="4"/>' +
+      '<path d="M72 54 q-4 4 0 6" stroke="' + BL + '" stroke-width="3"/>'),
+    diving: svg(
+      '<path d="M18 52 Q18 36 34 36 H86 Q102 36 102 52 V60 Q102 76 86 76 H72 L66 68 H54 L48 76 H34 Q18 76 18 60 Z" fill="' + BLS + '"/>' +
+      '<path d="M28 44 H52 V68 H34 Q28 68 28 62 Z M68 44 H92 V62 Q92 68 86 68 H68 Z" fill="#fff"/>' +
+      '<path d="M34 50 L42 58" stroke="' + BL + '" stroke-width="2"/>' +
+      '<path d="M74 50 L82 58" stroke="' + BL + '" stroke-width="2"/>' +
+      '<path d="M102 56 h6 V30" stroke-width="4"/>' +
+      '<circle cx="104" cy="18" r="5" fill="#fff"/><circle cx="96" cy="8" r="3" fill="#fff"/>' +
+      '<path d="M22 96 Q40 88 58 96 T94 96" stroke="' + BL + '" opacity=".6"/>')
+  };
+  var TILES = [PKS, BLS, '#F3F1ED'];
+
+  function coverFor(item, i) {
+    var wrap = document.createElement('div');
+    wrap.className = 'pg-cover';
+    wrap.style.setProperty('--h', item.h + 'px');
+    wrap.style.background = TILES[i % TILES.length];
+    var n = item.images.length;
+    wrap.innerHTML =
+      '<span class="pg-cover-no">No. ' + ('0' + (item.no)).slice(-2) + '</span>' +
+      (ICONS[item.icon] || '') +
+      '<span class="pg-cover-count">' + n + (n === 1 ? ' photo' : ' photos') + ' &rarr;</span>';
+    return wrap;
+  }
+
   /* ============================================================
      BUILD THE WORLD
      ============================================================ */
   world.style.width  = WORLD.w + 'px';
   world.style.height = WORLD.h + 'px';
+
+  var counter = 0;
+  ITEMS.forEach(function (item) { if (item.kind !== 'note') item.no = ++counter; });
 
   ITEMS.forEach(function (item, i) {
     var el = document.createElement(item.kind === 'note' ? 'div' : 'button');
@@ -222,7 +317,7 @@
       el.type = 'button';
       el.style.cssText += ';padding:0;border:0;background:none;font:inherit;text-align:left;';
       el.setAttribute('aria-label',
-        item.title + (item.images.length > 1 ? ' — ' + item.images.length + ' images' : ''));
+        item.title + (item.images.length > 1 ? ', ' + item.images.length + ' images' : ''));
 
       var stack = document.createElement('div');
       stack.className = 'pg-stack';
@@ -245,13 +340,7 @@
 
       var card = document.createElement('div');
       card.className = 'pg-card is-top';
-      var img = document.createElement('img');
-      img.src = resolveSrc(item.images[0]);
-      img.alt = item.title;
-      img.loading = 'lazy';
-      img.draggable = false;
-      img.style.setProperty('--h', item.h + 'px');
-      card.appendChild(img);
+      card.appendChild(coverFor(item, i));
       stack.appendChild(card);
 
       tilt.appendChild(stack);
@@ -561,13 +650,13 @@
      shadows, so the whole page dims together as you sink.
      ============================================================ */
   var WATER = [
-    [0.00, [255, 244, 249]],
-    [0.09, [255, 226, 238]],
-    [0.22, [206, 231, 252]],
-    [0.42, [150, 203, 252]],
-    [0.62, [ 78, 139, 196]],
-    [0.80, [ 30,  80, 128]],
-    [1.00, [  6,  26,  48]]
+    [0.00, [251, 250, 248]],
+    [0.12, [255, 238, 245]],
+    [0.30, [226, 239, 252]],
+    [0.52, [186, 215, 243]],
+    [0.74, [126, 171, 216]],
+    [0.90, [ 66, 118, 172]],
+    [1.00, [ 29,  79, 134]]
   ];
 
   function mix(a, b, t) {
@@ -592,12 +681,12 @@
   function rgb(c)        { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
   function rgba(c, a)    { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
 
-  var INK_LIGHT = [42, 42, 42];
-  var INK_DARK  = [233, 244, 255];
+  var INK_LIGHT = [23, 23, 27];
+  var INK_DARK  = [251, 250, 248];
   var CARD_TOP  = [255, 255, 255];
-  var CARD_DEEP = [14, 42, 66];
-  var ACC_TOP   = [255, 153, 190];
-  var ACC_DEEP  = [255, 194, 217];
+  var CARD_DEEP = [255, 255, 255];   /* cards stay paper all the way down */
+  var ACC_TOP   = [194, 24, 91];
+  var ACC_DEEP  = [255, 143, 184];
 
   var WATER_SAMPLES = 6;
   var waterEl = document.querySelector('.pg-water');
@@ -900,7 +989,7 @@
     }
     peek(peekNext, lbIndex + 1, n > 1);
     peek(peekPrev, lbIndex - 1, n > 2);
-    stageImg.alt = lbItem.title + (n > 1 ? ' — ' + (lbIndex + 1) : '');
+    stageImg.alt = lbItem.title + (n > 1 ? ', ' + (lbIndex + 1) : '');
     stageMeta.textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' +
                             String(n).padStart(2, '0');
 

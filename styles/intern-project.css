@@ -17,10 +17,10 @@
 :root {
     --ink: #2B4A6F;
     --ink-soft: #435C79;
-    --pink: #FF99BE;              /* fills, lines */
+    --pink: #FF8FB8;              /* fills, lines */
     --blue: #96CBFC;              /* fills, lines */
-    --pink-text: #A3285F;         /* the same pink, readable as text */
-    --blue-text: #2A5A88;
+    --pink-text: #C2185B;         /* the same pink, readable as text */
+    --blue-text: #1D4F86;
     --paper: #FAF6F3;
 }
 
@@ -49,7 +49,7 @@ body {
     text-decoration: none;
     color: var(--ink);
     background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(42, 42, 42, 0.1);
+    border: 1px solid rgba(23, 23, 27, 0.1);
     padding: 10px 18px;
     border-radius: 30px;
     font-size: 0.85rem;
@@ -61,7 +61,7 @@ body {
 
 .back-button a:hover {
     background: var(--pink);
-    color: #2a2a2a;
+    color: #17171B;
     transform: translateX(-4px);
     box-shadow: 0 6px 22px rgba(255, 153, 190, 0.4);
 }

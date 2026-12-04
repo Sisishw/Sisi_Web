@@ -116,9 +116,39 @@
     });
   }
 
+  /* ---------- Contents rail ----------
+     Shown once the title block has scrolled away, and marks the
+     section currently being read. */
+  function initContents() {
+    var nav = document.querySelector('.case-jumpnav');
+    if (!nav) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    var hero = document.querySelector('.case-hero');
+
+    function update() {
+      var vh = window.innerHeight;
+      var heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
+      nav.classList.toggle('is-shown', heroBottom < vh * 0.35);
+
+      var active = -1;
+      targets.forEach(function (t, i) {
+        if (t && t.getBoundingClientRect().top < vh * 0.4) active = i;
+      });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === active); });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
   function init() {
     initLightbox();
     initSliders();
+    initContents();
     // Measure prose only once webfonts have settled — line heights
     // shift on font swap and would give a false "fits" reading.
     if (document.fonts && document.fonts.ready) {

@@ -4,150 +4,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Typographic Systems | Portfolio</title>
+    <title>Typographic Systems | Sisi Wang</title>
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <link rel="stylesheet" href="../assets/css/case-study.css">
     <link rel="stylesheet" href="../styles/type.css">
-    <link rel="stylesheet" href="../assets/css/site-controls.css">
+    <link rel="stylesheet" href="../assets/css/site-controls.css?v=4">
 </head>
 
 <body>
-    <!-- Floating Back Button -->
+
     <div class="back-button">
-        <a href="projects.html">← Back</a>
+        <a href="projects.html">&larr; Back to Projects</a>
     </div>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <h1 class="hero-title">
-            <span class="title-line">Typographic</span>
-            <span class="title-line accent">Systems</span>
-        </h1>
-        <p class="hero-subtitle">A Semester of Exploration</p>
-        <div class="scroll-indicator">
-            <span>Scroll to explore</span>
-            <div class="scroll-arrow"></div>
+    <header class="case-hero">
+        <p class="case-kicker">Course Work &middot; A Semester of Exploration</p>
+        <h1 class="case-title">Typographic <em>Systems</em></h1>
+        <p class="case-subtitle">Explored grid-based typographic layouts and hierarchies through systematic design, understanding how type guides attention, creates rhythm, and communicates mood.</p>
+
+        <div class="case-meta">
+            <div class="meta-item">
+                <span class="meta-label">Term</span>
+                <span class="meta-value">Fall 2025</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Focus</span>
+                <span class="meta-value">Typography &middot; Grid Systems</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Also</span>
+                <span class="meta-value">Visual Hierarchy</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Scope</span>
+                <span class="meta-value">6 Projects</span>
+            </div>
         </div>
     </header>
 
-    <!-- Gallery Grid -->
-    <main class="gallery-container">
-        
-        <!-- Project 1 - PDF Viewer -->
-        <section class="project-card large">
-            <div class="card-header">
-                <span class="project-number">01</span>
+    <nav class="case-jumpnav" aria-label="Section navigation">
+        <a href="#micro">Micro/Macro</a>
+        <a href="#expressive">EXPRESSIVE Words</a>
+        <a href="#swiss">Swiss Poster</a>
+        <a href="#booklet1">Type Specimen Booklet 1</a>
+        <a href="#booklet2">Type Specimen Booklet 2</a>
+        <a href="#final">Final Type Specimen Booklet</a>
+    </nav>
+
+    <main class="case-sections">
+
+        <section class="case-section" id="micro">
+            <div class="section-head">
+                <span class="section-num">01</span>
                 <h2>Micro/Macro</h2>
+                <span class="section-tag">Poster</span>
             </div>
-            <div class="pdf-viewer">
-                <div class="pdf-scroll-container">
-                    <!-- Replace src with your actual PDF -->
-                    <iframe src="../assets/documents/macro.pdf" title="Micro/Macro Project"></iframe>
-                </div>
-                <div class="pdf-controls">
-                    <span class="pdf-hint">↕ Scroll to view</span>
-                </div>
+            <p class="section-intro">The goal is to communicate a holistic narrative about the design of two typefaces on micro and macro scales.</p>
+            <div class="pdf-frame">
+                <iframe src="../assets/documents/macro.pdf" title="Micro/Macro Project"></iframe>
             </div>
-            <p class="project-desc"> The goal is to communicate a wholistic narrative about the design of two typefaces on micro and macro scales.</p>
+            <p class="frame-hint">Scroll inside the document &middot; <a href="../assets/documents/macro.pdf" target="_blank" rel="noopener">open full size &#8599;</a></p>
         </section>
 
-        <!-- Project 2 - Image Gallery -->
-         <section class="project-card large">
-            <div class="card-header">
-                <span class="project-number">02</span>
+        <section class="case-section" id="expressive">
+            <div class="section-head">
+                <span class="section-num">02</span>
                 <h2>EXPRESSIVE Words</h2>
+                <span class="section-tag">Exercise</span>
             </div>
-            <div class="pdf-viewer">
-                <div class="pdf-scroll-container">
-                    <!-- Replace src with your actual PDF -->
-                    <iframe src="../assets/documents/expressive.pdf" title="Expressive Words Project"></iframe>
-                </div>
-                <div class="pdf-controls">
-                    <span class="pdf-hint">↕ Scroll to view</span>
-                </div>
+            <p class="section-intro">This is a small exercise on how to use different layouts to express the words chosen, by only using black and white.</p>
+            <div class="pdf-frame">
+                <iframe src="../assets/documents/expressive.pdf" title="Expressive Words Project"></iframe>
             </div>
-            <p class="project-desc"> 
-                This is a small exerice on how to use different layout to express the words chosen, by only using black and white. 
-            </p>
+            <p class="frame-hint">Scroll inside the document &middot; <a href="../assets/documents/expressive.pdf" target="_blank" rel="noopener">open full size &#8599;</a></p>
         </section>
 
-        <!-- Project 3 -->
-         <section class="project-card large">
-            <div class="card-header">
-                <span class="project-number">03</span>
+        <section class="case-section" id="swiss">
+            <div class="section-head">
+                <span class="section-num">03</span>
                 <h2>Swiss Poster</h2>
+                <span class="section-tag">Poster</span>
             </div>
-            <div class="pdf-viewer">
-                <div class="pdf-scroll-container">
-                    <!-- Replace src with your actual PDF -->
-                    <iframe src="../assets/documents/swiss.pdf" title="Swiss Poster Project"></iframe>
-                </div>
-                <div class="pdf-controls">
-                    <span class="pdf-hint">↕ Scroll to view</span>
-                </div>
+            <p class="section-intro">This is a project exploring Swiss poster style, by using different implementations of grids to create the different layouts of posters.</p>
+            <div class="pdf-frame">
+                <iframe src="../assets/documents/swiss.pdf" title="Swiss Poster Project"></iframe>
             </div>
-            <p class="project-desc"> 
-                This is a project exploring Swiss poster style, by using different implementation of grids to have different
-                the different layouts of posters. 
-            </p>
+            <p class="frame-hint">Scroll inside the document &middot; <a href="../assets/documents/swiss.pdf" target="_blank" rel="noopener">open full size &#8599;</a></p>
         </section>
 
-        <!-- Project 4 -->
-        <section class="project-card">
-            <div class="card-header">
-                <span class="project-number">04</span>
+        <section class="case-section" id="booklet1">
+            <div class="section-head">
+                <span class="section-num">04</span>
                 <h2>Type Specimen Booklet 1</h2>
+                <span class="section-tag">Draft 1</span>
             </div>
-            <div class="pdf-scroll-container">
-                    <!-- Replace src with your actual PDF -->
-                    <iframe src="../assets/documents/booklet1.pdf" title="Type Specimen Booklet Project"></iframe>
-                </div>
+            <p class="section-intro">This is the first draft of developing the final Type Specimen Booklet.</p>
+            <div class="pdf-frame">
+                <iframe src="../assets/documents/booklet1.pdf" title="Type Specimen Booklet Project"></iframe>
             </div>
-            <p class="project-desc">This is the first draft of developing the final type Specimen Booklet.</p>
+            <p class="frame-hint">Scroll inside the document &middot; <a href="../assets/documents/booklet1.pdf" target="_blank" rel="noopener">open full size &#8599;</a></p>
         </section>
 
-        <!-- Project 5 -->
-        <section class="project-card">
-            <div class="card-header">
-                <span class="project-number">05</span>
+        <section class="case-section" id="booklet2">
+            <div class="section-head">
+                <span class="section-num">05</span>
                 <h2>Type Specimen Booklet 2</h2>
+                <span class="section-tag">Draft 2</span>
             </div>
-            <div class="pdf-scroll-container">
-                    <!-- Replace src with your actual PDF -->
-                    <iframe src="../assets/documents/booklet2.pdf" title="Type Specimen Booklet Project"></iframe>
-                </div>
+            <p class="section-intro">This is the second draft of developing the final Type Specimen Booklet. For this draft, paisley is the overall topic of the layout.</p>
+            <div class="pdf-frame">
+                <iframe src="../assets/documents/booklet2.pdf" title="Type Specimen Booklet Project"></iframe>
             </div>
-            <p class="project-desc">This is the second draft of developing the final type Specimen Booklet, 
-                for this draft, paisley is the overal topic of the layout. 
-            </p>
+            <p class="frame-hint">Scroll inside the document &middot; <a href="../assets/documents/booklet2.pdf" target="_blank" rel="noopener">open full size &#8599;</a></p>
         </section>
 
-        <!-- Project 7 -->
-         <section class="project-card large">
-            <div class="card-header">
-                <span class="project-number">06</span>
+        <section class="case-section" id="final">
+            <div class="section-head">
+                <span class="section-num">06</span>
                 <h2>Final Type Specimen Booklet</h2>
+                <span class="section-tag">Final</span>
             </div>
-            <div class="pdf-viewer">
-                <div class="pdf-scroll-container">
-                    <!-- Replace src with your actual PDF -->
-                    <iframe src="../assets/documents/booklet3.pdf" title="Type Specimen Booklet Project"></iframe>
-                </div>
-                <div class="pdf-controls">
-                    <span class="pdf-hint">↕ Scroll to view</span>
-                </div>
+            <p class="section-intro">This is the final version of the Type Specimen Booklet, specifically the typeface is Snell Roundhand.</p>
+            <div class="reasoning-box">
+                <span class="reasoning-label">Design Notes</span>
+                <p>Used Adobe Jenson Pro for the text/body for readability.</p>
             </div>
-            <p class="project-desc"> 
-                This is the final version of the Type Specimen Booklet, specifically the typeface is Snell Roundhand. 
-                Used of Adobe Jenson pro for the text/body for readability. 
-            </p>
+            <div class="pdf-frame">
+                <iframe src="../assets/documents/booklet3.pdf" title="Type Specimen Booklet Project"></iframe>
+            </div>
+            <p class="frame-hint">Scroll inside the document &middot; <a href="../assets/documents/booklet3.pdf" target="_blank" rel="noopener">open full size &#8599;</a></p>
         </section>
+
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>Typographic Systems • Fall 2025</p>
+    <a href="#" class="to-top">&uarr; Back to top</a>
+
+    <footer class="site-footer">
+        <div class="footer-line"></div>
+        <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
+        <p class="footer-year">&copy; 2026 All Rights Reserved</p>
     </footer>
 
-    <script src="../assets/js/site-controls.js"></script>
+    <script src="../assets/js/site-controls.js?v=4"></script>
+    <script src="../assets/js/case-study.js"></script>
 </body>
 </html>

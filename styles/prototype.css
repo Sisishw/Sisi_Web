@@ -15,7 +15,7 @@
 /* Slider sits inside the card, so pad it away from the edge. */
 .stage-slider .slider-controls {
     padding: 12px 0 14px;
-    border-top: 1px solid rgba(42, 42, 42, 0.06);
+    border-top: 1px solid rgba(23, 23, 27, 0.06);
 }
 
 /* Frame hint belongs to the stage above it, not the next section. */

@@ -7,11 +7,10 @@
     <title>Contact - Sisi Wang</title>
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
     <link rel="stylesheet" href="../styles/contact.css">
-    <link rel="stylesheet" href="../assets/css/site-controls.css">
+    <link rel="stylesheet" href="../assets/css/site-controls.css?v=4">
 </head>
 
 <body>
-    <div class="cursor-dot" id="cursorDot"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <header>
@@ -32,8 +31,8 @@
             <div class="typewriter-line">
                 <span id="typewriter"></span><span class="cursor"></span>
             </div>
-            <div class="scroll-indicator" onclick="document.querySelector('.contact-info-section').scrollIntoView({behavior:'smooth'})">
-                <span>&darr;</span>
+            <div class="scroll-indicator" role="button" tabindex="0" aria-label="Scroll to contact information" onclick="document.querySelector('.contact-info-section').scrollIntoView({behavior:'smooth'})">
+                <span class="cue-text">Scroll</span><span class="cue-line"></span>
             </div>
         </div>
     </header>
@@ -77,10 +76,6 @@
     <section class="message-builder-section">
         <div class="builder-container">
             <div class="builder-wrapper fade-in-element">
-                <div class="corner-accent tl"></div>
-                <div class="corner-accent tr"></div>
-                <div class="corner-accent bl"></div>
-                <div class="corner-accent br"></div>
 
                 <div class="builder-top">
                     <div class="section-header">
@@ -150,71 +145,24 @@
     <script>
         document.addEventListener("DOMContentLoaded", function () {
 
-            // ===== CUSTOM CURSOR =====
-            // A single dot follows the pointer — the trailing crosshair
-            // layer was removed along with the animated background.
-            const dot = document.getElementById('cursorDot');
-            let cx = -100, cy = -100;
-
-            document.addEventListener('mousemove', (e) => {
-                cx = e.clientX;
-                cy = e.clientY;
-            });
-
-            function animateCursor() {
-                dot.style.left = cx + 'px';
-                dot.style.top = cy + 'px';
-                requestAnimationFrame(animateCursor);
-            }
-            animateCursor();
-
-            // Hover expand on interactive elements.
-            // Delegated from the document rather than bound element-by-element,
-            // so controls added after load are covered too — the language
-            // toggle is injected into the navbar by site-controls.js.
-            const INTERACTIVE = 'a, button, .topic-chip, input, textarea, .tile-link-overlay, .menu-toggle, [role="button"]';
-            let hovered = null;
-
-            document.addEventListener('mouseover', (e) => {
-                const el = e.target instanceof Element ? e.target.closest(INTERACTIVE) : null;
-                if (el === hovered) return;
-                hovered = el;
-                dot.classList.toggle('hover', !!el);
-            });
-
-            document.documentElement.addEventListener('mouseleave', () => {
-                hovered = null;
-                dot.classList.remove('hover');
-            });
-
-            // Grow the dot over content sections
-            const sectionEls = document.querySelectorAll('.contact-info-section, .message-builder-section, .builder-wrapper, .info-tile, .funfact-panel');
-            sectionEls.forEach(el => {
-                el.addEventListener('mouseenter', () => dot.classList.add('on-section'));
-                el.addEventListener('mouseleave', () => dot.classList.remove('on-section'));
-            });
-
-            // ===== SCROLL PROGRESS =====
+            // ===== SCROLL: progress, cue and hero, eased in one frame =====
             const progressBar = document.getElementById('scrollProgress');
-            window.addEventListener('scroll', () => {
-                const docH = document.documentElement.scrollHeight - window.innerHeight;
-                const progress = docH > 0 ? Math.min(window.scrollY / docH, 1) : 0;
-                progressBar.style.width = (progress * 100) + '%';
-            });
-
-            // ===== SCROLL INDICATOR FADE =====
             const scrollIndicator = document.querySelector('.scroll-indicator');
-            window.addEventListener('scroll', () => {
-                scrollIndicator.style.opacity = window.scrollY > 100 ? '0' : '1';
-            });
-
-            // ===== PARALLAX HERO =====
-            const heroTitle = document.querySelector('.hero-title');
-            window.addEventListener('scroll', () => {
+            const heroInner = document.querySelector('.hero-section');
+            let ticking = false;
+            function onScroll() {
+                ticking = false;
                 const s = window.scrollY;
-                heroTitle.style.transform = 'translateY(' + (s * 0.4) + 'px)';
-                heroTitle.style.opacity = 1 - (s / 500);
-            });
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                progressBar.style.transform = 'scaleX(' + (docH > 0 ? Math.min(s / docH, 1) : 0) + ')';
+                scrollIndicator.classList.toggle('is-gone', s > 80);
+                const k = Math.min(s / 600, 1);
+                heroInner.style.setProperty('--hk', k.toFixed(3));
+            }
+            window.addEventListener('scroll', () => {
+                if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+            }, { passive: true });
+            onScroll();
 
             // ===== MOBILE MENU =====
             document.getElementById('mobile-menu').addEventListener('click', () => {
@@ -242,19 +190,6 @@
                 entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
             }, { threshold: 0.15 });
             document.querySelectorAll('.topic-pool, .message-compose').forEach(el => bObs.observe(el));
-
-            // ===== MAGNETIC TILT ON TILES =====
-            document.querySelectorAll('.info-tile').forEach(tile => {
-                tile.addEventListener('mousemove', (e) => {
-                    const rect = tile.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    tile.style.transform = 'perspective(600px) rotateX(' + (-(y / rect.height) * 6) + 'deg) rotateY(' + ((x / rect.width) * 6) + 'deg) translateY(-4px)';
-                });
-                tile.addEventListener('mouseleave', () => {
-                    tile.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
-                });
-            });
 
             // ===== TYPEWRITER =====
             const prompts = [
@@ -321,10 +256,11 @@
                 const ph = dropZone.querySelector('.placeholder-text');
                 if (ph) ph.style.display = selectedTopics.length ? 'none' : 'block';
                 dropZone.querySelectorAll('.dropped-chip').forEach(c => c.remove());
+                document.querySelectorAll('.topic-chip').forEach(c => c.classList.toggle('is-picked', selectedTopics.includes(c.dataset.topic)));
                 selectedTopics.forEach(topic => {
                     const chip = document.createElement('div');
                     chip.className = 'dropped-chip';
-                    chip.innerHTML = topic + ' <span class="remove-chip">&times;</span>';
+                    chip.innerHTML = topic + ' <button type="button" class="remove-chip" aria-label="Remove ' + topic + '">&times;</button>';
                     chip.querySelector('.remove-chip').addEventListener('click', () => removeTopic(topic));
                     dropZone.appendChild(chip);
                 });
@@ -440,18 +376,9 @@
             });
         });
 
-        // === Navbar fade on scroll ===
-        (function () {
-            const navbar = document.querySelector('.navbar');
-            window.addEventListener('scroll', () => {
-                const opacity = Math.max(0, 1 - window.scrollY / 150);
-                navbar.style.opacity = opacity;
-                navbar.style.pointerEvents = opacity < 0.05 ? 'none' : '';
-            }, { passive: true });
-        })();
     </script>
 
-    <script src="../assets/js/site-controls.js"></script>
+    <script src="../assets/js/site-controls.js?v=4"></script>
 </body>
 
 </html>

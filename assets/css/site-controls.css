@@ -7,7 +7,7 @@
 /* --- Chonburi + Dancing Script (free, Google Fonts) ---
    Chonburi backs font option #2; Dancing Script is used only for the
    "Pond" nav item and that page's title (see .nav-pond below). */
-@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Dancing+Script:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Dancing+Script:wght@600;700&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 
 /* ============================================================
    GLOBAL SCALE
@@ -79,7 +79,7 @@
 /* English (default language) */
 :root,
 html.font-helvetica {
-  --site-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --site-font: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 html.font-chonburi {
   --site-font: 'Chonburi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -298,34 +298,410 @@ a.nav-pond:hover .pond-doodle-arrow { animation-duration: 0.9s; animation-delay:
     padding: 48px 30px;
     text-align: center;
     background:
-      radial-gradient(circle at 22% 15%, rgba(255, 153, 190, 0.30), transparent 55%),
-      radial-gradient(circle at 80% 85%, rgba(150, 203, 252, 0.30), transparent 55%),
-      #f8f4f1;
+      linear-gradient(180deg, #FFE4EE 0%, #FBFAF8 48%, #E2EFFC 100%);
   }
 
-  .dog-inner { max-width: 320px; }
-
-  .dog-icon {
-    width: 44px;
-    height: 44px;
-    margin: 0 auto 26px;
-    color: #A3285F;
+  .dog-inner {
+    max-width: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
-  .dog-icon svg { width: 100%; height: 100%; display: block; }
 
-  .dog-title {
-    font-size: 1.45rem;
-    font-weight: 600;
-    color: #2a2a2a;
+  body .dog-kicker {
+    font-family: 'Geist Mono', ui-monospace, monospace !important;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8A8A93;
+    margin: 0 0 22px;
+  }
+
+  /* ---- the bowl ---- */
+  .dog-bowl {
+    position: relative;
+    width: 200px;
+    height: 180px;
+    margin-bottom: 26px;
+  }
+  .dog-glass { width: 100%; height: 100%; display: block; overflow: visible; }
+  .dog-water {
+    fill: #E2EFFC;
+    animation: dogWave 3s linear infinite;
+  }
+  @keyframes dogWave { to { transform: translateX(-100px); } }
+
+  /* The swim lane runs between the two walls of the glass. */
+  .dog-swim {
+    position: absolute;
+    left: 42px;
+    right: 42px;
+    top: 92px;
+    height: 26px;
+    animation: dogBob 2.4s ease-in-out infinite;
+  }
+  .dog-fish {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 26px;
+    animation: dogLap 5s ease-in-out infinite;
+  }
+  .dog-fish svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .dog-fish .fish-tail {
+    transform-origin: 21px 9px;
+    transform-box: view-box;
+    animation: brandTail 0.36s ease-in-out infinite alternate;
+  }
+  /* Swims left (as drawn), bumps the glass, turns, swims right,
+     bumps again. Its width is taken off the lane so it stops at the
+     wall instead of passing through it. */
+  @keyframes dogLap {
+    0%   { left: calc(100% - 40px); transform: scaleX(1); }
+    42%  { left: 0;                 transform: scaleX(1) translateX(0); }
+    46%  { left: 0;                 transform: scaleX(1) translateX(3px) rotate(6deg); }
+    50%  { left: 0;                 transform: scaleX(-1); }
+    92%  { left: calc(100% - 40px); transform: scaleX(-1); }
+    96%  { left: calc(100% - 40px); transform: scaleX(-1) translateX(3px) rotate(6deg); }
+    100% { left: calc(100% - 40px); transform: scaleX(1); }
+  }
+  @keyframes dogBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+  .dog-bub {
+    position: absolute;
+    bottom: 50px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid #4E8BC4;
+    opacity: 0;
+    animation: dogBubble 3.2s ease-in infinite;
+  }
+  .dog-bub:nth-of-type(1) { left: 78px; }
+  .dog-bub:nth-of-type(2) { left: 112px; width: 5px; height: 5px; animation-delay: 1.1s; }
+  .dog-bub:nth-of-type(3) { left: 96px; width: 9px; height: 9px; animation-delay: 2.1s; }
+  @keyframes dogBubble {
+    0%   { opacity: 0; transform: translateY(0); }
+    15%  { opacity: 0.9; }
+    80%  { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-80px); }
+  }
+
+  /* ---- words ---- */
+  body .dog-title {
+    font-family: 'Instrument Serif', Georgia, serif !important;
+    font-weight: 400;
+    font-size: 2.1rem;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: #17171B;
     margin: 0 0 14px;
-    line-height: 1.4;
+  }
+  body .dog-title em {
+    font-family: 'Instrument Serif', Georgia, serif !important;
+    font-style: italic;
+    color: #C2185B;
+  }
+  .dog-text {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #4A4A52;
+    margin: 0 0 24px;
+  }
+  .dog-copy {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: #17171B;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .dog-copy:active { transform: scale(0.97); }
+  .dog-copy.is-done { background: #C2185B; }
+  body .dog-note {
+    margin: 16px 0 0;
+    font-family: 'Geist Mono', ui-monospace, monospace !important;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: #8A8A93;
   }
 
-  .dog-text {
-    font-family: 'Helvetica Neue', Arial, sans-serif !important;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: rgba(42, 42, 42, 0.7);
-    margin: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .dog-water, .dog-swim, .dog-fish, .dog-fish .fish-tail, .dog-bub { animation: none; }
+    .dog-fish { left: calc(50% - 20px); }
   }
 }
+
+/* ============================================================
+   DESIGN SYSTEM  (2026 refresh)
+   One set of tokens, type and chrome for every page. This file
+   loads last, so everything below sits on top of each page's own
+   stylesheet. Pink and blue stay the brand; ink and paper do the
+   quiet work around them.
+   ============================================================ */
+:root {
+  --ink: #17171B;
+  --ink-2: #4A4A52;
+  --ink-3: #8A8A93;
+  --paper: #FBFAF8;
+  --paper-2: #F3F1ED;
+  --line: rgba(23, 23, 27, 0.1);
+
+  --pink: #FF8FB8;
+  --pink-soft: #FFE4EE;
+  --pink-deep: #C2185B;
+  --blue: #4E8BC4;
+  --blue-soft: #E2EFFC;
+  --blue-deep: #1D4F86;
+
+  --font-sans: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+::selection { background: var(--pink); color: var(--ink); }
+
+/* The two faces that sit beside the site font. Specificity beats
+   `body *`, so these land even with the !important above. */
+body .serif, body .serif * { font-family: var(--font-serif) !important; font-weight: 400; }
+body .mono,  body .mono *  { font-family: var(--font-mono) !important; }
+
+/* ---------- Nav ----------
+   A brand mark on the left and a single pill of links on the
+   right. Solid enough to read over a photo, a colour field or
+   white, so it is the same on every page. */
+body .navbar {
+  position: fixed !important;
+  top: 18px !important;
+  left: 24px !important;
+  right: 24px !important;
+  width: auto !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  z-index: 1000 !important;
+  pointer-events: none !important;
+  background: none !important;
+  padding: 0 !important;
+  /* Some pages fade the nav out on scroll; it stays put now. */
+  opacity: 1 !important;
+}
+body .navbar > * { pointer-events: auto; }
+
+body .site-brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px 8px 11px;
+  border-radius: 999px;
+  background: rgba(251, 250, 248, 0.82);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+body .site-brand:hover { border-color: rgba(29, 79, 134, 0.25); background: #fff; }
+
+/* The brand doubles as the Home button: a small house tag says so,
+   and it turns pink on hover. On the home page itself it shows as
+   the current page, the way the other links do. */
+body .site-brand-name { font: inherit; }
+body .site-brand-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 3px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue-deep);
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.3s ease;
+}
+body .site-brand-home svg { width: 11px; height: 11px; display: block; }
+body .site-brand:hover .site-brand-home { background: var(--pink-deep); color: #fff; transform: translateX(2px); }
+body .site-brand:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 2px; }
+body .site-brand.is-current { background: var(--ink); border-color: var(--ink); color: #fff; }
+body .site-brand.is-current .site-brand-home { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+/* The home mark is the tab icon's fish, drawn flat. On hover it
+   swims a little way forward, flicks its tail and lets out bubbles. */
+body .site-brand-fish {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 17px;
+  flex: none;
+}
+body .site-brand-fish svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+body .site-brand-fish .fish-tail {
+  transform-origin: 21px 9px;
+  transform-box: view-box;
+}
+body .site-brand:hover .site-brand-fish svg { transform: translateX(3px) rotate(-4deg); }
+body .site-brand:hover .fish-tail { animation: brandTail 0.34s ease-in-out infinite alternate; }
+@keyframes brandTail {
+  from { transform: rotate(-16deg); }
+  to   { transform: rotate(16deg); }
+}
+body .site-brand-fish b {
+  position: absolute;
+  left: -2px;
+  top: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--blue);
+  opacity: 0;
+  pointer-events: none;
+}
+body .site-brand-fish b + b { width: 3px; height: 3px; top: 7px; left: -5px; }
+body .site-brand:hover .site-brand-fish b { animation: brandBubble 1.1s ease-out infinite; }
+body .site-brand:hover .site-brand-fish b + b { animation-delay: 0.45s; }
+@keyframes brandBubble {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  20%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-6px, -12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .site-brand:hover .site-brand-fish svg { transform: none; }
+  body .site-brand:hover .fish-tail,
+  body .site-brand:hover .site-brand-fish b { animation: none; }
+}
+
+body .navbar .nav-list {
+  list-style: none;
+  display: flex !important;
+  gap: 2px !important;
+  padding: 5px !important;
+  margin: 0 !important;
+  border-radius: 999px;
+  background: rgba(251, 250, 248, 0.82);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+body .navbar .nav-list li a {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--ink) !important;
+  text-decoration: none;
+  letter-spacing: -0.005em !important;
+  text-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+body .navbar .nav-list li a:not(.nav-pond) {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+body .navbar .nav-list li a:not(.nav-pond)::after { display: none !important; }
+body .navbar .nav-list li a:hover { background: var(--pink-soft); color: var(--pink-deep) !important; }
+body .navbar .nav-list li a.is-current { background: var(--ink); color: var(--paper) !important; }
+
+body .navbar .nav-list li a.nav-pond {
+  font-size: 18px !important;
+  padding: 4px 14px 6px;
+  transform: none;
+  color: var(--blue-deep) !important;
+}
+body .navbar .nav-list li a.nav-pond.is-current { color: var(--paper) !important; }
+body .navbar .nav-list li a.nav-pond::after { left: 14px; width: calc(100% - 28px); bottom: 3px; }
+body .navbar .nav-list li a.nav-pond:hover::after { width: calc(100% - 28px); }
+body .pond-doodle { color: var(--blue-deep); right: 62%; top: calc(100% + 10px); }
+
+/* ---------- Back link on project pages ---------- */
+body .back-button { position: fixed; top: 18px; left: 24px; z-index: 200; }
+body .back-button a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(251, 250, 248, 0.86);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+body .back-button a:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Scroll progress ---------- */
+body .scroll-progress {
+  height: 2px !important;
+  background: var(--pink-deep) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Footer ----------
+   A plain colophon row: who made it on the left, the year on the
+   right, a hairline above. */
+body .site-footer {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  max-width: 1200px;
+  margin: 0 auto !important;
+  padding: 28px 40px 36px !important;
+  border-top: 1px solid var(--line);
+  background: none !important;
+  text-align: left !important;
+  color: var(--ink-2) !important;
+  font-size: 13px !important;
+  letter-spacing: 0 !important;
+}
+body .site-footer .footer-line { display: none !important; }
+body .site-footer p { margin: 0 !important; font-size: 13px !important; color: inherit !important; letter-spacing: 0 !important; }
+body .site-footer .footer-name { color: var(--ink) !important; font-weight: 600; }
+body .site-footer .footer-year { font-family: var(--font-mono) !important; font-size: 12px !important; color: var(--ink-3) !important; }
+
+/* ---------- Page titles ----------
+   Every page's main title and section titles in the display
+   serif, so the site reads as one publication. */
+body .hero-title,
+body .section-title,
+body .intern-title,
+body .uc-title,
+body .uc-plan-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+}
+body .hero-title *,
+body .uc-title * { font-family: var(--font-serif) !important; }

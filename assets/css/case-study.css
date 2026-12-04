@@ -1,322 +1,390 @@
 /* ============================================================
    CASE STUDY BASE
-   Shared visual language for the long-form project pages
-   (Prototyping with Code, Designing Interactive Experiences).
-   Mirrors the LLG VPN redesign case study so every project
-   page reads as the same system.
+   Shared by every project page. Set like a design document:
+   a white page, a title block with the facts of the project, a
+   contents rail down the left, and one reading column where each
+   section states what was made and then why.
+
+   Page stylesheets (stepfun.css, nurhic.css, ...) add only the
+   pieces that are particular to that project.
    ============================================================ */
 
-/* ===== Reset ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-::selection {
-    background: #FF99BE;
-    color: #2a2a2a;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 :root {
-    --pink: #FF99BE;
-    --blue: #4E8BC4;
-    --sky: #96CBFC;
-    /* The same pink and blue, deepened for text so it stays readable. */
-    --pink-text: #A3285F;
-    --blue-text: #2A5A88;
-    --ink: #2a2a2a;
-    --bg: #f8f4f1;
+    /* Older names, kept so page stylesheets written against them
+       pick up the new palette without edits. */
+    --pink-text: #C2185B;
+    --blue-text: #1D4F86;
+    --sky: #BFDDFB;
+    --bg: #FFFFFF;
+
+    --cs-well: #F5F4F1;
+    --cs-max: 1120px;
+    --cs-rail: 200px;
+    --cs-gap: 64px;
+    --cs-measure: 680px;
 }
 
 body {
-    font-family: 'Times New Roman', Times, serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.7;
+    background: #FFFFFF;
+    color: var(--ink, #17171B);
+    font-size: 16px;
+    line-height: 1.65;
     min-height: calc(100vh / var(--site-zoom));
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* ===== Back Button ===== */
-.back-button {
-    position: fixed;
-    top: 26px;
-    left: 26px;
-    z-index: 200;
-}
+body h1, body h2, body h3 { letter-spacing: -0.015em; }
 
-.back-button a {
-    display: inline-block;
-    text-decoration: none;
-    color: var(--ink);
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(42, 42, 42, 0.1);
-    padding: 10px 18px;
-    border-radius: 30px;
-    font-size: 0.85rem;
-    letter-spacing: 0.03em;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
-}
-
-.back-button a:hover {
-    background: var(--pink);
-    color: #fff;
-    transform: translateX(-4px);
-    box-shadow: 0 6px 22px rgba(255, 153, 190, 0.4);
-}
-
-/* ===== Hero ===== */
+/* ============================================================
+   TITLE BLOCK
+   ============================================================ */
 .case-hero {
-    max-width: 780px;
+    max-width: var(--cs-max);
     margin: 0 auto;
-    padding: 140px 24px 40px;
-    text-align: center;
+    padding: 150px 40px 0;
+    text-align: left;
 }
 
 .case-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono) !important;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.28em;
-    font-size: 0.72rem;
-    color: var(--pink-text);
-    font-weight: bold;
-    margin-bottom: 18px;
+    color: var(--pink-deep);
+    margin-bottom: 28px;
 }
+.case-kicker::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 5px 0 0 0 var(--blue);
+}
+.case-kicker::before { margin-right: 6px; }
 
-.case-title {
-    font-size: clamp(2.8rem, 8vw, 5.2rem);
-    line-height: 1.05;
+body .case-title {
+    font-family: var(--font-serif) !important;
+    font-size: clamp(3rem, 7vw, 5.6rem);
+    line-height: 0.98;
     font-weight: 400;
-    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+    margin-bottom: 28px;
 }
-
-.case-title em {
+body .case-title em,
+body .case-title em * {
+    font-family: var(--font-serif) !important;
     font-style: italic;
-    color: var(--pink-text);
+    color: var(--pink-deep);
 }
 
 .case-subtitle {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    color: rgba(42, 42, 42, 0.7);
-    max-width: 560px;
-    margin: 0 auto;
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 640px;
+    margin: 0;
 }
 
+/* The facts of the project, as a table row. */
 .case-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 32px;
-    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    margin-top: 64px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
 }
-
 .meta-item {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    padding: 16px 20px 18px 0;
     text-align: left;
 }
-
+.meta-item + .meta-item { padding-left: 20px; border-left: 1px solid var(--line); }
 .meta-label {
+    font-family: var(--font-mono) !important;
+    font-size: 11px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: 0.65rem;
-    color: rgba(42, 42, 42, 0.7);
+    color: var(--ink-3);
 }
+.meta-value { font-size: 15px; line-height: 1.45; color: var(--ink); }
 
-.meta-value {
-    font-size: 0.95rem;
-}
+.case-hero .case-btn { margin-top: 32px; }
 
-/* ===== Jump Nav ===== */
+/* ============================================================
+   CONTENTS
+   A row of links under the title on narrow screens; on wide ones
+   it becomes a rail pinned to the left of the reading column,
+   with the section in view marked (case-study.js).
+   ============================================================ */
 .case-jumpnav {
-    max-width: 900px;
-    margin: 56px auto 0;
-    padding: 0 24px;
+    max-width: var(--cs-max);
+    margin: 40px auto 0;
+    padding: 0 40px;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
+    gap: 6px 18px;
+    counter-reset: toc;
 }
-
 .case-jumpnav a {
+    color: var(--ink-2);
     text-decoration: none;
-    color: var(--ink);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    padding: 8px 16px;
-    border: 1px solid rgba(42, 42, 42, 0.14);
-    border-radius: 20px;
-    transition: all 0.25s ease;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+}
+.case-jumpnav a:hover { color: var(--pink-deep); }
+
+@media (min-width: 1180px) {
+    .case-jumpnav {
+        position: fixed;
+        top: 140px;
+        left: max(40px, calc((100% - var(--cs-max)) / 2 + 40px));
+        width: var(--cs-rail);
+        margin: 0;
+        padding: 0;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        z-index: 50;
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .case-jumpnav::before {
+        content: 'Contents';
+        font-family: var(--font-mono) !important;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        padding-bottom: 12px;
+    }
+    .case-jumpnav.is-shown {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+    .case-jumpnav a {
+        position: relative;
+        padding: 6px 0 6px 16px;
+        border-left: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--ink-3);
+    }
+    .case-jumpnav a.is-active {
+        color: var(--ink);
+        border-left-color: var(--pink-deep);
+    }
+    .case-jumpnav a.is-active::before {
+        content: '';
+        position: absolute;
+        left: -1px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--pink-deep);
+    }
+
+    /* The reading column sits to the right of the rail. */
+    .case-overview,
+    .case-sections {
+        padding-left: calc(40px + var(--cs-rail) + var(--cs-gap)) !important;
+    }
 }
 
-.case-jumpnav a:hover {
-    border-color: var(--pink);
-    color: var(--pink-text);
-    background: rgba(255, 153, 190, 0.08);
-}
-
-/* ===== Overview ===== */
+/* ============================================================
+   OVERVIEW
+   ============================================================ */
 .case-overview {
-    max-width: 720px;
-    margin: 70px auto 0;
-    padding: 0 24px;
+    max-width: var(--cs-max);
+    margin: 96px auto 0;
+    padding: 0 40px;
 }
 
-.case-overview h2 {
-    font-size: 1.6rem;
+.case-overview > h2,
+.section-head h2 {
+    font-family: var(--font-serif) !important;
     font-weight: 400;
-    margin-bottom: 18px;
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
 }
+.case-overview > h2 { margin-bottom: 20px; }
 
-.case-overview > p {
-    color: rgba(42, 42, 42, 0.8);
-    font-size: 1.02rem;
+.case-overview > p,
+.case-overview .lede {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink);
+    max-width: var(--cs-measure);
 }
+.case-overview > p + p { margin-top: 16px; }
 
-.case-overview > p + p {
-    margin-top: 14px;
-}
-
-/* ===== Reasoning Box ===== */
-.reasoning-box {
-    margin-top: 26px;
-    padding: 20px 24px;
-    background: rgba(255, 153, 190, 0.07);
-    border-left: 3px solid var(--pink);
-    border-radius: 4px;
-}
-
-.reasoning-label {
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: 0.65rem;
-    color: var(--pink-text);
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.reasoning-box p {
-    font-style: italic;
-    color: rgba(42, 42, 42, 0.7);
-    font-size: 0.94rem;
-}
-
-.reasoning-box p + p {
-    margin-top: 10px;
-}
-
-/* ===== Sections =====
-   One centred content column. Headings, copy, and media all share
-   its edges so each page reads as a single block in the middle of
-   the viewport rather than text on the left and pictures centred. */
+/* ============================================================
+   SECTIONS
+   ============================================================ */
 .case-sections {
-    max-width: 920px;
-    margin: 40px auto 0;
-    padding: 0 24px;
+    max-width: var(--cs-max);
+    margin: 32px auto 0;
+    padding: 0 40px;
 }
 
 .case-section {
-    padding: 76px 0;
-    border-top: 1px solid rgba(42, 42, 42, 0.1);
-    scroll-margin-top: 40px;
-}
-
-.case-section:first-child {
+    padding: 88px 0 24px;
     border-top: none;
+    scroll-margin-top: 90px;
 }
 
 .section-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 18px;
+    gap: 10px 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    margin-bottom: 4px;
 }
-
 .section-num {
-    font-size: 1.1rem;
-    color: var(--pink-text);
-    font-weight: bold;
-    letter-spacing: 0.05em;
+    flex-basis: 100%;
+    font-family: var(--font-mono) !important;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--pink-deep);
 }
-
-.section-head h2 {
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 400;
-}
-
+.section-num::before { content: 'Section '; color: var(--ink-3); }
 .section-tag {
     margin-left: auto;
+    font-family: var(--font-mono) !important;
+    font-size: 11px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-size: 0.62rem;
-    color: rgba(42, 42, 42, 0.7);
-    border: 1px solid rgba(42, 42, 42, 0.14);
-    border-radius: 20px;
-    padding: 4px 12px;
+    color: var(--blue-deep);
+    background: var(--blue-soft);
+    border-radius: 4px;
+    padding: 3px 8px;
     white-space: nowrap;
+    border: none;
 }
 
 .section-intro {
-    margin-top: 14px;
-    color: rgba(42, 42, 42, 0.7);
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    max-width: var(--cs-measure);
 }
+.section-intro + .section-intro { margin-top: 14px; }
+.section-intro strong { color: var(--ink); font-weight: 600; }
 
-.section-intro + .section-intro {
-    margin-top: 12px;
+.case-section h3 { font-weight: 600; letter-spacing: -0.01em; }
+
+/* ============================================================
+   DESIGN RATIONALE
+   The "why" behind each section. Set apart from the description
+   so a reader skimming the page can read the decisions alone.
+   ============================================================ */
+.reasoning-box {
+    position: relative;
+    margin-top: 28px;
+    padding: 20px 24px 22px 24px;
+    max-width: var(--cs-measure);
+    background: var(--blue-soft);
+    border: none;
+    border-left: 2px solid var(--blue-deep);
+    border-radius: 0 6px 6px 0;
 }
+.reasoning-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono) !important;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+    margin-bottom: 8px;
+}
+.reasoning-label::before {
+    content: 'Why';
+    font-family: var(--font-serif) !important;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--blue-deep);
+    padding-right: 8px;
+    border-right: 1px solid rgba(29, 79, 134, 0.25);
+}
+.reasoning-box p {
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+}
+.reasoning-box p + p { margin-top: 10px; }
 
-/* ===== Media containers (shared) =====
-   Plain, quiet cards — no browser chrome. The card only exists to
-   give every image the same footprint and a soft edge. */
+/* The closing takeaway reads as the conclusion of the document. */
+#conclusion .reasoning-box {
+    background: var(--pink-soft);
+    border-left-color: var(--pink-deep);
+}
+#conclusion .reasoning-label,
+#conclusion .reasoning-label::before { color: var(--pink-deep); }
+#conclusion .reasoning-label::before { content: 'So'; border-right-color: rgba(194, 24, 91, 0.25); }
+
+/* ============================================================
+   MEDIA
+   Every picture sits in a flat grey well with a hairline edge,
+   so screens of different sizes still read as one set.
+   ============================================================ */
 .shot-card,
 .media-stage {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 10px 34px rgba(42, 42, 42, 0.08);
+    background: var(--cs-well);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: none;
     overflow: hidden;
 }
 
-.frame-body {
-    display: block;
-    position: relative;
-    line-height: 0;
-}
+.frame-body { display: block; position: relative; line-height: 0; }
 
 .frame-hint {
-    text-align: center;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    text-align: left;
+    font-family: var(--font-mono) !important;
+    font-size: 11px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: rgba(42, 42, 42, 0.7);
+    color: var(--ink-3);
     padding: 10px 0 0;
 }
+.frame-hint a { color: var(--blue-deep); }
 
-/* ===== Media stage =====
-   One fixed 4:3 canvas for every piece of media on the page.
-   Images and videos of any native ratio are centred and
-   contained inside it, so nothing jumps in size between
-   sections. */
-.media-stage {
-    margin: 36px auto 0;
-}
-
+.media-stage { margin: 36px 0 0; }
 .media-stage .frame-body {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     aspect-ratio: 4 / 3;
-    background: #fbf8f6;
+    background: var(--cs-well);
     overflow: hidden;
 }
-
 .media-stage .frame-body > img,
 .media-stage .frame-body > video {
     width: 100%;
@@ -324,35 +392,23 @@ body {
     object-fit: contain;
     display: block;
 }
+.media-stage .frame-body > img { cursor: zoom-in; }
 
-.media-stage .frame-body > img {
-    cursor: zoom-in;
-}
-
-/* ===== Shots grid (uniform cards) ===== */
 .shots-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 24px;
-    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
 }
-
-.shot-card {
-    flex: 0 0 auto;
-    width: fit-content;
-}
-
+.shot-card { width: auto; }
 .shot-card .frame-body {
-    width: 420px;
-    height: 300px;
+    width: 100%;
+    aspect-ratio: 7 / 5;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fbf8f6;
+    background: var(--cs-well);
 }
-
 .shot-card .frame-body img {
     width: 100%;
     height: 100%;
@@ -361,140 +417,97 @@ body {
     cursor: zoom-in;
     transition: transform 0.35s ease;
 }
-
-.shot-card .frame-body:hover img {
-    transform: scale(1.015);
-}
-
+.shot-card .frame-body:hover img { transform: scale(1.02); }
 .shot-card figcaption {
-    text-align: center;
-    padding: 10px 14px;
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    color: rgba(42, 42, 42, 0.7);
-    border-top: 1px solid rgba(42, 42, 42, 0.06);
-    line-height: 1.5;
+    padding: 9px 12px;
+    font-family: var(--font-mono) !important;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    background: #fff;
+    border-top: 1px solid var(--line);
+    line-height: 1.4;
+    text-align: left;
 }
 
-/* ===== Slider (inside a media stage) =====
-   These selectors must out-specify `.media-stage .frame-body > img`
-   above, which sets display on every image in a stage. */
-.media-stage.stage-slider .frame-body > .slide {
-    display: none;
-}
-
-.media-stage.stage-slider .frame-body > .slide.active {
-    display: block;
-}
+/* ===== Slider ===== */
+.media-stage.stage-slider .frame-body > .slide { display: none; }
+.media-stage.stage-slider .frame-body > .slide.active { display: block; }
 
 .slider-controls {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 16px;
+    justify-content: flex-start;
+    gap: 14px;
     padding: 12px 0 0;
 }
-
 .slider-btn {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    border: 1px solid rgba(42, 42, 42, 0.16);
+    border: 1px solid var(--line);
     background: #fff;
     color: var(--ink);
     font-size: 1rem;
     line-height: 1;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
-
-.slider-btn:hover {
-    border-color: var(--pink);
-    color: var(--pink-text);
-}
-
-.slider-dots {
-    display: flex;
-    gap: 8px;
-}
-
+.slider-btn:hover { background: var(--ink); color: #fff; }
+.slider-dots { display: flex; gap: 6px; }
 .slider-dots .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: rgba(42, 42, 42, 0.18);
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line);
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background 0.2s ease;
 }
+.slider-dots .dot.active { background: var(--pink-deep); transform: none; }
 
-.slider-dots .dot.active {
-    background: var(--pink);
-    transform: scale(1.25);
-}
-
-/* ===== Buttons ===== */
+/* ============================================================
+   BUTTONS
+   ============================================================ */
 .case-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    color: var(--ink);
-    background: #fff;
-    border: 1px solid rgba(42, 42, 42, 0.14);
-    border-radius: 30px;
-    padding: 10px 20px;
-    font-size: 0.84rem;
-    letter-spacing: 0.03em;
-    box-shadow: 0 4px 16px rgba(42, 42, 42, 0.06);
-    transition: all 0.28s ease;
-}
-
-.case-btn:hover {
-    background: var(--pink);
     color: #fff;
-    border-color: var(--pink);
-    box-shadow: 0 6px 22px rgba(255, 153, 190, 0.35);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    box-shadow: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+.case-btn:hover {
+    background: var(--pink-deep);
+    border-color: var(--pink-deep);
+    color: #fff;
+    box-shadow: none;
 }
 
-/* ===== Collapsible prose =====
-   Long passages stay readable at a glance: the first few lines
-   show, the rest opens on click. The toggle button is injected
-   by JS only when the text actually overflows. */
-.prose-collapse {
-    position: relative;
-    margin-top: 16px;
-}
-
-.prose-collapse p {
-    color: rgba(42, 42, 42, 0.78);
-    font-size: 0.98rem;
-}
-
-.prose-collapse p + p {
-    margin-top: 14px;
-}
-
-.prose-body {
-    position: relative;
-    overflow: hidden;
-    transition: max-height 0.45s ease;
-}
-
-.prose-collapse.is-clamped .prose-body {
-    max-height: 8.5em;
-}
-
+/* ============================================================
+   COLLAPSIBLE PROSE
+   ============================================================ */
+.prose-collapse { position: relative; margin-top: 16px; max-width: var(--cs-measure); }
+.prose-collapse p { color: var(--ink-2); font-size: 16px; }
+.prose-collapse p + p { margin-top: 14px; }
+.prose-body { position: relative; overflow: hidden; transition: max-height 0.45s ease; }
+.prose-collapse.is-clamped .prose-body { max-height: 8.5em; }
 .prose-collapse.is-clamped .prose-body::after {
     content: '';
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 0; right: 0; bottom: 0;
     height: 4.2em;
-    background: linear-gradient(to bottom, rgba(248, 244, 241, 0), var(--bg) 85%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 85%);
     pointer-events: none;
 }
-
 .prose-toggle {
     display: inline-flex;
     align-items: center;
@@ -504,32 +517,23 @@ body {
     background: none;
     border: none;
     cursor: pointer;
-    font-family: inherit;
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
+    font-family: var(--font-mono) !important;
+    font-size: 12px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--pink-text);
-    transition: opacity 0.25s ease;
+    color: var(--pink-deep);
 }
+.prose-toggle:hover { color: var(--ink); }
+.prose-toggle .chev { display: inline-block; transition: transform 0.3s ease; }
+.prose-collapse.is-open .prose-toggle .chev { transform: rotate(180deg); }
 
-.prose-toggle:hover {
-    opacity: 0.7;
-}
-
-.prose-toggle .chev {
-    display: inline-block;
-    transition: transform 0.3s ease;
-}
-
-.prose-collapse.is-open .prose-toggle .chev {
-    transform: rotate(180deg);
-}
-
-/* ===== Lightbox ===== */
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
 .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(20, 16, 14, 0.92);
+    background: rgba(255, 255, 255, 0.96);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -538,91 +542,62 @@ body {
     pointer-events: none;
     transition: opacity 0.25s ease;
 }
-
-.lightbox.open {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-/* Viewport units divided by --site-zoom, as elsewhere on the site, or
-   the baked-in 120% zoom pushes tall pictures off screen. */
+.lightbox.open { opacity: 1; pointer-events: auto; }
 .lightbox img {
     max-width: calc(90vw / var(--site-zoom, 1));
     max-height: calc(90vh / var(--site-zoom, 1));
-    border-radius: 6px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(23, 23, 27, 0.12);
 }
-
 .lightbox-close {
     position: fixed;
-    top: 24px;
-    right: 30px;
-    background: none;
+    top: 20px;
+    right: 26px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
     border: none;
     color: #fff;
-    font-size: 2.2rem;
+    font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
     z-index: 1001;
 }
 
-/* ===== Footer ===== */
-.site-footer {
-    text-align: center;
-    padding: 60px 20px 60px;
-    color: rgba(42, 42, 42, 0.7);
-    font-size: 13px;
-    letter-spacing: 1.5px;
-}
-
-.footer-line {
-    width: 60px;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(42, 42, 42, 0.2), rgba(42, 42, 42, 0.45));
-    margin: 0 auto 24px;
-    border-radius: 2px;
-}
-
-.footer-name {
-    font-weight: bold;
-    color: var(--pink-text);
-}
-
-.footer-year {
-    margin-top: 6px;
-    font-size: 12px;
-    opacity: 0.5;
-    letter-spacing: 1px;
-}
-
-/* ===== Back to top ===== */
+/* ============================================================
+   END OF PAGE
+   ============================================================ */
 .to-top {
     display: block;
     width: fit-content;
-    margin: 0 auto;
-    padding: 10px 22px;
-    border: 1px solid rgba(42, 42, 42, 0.14);
-    border-radius: 30px;
-    background: #fff;
+    margin: 96px auto 0;
+    padding: 0 0 2px;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
     color: var(--ink);
     text-decoration: none;
-    font-family: inherit;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
+    font-size: 14px;
+    letter-spacing: 0;
     cursor: pointer;
-    transition: all 0.28s ease;
 }
+.to-top:hover { color: var(--pink-deep); border-color: var(--pink-deep); }
 
-.to-top:hover {
-    border-color: var(--pink);
-    color: var(--pink-text);
-}
+body .site-footer { margin-top: 80px !important; }
 
-/* ===== Responsive ===== */
+/* Lists used inside the reading column */
+.case-section ul.case-list,
+.case-section ol.case-list { max-width: var(--cs-measure); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 700px) {
-    .case-hero { padding: 110px 20px 30px; }
-    .case-meta { gap: 22px; }
-    .shot-card { width: 100%; }
-    .shot-card .frame-body { width: 100%; height: auto; aspect-ratio: 420 / 300; }
+    .case-hero { padding: 110px 20px 0; }
+    .case-overview, .case-sections, .case-jumpnav { padding-left: 20px; padding-right: 20px; }
+    .meta-item + .meta-item { border-left: none; padding-left: 0; }
     .media-stage { margin-top: 26px; }
 }

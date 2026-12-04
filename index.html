@@ -7,8 +7,8 @@
   <title>Home - Sisi Wang</title>
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="stylesheet" href="styles/index.css">
-  <link rel="stylesheet" href="assets/css/site-controls.css">
-  <link rel="stylesheet" href="assets/css/loader.css">
+  <link rel="stylesheet" href="assets/css/site-controls.css?v=4">
+  <link rel="stylesheet" href="assets/css/loader.css?v=4">
 
   <!-- The loader has to be decided BEFORE the first paint, otherwise
        the hero flashes for a frame underneath it. This is the only
@@ -36,50 +36,51 @@
 
 <body class="main-page">
 
-  <!-- ===== Loading screen (index only) ===== -->
+  <!-- ===== Loading screen (index only) =====
+       A greeting in a few of the languages around me, and the tab
+       icon's fish swimming the length of a waterline as the count
+       climbs, while the ground warms from blue to the hero's pink.
+       When it lands, the screen fades into the hero. Timing lives in loader.js. -->
   <div class="site-loader" id="siteLoader" aria-hidden="true">
-    <div class="ldr-glow"></div>
-
-    <div class="ldr-curtains">
-      <div class="ldr-panel" style="--p:0"></div>
-      <div class="ldr-panel" style="--p:1"></div>
-      <div class="ldr-panel" style="--p:2"></div>
-      <div class="ldr-panel" style="--p:3"></div>
-      <div class="ldr-panel" style="--p:4"></div>
+    <div class="ldr-top">
+      <span>Portfolio &rsquo;26</span>
+      <span>Interaction &middot; UI/UX</span>
     </div>
 
     <div class="ldr-content">
-      <div class="ldr-mark">
-        <span class="ldr-char" style="--i:0"><span>S</span></span>
-        <span class="ldr-char" style="--i:1"><span>I</span></span>
-        <span class="ldr-char" style="--i:2"><span>S</span></span>
-        <span class="ldr-char" style="--i:3"><span>I</span></span>
-        <span class="ldr-char ldr-space" style="--i:4"></span>
-        <span class="ldr-char" style="--i:5"><span>W</span></span>
-        <span class="ldr-char" style="--i:6"><span>A</span></span>
-        <span class="ldr-char" style="--i:7"><span>N</span></span>
-        <span class="ldr-char" style="--i:8"><span>G</span></span>
+      <p class="ldr-greet" id="ldrGreet"><span>Hello</span></p>
+
+      <div class="ldr-water">
+        <svg class="ldr-wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ldrInk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#4E8BC4"/><stop offset="1" stop-color="#FF8FB8"/></linearGradient></defs>
+          <path class="ldr-wave-bg" d="M0 12 Q 50 4 100 12 T 200 12 T 300 12 T 400 12 T 500 12 T 600 12 T 700 12 T 800 12 T 900 12 T 1000 12 T 1100 12 T 1200 12 T 1300 12 T 1400 12"/>
+          <path class="ldr-wave-fill" d="M0 12 Q 50 4 100 12 T 200 12 T 300 12 T 400 12 T 500 12 T 600 12 T 700 12 T 800 12 T 900 12 T 1000 12 T 1100 12 T 1200 12 T 1300 12 T 1400 12"/>
+        </svg>
+        <span class="ldr-fish-tag" id="ldrTag">0%</span>
+        <span class="ldr-fish" id="ldrFish">
+          <svg viewBox="0 0 30 19">
+            <g class="fish-tail"><path d="M20.5 9.5 L29 2.8 Q27.2 9.5 29 16.2 Z" fill="#1D4F86"/></g>
+            <path d="M12.6 3.2 Q15.6 0.2 19.4 1.4 L17.6 4.6 Z" fill="#1D4F86"/>
+            <path d="M1 9.6 C3.6 3.4 10.6 1.8 16.4 3.6 C19.8 4.7 21.6 7 22.4 9.5 C21.6 12 19.8 14.3 16.4 15.4 C10.6 17.2 3.6 15.6 1 9.6 Z" fill="#4E8BC4"/>
+            <path d="M1 9.6 C3.6 15.6 10.6 17.2 16.4 15.4 C13 15.2 6 14.4 2.6 10.6 Z" fill="#E2EFFC" opacity=".9"/>
+            <path d="M10.6 4.4 Q13.2 9.5 10.6 14.6" fill="none" stroke="#1D4F86" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+            <circle cx="6" cy="8" r="1.7" fill="#17171B"/><circle cx="5.5" cy="7.5" r=".5" fill="#fff"/>
+            <circle cx="7.6" cy="11.4" r="1.1" fill="#FF8FB8" opacity=".85"/>
+          </svg>
+        </span>
       </div>
 
-      <div class="ldr-rule"><div class="ldr-rule-fill"></div></div>
-
-      <p class="ldr-sub">Designer · Developer · Creator</p>
-      <p class="ldr-hint">Click anywhere to speed up</p>
-
-      <!-- The corners live inside .ldr-content (positioned, so they
-           don't affect the centring) purely so the whole set fades
-           out together when the curtain lifts. -->
-      <div class="ldr-corner is-left">
-        Loading<span class="ldr-dots"><span>.</span><span>.</span><span>.</span></span>
-      </div>
-
-      <div class="ldr-corner is-right">
-        <span class="ldr-count">000</span><span class="ldr-pct">%</span>
-      </div>
+      <p class="ldr-hint">Click to swim faster</p>
     </div>
+
+    <div class="ldr-bottom">
+      <span class="ldr-status">Filling the pond<span class="ldr-dots"><span>.</span><span>.</span><span>.</span></span></span>
+      <span class="ldr-count-wrap"><span class="ldr-count">000</span><span class="ldr-pct">%</span></span>
+    </div>
+
   </div>
 
-  <script src="assets/js/loader.js"></script>
+  <script src="assets/js/loader.js?v=4"></script>
 
   <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -97,80 +98,32 @@
     </nav>
 
     <div class="hero-section">
-      <h1 class="hero-title">Get To Know Sisi Wang</h1>
+      <p class="hero-kicker">Portfolio &middot; 2026</p>
+      <h1 class="hero-title">Get To Know <em>Sisi Wang</em></h1>
       <div class="hero-rule"></div>
-      <p class="hero-subtitle">Designer · Developer · Creator</p>
+      <div class="hero-foot">
+        <p class="hero-subtitle">Designer · Developer · Creator</p>
+        <div class="hero-actions">
+          <a class="hero-btn" href="pages/projects.html">View projects <span aria-hidden="true">&rarr;</span></a>
+          <a class="hero-btn hero-btn--ghost" href="#about">About me <span aria-hidden="true">&darr;</span></a>
+        </div>
+      </div>
       <div class="scroll-indicator">
         <span>↓</span>
       </div>
     </div>
   </header>
 
-  <section class="about-section">
+  <section class="about-section" id="about">
+    <!-- One spread: the introduction on the left, and on the right a
+         table of prints with the portrait in the middle and five
+         snapshots around it, each at its own ratio (nothing is
+         cropped). Drag them around, click one to bring it to the
+         middle of the table, "Tidy up" lines them up.
+         To change the portrait or add a photo: put the file in
+         assets/images/home/ (or prints/) and edit or copy a button
+         below. -->
     <div class="about-content fade-in-element">
-
-      <!-- ==========================================================
-           THE PHOTO DECK
-           At rest the six photos are a pile behind the portrait with
-           their corners peeking out. Hover the pile and they deal
-           themselves into a tidy 3x2 grid beside the portrait; leave
-           it and they gather back into the stack.
-
-           Every card is a button: hovering one lifts it and squares
-           it up for a closer look, and clicking opens the full-size
-           viewer below.
-
-           Each card carries its own numbers, so adding or removing
-           one needs no other edit:
-             --ox/--oy  resting offset behind the portrait, px
-             --rs       resting tilt
-             --fx/--fy  its slot in the grid, as a fraction of the
-                        window (0 = left/top, 1 = right/bottom)
-             --r        tilt once it lands
-             --i        stagger order only
-           Card height is uniform (--h in the stylesheet) and the
-           width follows each photo's own shape, which is what keeps
-           the grid lined up without cropping anything.
-           ========================================================== -->
-      <div class="about-photos" id="aboutPhotos">
-
-        <div class="photo-deck" id="photoDeck">
-          <button type="button" class="photo-card" style="--i:1; --ox:-105px; --oy:-120px; --rs:-9deg; --fx:.45; --fy:.36; --r:-2deg"
-                  data-full="./assets/images/home/full/sisi-1.jpg">
-            <span class="photo-inner"><img src="./assets/images/home/cards/sisi-1.jpg" alt="I LOVE DRAWINGGGG(on a wall?)" loading="lazy"></span>
-          </button>
-          <button type="button" class="photo-card" style="--i:2; --ox:30px;   --oy:-175px; --rs:7deg;  --fx:.645; --fy:.36; --r:1.5deg"
-                  data-full="./assets/images/home/full/sisi-2.jpg">
-            <span class="photo-inner"><img src="./assets/images/home/cards/sisi-2.jpg" alt="At Beijing" loading="lazy"></span>
-          </button>
-          <button type="button" class="photo-card" style="--i:3; --ox:112px;  --oy:-60px;  --rs:-6deg; --fx:.84; --fy:.36; --r:-1.5deg"
-                  data-full="./assets/images/home/full/sisi-3.jpg">
-            <span class="photo-inner"><img src="./assets/images/home/cards/sisi-3.jpg" alt="At Rockport" loading="lazy"></span>
-          </button>
-          <button type="button" class="photo-card" style="--i:4; --ox:100px;  --oy:92px;   --rs:10deg; --fx:.45; --fy:.67; --r:2deg"
-                  data-full="./assets/images/home/full/sisi-4.jpg">
-            <span class="photo-inner"><img src="./assets/images/home/cards/sisi-4.jpg" alt="Santa Cruz boardwalk!!" loading="lazy"></span>
-          </button>
-          <button type="button" class="photo-card" style="--i:5; --ox:20px;   --oy:180px;  --rs:-5deg; --fx:.645; --fy:.67; --r:-1deg"
-                  data-full="./assets/images/home/full/sisi-5.jpg">
-            <span class="photo-inner"><img src="./assets/images/home/cards/sisi-5.jpg" alt="AT DISNEYYYY LA" loading="lazy"></span>
-          </button>
-          <button type="button" class="photo-card" style="--i:6; --ox:-100px; --oy:120px;  --rs:8deg;  --fx:.84; --fy:.67; --r:1.5deg"
-                  data-full="./assets/images/home/full/sisi-6.jpg">
-            <span class="photo-inner"><img src="./assets/images/home/cards/sisi-6.jpg" alt="ZOOOOOOO" loading="lazy"></span>
-          </button>
-        </div>
-
-        <figure class="about-portrait">
-          <!-- To change the photo: drop the new file in assets/images/home/
-               and point this src at it. The frame takes its shape from the
-               file, so nothing is ever cropped, whatever the ratio. -->
-          <img src="./assets/images/home/portrait.jpg" alt="Portrait of Sisi Wang">
-        </figure>
-
-        <p class="photo-hint">Hover &middot; click to enlarge</p>
-      </div>
-
       <div class="about-text">
         <p class="about-label">About</p>
         <p>Hi, I’m Sisi, a Computer Science and Design student at Northeastern University. I’m interested in interaction design and how thoughtful digital experiences can shape the way people engage with technology.</p>
@@ -178,31 +131,60 @@
         <p>I’m currently seeking opportunities in UI/UX and interaction design where I can continue to learn, contribute, and grow as a designer.</p>
       </div>
 
+
+    <div class="about-strip" id="aboutStrip">
+      <div class="about-strip-label">
+        <p>Off the clock</p>
+        <div class="table-tools">
+          <button type="button" class="table-btn" id="tableShuffle">Shuffle</button>
+          <button type="button" class="table-btn" id="tableTidy" aria-pressed="false">Tidy up</button>
+        </div>
+      </div>
+      <div class="photo-table" id="photoTable">
+        <button type="button" class="print print--me" data-i="0" style="--ar:865/1300">
+          <span class="print-tape" aria-hidden="true"></span>
+          <img src="./assets/images/home/portrait.jpg" alt="Portrait of Sisi Wang" width="865" height="1300" draggable="false">
+          <span class="print-cap"><span>Hi, I’m Sisi</span><span class="print-no">Me</span></span>
+        </button>
+        <button type="button" class="print" data-i="1" style="--ar:825/1100">
+          <span class="print-tape" aria-hidden="true"></span>
+          <img src="./assets/images/home/prints/sisi-1.jpg" alt="I LOVE DRAWINGGGG(on a wall?)" width="825" height="1100" loading="lazy" draggable="false">
+          <span class="print-cap"><span>I LOVE DRAWINGGGG(on a wall?)</span><span class="print-no">01</span></span>
+        </button>
+        <button type="button" class="print" data-i="2" style="--ar:1100/733">
+          <span class="print-tape" aria-hidden="true"></span>
+          <img src="./assets/images/home/prints/sisi-2.jpg" alt="At Beijing" width="1100" height="733" loading="lazy" draggable="false">
+          <span class="print-cap"><span>At Beijing</span><span class="print-no">02</span></span>
+        </button>
+        <button type="button" class="print" data-i="3" style="--ar:1100/733">
+          <span class="print-tape" aria-hidden="true"></span>
+          <img src="./assets/images/home/prints/sisi-3.jpg" alt="At Rockport" width="1100" height="733" loading="lazy" draggable="false">
+          <span class="print-cap"><span>At Rockport</span><span class="print-no">03</span></span>
+        </button>
+        <button type="button" class="print" data-i="4" style="--ar:1100/733">
+          <span class="print-tape" aria-hidden="true"></span>
+          <img src="./assets/images/home/prints/sisi-4.jpg" alt="Santa Cruz boardwalk!!" width="1100" height="733" loading="lazy" draggable="false">
+          <span class="print-cap"><span>Santa Cruz boardwalk!!</span><span class="print-no">04</span></span>
+        </button>
+        <button type="button" class="print" data-i="5" style="--ar:825/1100">
+          <span class="print-tape" aria-hidden="true"></span>
+          <img src="./assets/images/home/prints/sisi-5.jpg" alt="AT DISNEYYYY LA" width="825" height="1100" loading="lazy" draggable="false">
+          <span class="print-cap"><span>AT DISNEYYYY LA</span><span class="print-no">05</span></span>
+        </button>
+        <!-- Shown while a print is open in the middle of the table. -->
+        <div class="table-bar" id="tableBar" aria-live="polite">
+          <button type="button" class="bar-btn" id="tablePrev" aria-label="Previous photo">&larr;</button>
+          <span class="bar-count" id="tableCount">1 / 6</span>
+          <button type="button" class="bar-btn" id="tableNext" aria-label="Next photo">&rarr;</button>
+          <span class="bar-sep" aria-hidden="true"></span>
+          <span class="bar-cap" id="tableCap"></span>
+          <button type="button" class="bar-btn bar-close" id="tableClose">Put back <span aria-hidden="true">&times;</span></button>
+        </div>
+      </div>
+      <p class="table-hint" id="tableHint">Drag the prints around, click one to look closer</p>
+    </div>
     </div>
   </section>
-
-  <!-- ==========================================================
-       PHOTO VIEWER
-       Opened by clicking any card in the deck. Sits outside the
-       About section so the section's scroll-snapping and stacking
-       can't get in its way. Content is filled in by the script —
-       the markup below is just the shell.
-       ========================================================== -->
-  <div class="photo-lb" id="photoLb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-    <div class="photo-lb-veil" data-lb-close></div>
-
-    <button class="photo-lb-close" type="button" data-lb-close aria-label="Close">&times;</button>
-    <button class="photo-lb-nav is-prev" type="button" id="photoLbPrev" aria-label="Previous photo">&#8592;</button>
-    <button class="photo-lb-nav is-next" type="button" id="photoLbNext" aria-label="Next photo">&#8594;</button>
-
-    <figure class="photo-lb-body">
-      <img id="photoLbImg" alt="">
-      <figcaption class="photo-lb-cap">
-        <span id="photoLbAlt"></span>
-        <span class="photo-lb-count" id="photoLbCount"></span>
-      </figcaption>
-    </figure>
-  </div>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -224,8 +206,8 @@
          percentage. CSS eases the swap, so the jump from Hero to About
          carries a smooth pink → blue transition with it. */
       const SECTION_COLORS = [
-        ['.hero-section', '#FFE0EC'],
-        ['.about-section', '#C2E1FC']
+        ['.hero-section', '#FFE4EE'],
+        ['.about-section', '#E2EFFC']
       ];
 
       const bgObs = new IntersectionObserver(entries => {
@@ -253,93 +235,6 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      /* === Mouse-wheel scrolling ===
-         One notch of a mouse wheel is about 100px. Against a section
-         that fills the screen, mandatory snap works out that the
-         nearest snap point is still the one you're already on, and
-         animates you straight back to it — so the page looks frozen.
-         A trackpad never hits this: its gesture is a long stream of
-         small deltas that carries past the halfway mark before the
-         snap is applied.
-
-         So a notch is taken here and glided to the next section
-         instead. Continuous gestures are left alone, since the
-         browser already does the right thing with them. */
-      (function () {
-        const root = document.documentElement;
-        const viewer = document.getElementById('photoLb');
-        let locked = false;
-        let releaseTimer;
-
-        /* The snap positions, read back out of the CSS rather than
-           listed here, so adding a section needs no change. */
-        function stops() {
-          const vh = window.innerHeight;
-          const max = Math.max(0, root.scrollHeight - vh);
-
-          return [...document.querySelectorAll('.hero-section, .about-section, .site-footer')]
-            .map(el => {
-              // getBoundingClientRect, not offsetTop: the site zooms
-              // its root, and only the rect is in the same units as
-              // scrollY.
-              const box = el.getBoundingClientRect();
-              const top = box.top + window.scrollY;
-              const align = getComputedStyle(el).scrollSnapAlign.split(' ')[0];
-              return align === 'end' ? top + box.height - vh : top;
-            })
-            .map(v => Math.max(0, Math.min(Math.round(v), max)))
-            .sort((a, b) => a - b);
-        }
-
-        /* A mouse sends whole notches; a trackpad sends a stream of
-           small fractions of one. Blink and WebKit report wheels in
-           multiples of 120, and a wheel in line or page mode is never
-           a trackpad. */
-        function isNotch(e) {
-          if (e.deltaMode !== 0) return true;
-          const w = Math.abs(e.wheelDeltaY);
-          if (w) return w % 120 === 0;
-          return Math.abs(e.deltaY) >= 90;
-        }
-
-        function release() {
-          clearTimeout(releaseTimer);
-          root.style.scrollSnapType = '';
-          locked = false;
-        }
-
-        addEventListener('wheel', function (e) {
-          if (e.ctrlKey) return;            // ctrl+wheel is the browser's zoom
-          if (viewer && !viewer.hidden) return;   // photo viewer is up
-          if (!isNotch(e)) return;          // trackpad: the browser has it
-
-          if (locked) { e.preventDefault(); return; }
-
-          const list = stops();
-          const here = window.scrollY;
-          let i = 0;
-          list.forEach((v, n) => {
-            if (Math.abs(v - here) < Math.abs(list[i] - here)) i = n;
-          });
-
-          const next = list[Math.max(0, Math.min(i + Math.sign(e.deltaY), list.length - 1))];
-          if (Math.abs(next - here) < 2) return;   // already at the end of the run
-
-          e.preventDefault();
-          locked = true;
-
-          // Snap pulls against a scroll it didn't start, so it stands
-          // down until we've landed — on a snap point either way.
-          root.style.scrollSnapType = 'none';
-          window.scrollTo({ top: next, behavior: 'smooth' });
-
-          if ('onscrollend' in window) {
-            addEventListener('scrollend', release, { once: true });
-          }
-          releaseTimer = setTimeout(release, 800);
-        }, { passive: false });
-      })();
-
       // === Fade-in observer ===
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(e => {
@@ -348,140 +243,6 @@
       }, { threshold: 0.15 });
 
       document.querySelectorAll('.fade-in-element').forEach(el => obs.observe(el));
-
-      /* === Photo deck ===
-         CSS deals the cards out on :hover. The script adds what it
-         can't: a measurement of where the portrait is, a short grace
-         period so crossing the gap between the pile and a card
-         doesn't snap it shut, a tap toggle for touch screens, and
-         the full-size viewer. */
-      const photos = document.getElementById('aboutPhotos');
-      const aboutContent = document.querySelector('.about-content');
-      const deck = document.getElementById('photoDeck');
-
-      if (photos && aboutContent && deck) {
-        const portrait = photos.querySelector('.about-portrait');
-        const cards = [...deck.querySelectorAll('.photo-card')];
-
-        /* The cards' slots are written as a fraction of the window,
-           but they're transformed from wherever the portrait happens
-           to sit. Handing CSS the portrait's centre lets it work out
-           the difference, so the grid lands the same way on a laptop
-           and on a 27" monitor.
-
-           Measured on the way in rather than on every scroll: the
-           value is only ever read while the deck is open, and taking
-           it then means it can't go stale. */
-        function measure() {
-          const r = portrait.getBoundingClientRect();
-          photos.style.setProperty('--ax', (r.left + r.width / 2).toFixed(1));
-          photos.style.setProperty('--ay', (r.top + r.height / 2).toFixed(1));
-        }
-
-        measure();
-        addEventListener('resize', measure, { passive: true });
-        portrait.querySelector('img').addEventListener('load', measure);
-
-        /* Open and close. pointerenter/leave on the wrapper covers the
-           cards too — they're descendants — so the only moment the
-           pointer is over neither is the gap in between, which the
-           grace period rides out. */
-        const lb = document.getElementById('photoLb');
-        let closeTimer;
-
-        function openDeck() {
-          clearTimeout(closeTimer);
-          measure();
-          aboutContent.classList.add('is-spread');
-        }
-
-        function closeDeck(delay) {
-          clearTimeout(closeTimer);
-          closeTimer = setTimeout(() => {
-            aboutContent.classList.remove('is-spread');
-          }, delay);
-        }
-
-        photos.addEventListener('pointerenter', openDeck);
-        photos.addEventListener('pointerleave', () => closeDeck(300));
-
-        // Touch: tap the portrait to deal, tap away to gather.
-        portrait.addEventListener('pointerdown', (e) => {
-          if (e.pointerType === 'mouse') return;
-          measure();
-          aboutContent.classList.toggle('is-spread');
-        });
-
-        document.addEventListener('pointerdown', (e) => {
-          if (!photos.contains(e.target) && !lb.contains(e.target)) {
-            clearTimeout(closeTimer);
-            aboutContent.classList.remove('is-spread');
-          }
-        });
-
-        /* --- the viewer --- */
-        const lbImg = document.getElementById('photoLbImg');
-        const lbAlt = document.getElementById('photoLbAlt');
-        const lbCount = document.getElementById('photoLbCount');
-        let current = 0;
-        let lastCard = null;
-        let restoreFocus = false;
-
-        function show(i) {
-          current = (i + cards.length) % cards.length;
-          const card = cards[current];
-          const img = card.querySelector('img');
-          lbImg.src = card.dataset.full;
-          lbImg.alt = img.alt;
-          lbAlt.textContent = img.alt;
-          lbCount.textContent = (current + 1) + ' / ' + cards.length;
-        }
-
-        function openLb(i, byKeyboard) {
-          lastCard = cards[i];
-          restoreFocus = byKeyboard;
-          show(i);
-          lb.hidden = false;
-          // The fade needs a settled opacity:0 to start from. Reading
-          // a layout value forces that, which rAF alone doesn't
-          // guarantee in a backgrounded tab.
-          void lb.offsetHeight;
-          lb.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
-          lb.querySelector('.photo-lb-close').focus();
-        }
-
-        function closeLb() {
-          lb.classList.remove('is-open');
-          document.body.style.overflow = '';
-          clearTimeout(closeTimer);
-          aboutContent.classList.remove('is-spread');
-          setTimeout(() => { lb.hidden = true; lbImg.removeAttribute('src'); }, 300);
-          // Only hand focus back to a keyboard user. Doing it after a
-          // mouse click would leave :focus-within holding the deck
-          // open with the cursor nowhere near it.
-          if (restoreFocus && lastCard) lastCard.focus();
-        }
-
-        cards.forEach((card, i) => {
-          // detail === 0 means the click came from Enter/Space, not a mouse.
-          card.addEventListener('click', (e) => openLb(i, e.detail === 0));
-        });
-
-        lb.querySelectorAll('[data-lb-close]').forEach(el => {
-          el.addEventListener('click', closeLb);
-        });
-
-        document.getElementById('photoLbPrev').addEventListener('click', () => show(current - 1));
-        document.getElementById('photoLbNext').addEventListener('click', () => show(current + 1));
-
-        document.addEventListener('keydown', (e) => {
-          if (lb.hidden) return;
-          if (e.key === 'Escape') closeLb();
-          else if (e.key === 'ArrowLeft') show(current - 1);
-          else if (e.key === 'ArrowRight') show(current + 1);
-        });
-      }
 
       // === Mobile menu ===
       const menu = document.getElementById('mobile-menu');
@@ -492,18 +253,10 @@
       });
     });
 
-    // === Navbar fade on scroll ===
-    (function () {
-      const navbar = document.querySelector('.navbar');
-      window.addEventListener('scroll', () => {
-        const opacity = Math.max(0, 1 - window.scrollY / 150);
-        navbar.style.opacity = opacity;
-        navbar.style.pointerEvents = opacity < 0.05 ? 'none' : '';
-      }, { passive: true });
-    })();
   </script>
 
-  <script src="assets/js/site-controls.js"></script>
+  <script src="assets/js/photo-table.js"></script>
+  <script src="assets/js/site-controls.js?v=4"></script>
 </body>
 
 </html>

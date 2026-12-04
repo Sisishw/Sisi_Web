@@ -28,7 +28,7 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: rgba(42, 42, 42, 0.1);
+    background: rgba(23, 23, 27, 0.1);
 }
 
 .sub-step {
@@ -51,7 +51,7 @@
 /* ===== Generic body copy ===== */
 .body-text {
     margin-top: 12px;
-    color: rgba(42, 42, 42, 0.78);
+    color: rgba(23, 23, 27, 0.78);
 }
 
 .body-text + .body-text {
@@ -60,18 +60,18 @@
 
 .lede {
     margin-top: 12px;
-    color: rgba(42, 42, 42, 0.8);
+    color: rgba(23, 23, 27, 0.8);
     font-size: 1.02rem;
 }
 
 .note {
     font-size: 0.85rem;
-    color: rgba(42, 42, 42, 0.7);
+    color: rgba(23, 23, 27, 0.7);
 }
 
 .etymology {
     margin-top: 12px;
-    color: rgba(42, 42, 42, 0.7);
+    color: rgba(23, 23, 27, 0.7);
     font-size: 0.94rem;
 }
 
@@ -85,7 +85,7 @@
     position: relative;
     padding-left: 26px;
     margin-top: 10px;
-    color: rgba(42, 42, 42, 0.78);
+    color: rgba(23, 23, 27, 0.78);
 }
 
 .case-list li::before {
@@ -126,7 +126,7 @@
 .tag-row span {
     font-size: 0.8rem;
     letter-spacing: 0.03em;
-    color: rgba(42, 42, 42, 0.7);
+    color: rgba(23, 23, 27, 0.7);
     background: rgba(150, 203, 252, 0.16);
     border: 1px solid rgba(78, 139, 196, 0.18);
     border-radius: 20px;
@@ -145,14 +145,14 @@
 
 .card-grid > div {
     background: #fff;
-    border: 1px solid rgba(42, 42, 42, 0.07);
+    border: 1px solid rgba(23, 23, 27, 0.07);
     border-radius: 14px;
     padding: 22px 24px;
-    box-shadow: 0 8px 26px rgba(42, 42, 42, 0.05);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .card-grid p {
-    color: rgba(42, 42, 42, 0.72);
+    color: rgba(23, 23, 27, 0.72);
     font-size: 0.94rem;
 }
 
@@ -169,11 +169,11 @@
     border-left: 3px solid var(--sky);
     border-radius: 4px;
     padding: 20px 24px;
-    box-shadow: 0 6px 22px rgba(42, 42, 42, 0.04);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .stack-list p {
-    color: rgba(42, 42, 42, 0.72);
+    color: rgba(23, 23, 27, 0.72);
     font-size: 0.94rem;
 }
 
@@ -190,10 +190,10 @@
 .attr-table {
     margin-top: 24px;
     background: #fff;
-    border: 1px solid rgba(42, 42, 42, 0.07);
+    border: 1px solid rgba(23, 23, 27, 0.07);
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 8px 26px rgba(42, 42, 42, 0.05);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .attr-row {
@@ -201,7 +201,7 @@
     grid-template-columns: 140px 1fr;
     gap: 20px;
     padding: 15px 24px;
-    border-top: 1px solid rgba(42, 42, 42, 0.06);
+    border-top: 1px solid rgba(23, 23, 27, 0.06);
 }
 
 .attr-row:first-child {
@@ -217,7 +217,7 @@
 }
 
 .attr-value {
-    color: rgba(42, 42, 42, 0.78);
+    color: rgba(23, 23, 27, 0.78);
     font-size: 0.95rem;
 }
 
@@ -249,7 +249,7 @@
 }
 
 .split-text p {
-    color: rgba(42, 42, 42, 0.75);
+    color: rgba(23, 23, 27, 0.75);
     font-size: 0.96rem;
 }
 
@@ -258,7 +258,7 @@
 }
 
 .split-text .meaning {
-    color: rgba(42, 42, 42, 0.7);
+    color: rgba(23, 23, 27, 0.7);
     font-size: 0.92rem;
 }
 
@@ -269,12 +269,12 @@
     gap: 9px;
     margin-top: 20px;
     background: #fff;
-    border: 1px solid rgba(42, 42, 42, 0.09);
+    border: 1px solid rgba(23, 23, 27, 0.09);
     border-radius: 30px;
     padding: 8px 18px;
     font-size: 0.88rem;
-    color: rgba(42, 42, 42, 0.72);
-    box-shadow: 0 6px 20px rgba(42, 42, 42, 0.04);
+    color: rgba(23, 23, 27, 0.72);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .callout {
@@ -282,8 +282,8 @@
     padding: 22px 26px;
     background: #fff;
     border-radius: 14px;
-    border: 1px solid rgba(42, 42, 42, 0.07);
-    box-shadow: 0 8px 26px rgba(42, 42, 42, 0.05);
+    border: 1px solid rgba(23, 23, 27, 0.07);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .callout h4 {
@@ -304,7 +304,7 @@
 }
 
 .callout p {
-    color: rgba(42, 42, 42, 0.72);
+    color: rgba(23, 23, 27, 0.72);
     font-size: 0.95rem;
 }
 
@@ -337,7 +337,7 @@
 }
 
 .rule-item p {
-    color: rgba(42, 42, 42, 0.75);
+    color: rgba(23, 23, 27, 0.75);
     font-size: 0.94rem;
 }
 
@@ -354,7 +354,7 @@
     align-items: center;
     gap: 11px;
     font-size: 0.93rem;
-    color: rgba(42, 42, 42, 0.75);
+    color: rgba(23, 23, 27, 0.75);
 }
 
 .color-dot {
@@ -404,10 +404,10 @@
 }
 
 .biblio p {
-    color: rgba(42, 42, 42, 0.7);
+    color: rgba(23, 23, 27, 0.7);
     font-size: 0.92rem;
     padding: 14px 0;
-    border-top: 1px solid rgba(42, 42, 42, 0.08);
+    border-top: 1px solid rgba(23, 23, 27, 0.08);
 }
 
 .biblio p:first-child {

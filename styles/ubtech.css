@@ -29,7 +29,7 @@
     padding: 26px 26px 28px;
     border-radius: 16px;
     background: #fff;
-    box-shadow: 0 10px 34px rgba(42, 42, 42, 0.06);
+    box-shadow: 0 0 0 1px var(--line);
     border: 1px solid rgba(255, 153, 190, 0.18);
 }
 
@@ -56,13 +56,13 @@
     height: 2px;
     margin: 12px 0 14px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--pink), var(--sky));
+    background: var(--pink-deep);
 }
 
 .ub-chapter p {
     font-size: 0.95rem;
     line-height: 1.8;
-    color: rgba(42, 42, 42, 0.75);
+    color: var(--ink-2);
 }
 
 /* ===== 01 Board: scattered character posters ===== */
@@ -74,11 +74,9 @@
     align-items: center;
     margin-top: 40px;
     padding: 34px 26px 22px;
-    border-radius: 22px;
-    background:
-        radial-gradient(circle at 15% 20%, rgba(255, 194, 217, 0.45), transparent 55%),
-        radial-gradient(circle at 85% 80%, rgba(194, 225, 252, 0.55), transparent 55%),
-        #fff;
+    border-radius: 8px;
+    background: var(--cs-well);
+    border: 1px solid var(--line);
 }
 
 .ub-poster {
@@ -102,13 +100,13 @@
     padding: 8px;
     border-radius: 12px;
     background: #fff;
-    box-shadow: 0 14px 34px rgba(78, 139, 196, 0.16);
+    box-shadow: 0 0 0 1px var(--line);
     cursor: zoom-in;
     transition: box-shadow 0.45s ease;
 }
 
 .ub-poster:hover .frame-body {
-    box-shadow: 0 24px 50px rgba(255, 153, 190, 0.32);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 /* Square posters stay square: scaled to the column, never cropped. */
@@ -127,7 +125,7 @@
     margin-top: 12px;
     font-size: 0.82rem;
     letter-spacing: 0.04em;
-    color: rgba(42, 42, 42, 0.78);
+    color: rgba(23, 23, 27, 0.78);
 }
 
 .ub-dot {
@@ -136,7 +134,7 @@
     height: 10px;
     border-radius: 50%;
     background: var(--c);
-    box-shadow: 0 0 0 1px rgba(42, 42, 42, 0.15);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 /* ===== 02 & 03 Long pages ===== */
@@ -148,11 +146,9 @@
     gap: 44px;
     margin-top: 40px;
     padding: 40px 24px;
-    border-radius: 22px;
-    background:
-        radial-gradient(circle at 80% 15%, rgba(255, 194, 217, 0.45), transparent 55%),
-        radial-gradient(circle at 20% 85%, rgba(194, 225, 252, 0.6), transparent 55%),
-        #fff;
+    border-radius: 8px;
+    background: var(--cs-well);
+    border: 1px solid var(--line);
 }
 
 .ub-phone {
@@ -161,10 +157,10 @@
     width: 330px;
     padding: 14px;
     border-radius: 44px;
-    background: #2a2a2a;
+    background: #17171B;
     box-shadow:
         0 0 0 2px #4a4a4a inset,
-        0 30px 60px rgba(42, 42, 42, 0.25);
+        0 30px 60px rgba(23, 23, 27, 0.25);
     transform: rotate(-1.5deg);
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -180,7 +176,7 @@
     height: 22px;
     margin-left: -46px;
     border-radius: 12px;
-    background: #2a2a2a;
+    background: #17171B;
 }
 
 /* The slices sit flush, one after another, so they read as the single
@@ -222,7 +218,7 @@
     white-space: nowrap;
     color: var(--ink);
     background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 6px 18px rgba(42, 42, 42, 0.18);
+    box-shadow: 0 0 0 1px var(--line);
     pointer-events: none;
     animation: ubBob 2s ease-in-out infinite;
     transition: opacity 0.4s ease;
@@ -249,7 +245,7 @@
     font-size: 0.66rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(42, 42, 42, 0.7);
+    color: var(--ink-2);
     text-align: center;
     line-height: 1.7;
 }
@@ -262,7 +258,7 @@
     border: 0;
     border-radius: 8px;
     background: #fff;
-    box-shadow: 0 10px 26px rgba(78, 139, 196, 0.18);
+    box-shadow: 0 0 0 1px var(--line);
     cursor: pointer;
 }
 
@@ -304,11 +300,9 @@
     justify-content: center;
     margin-top: 40px;
     padding: 50px 20px 40px;
-    border-radius: 22px;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(255, 194, 217, 0.5), transparent 60%),
-        radial-gradient(circle at 50% 100%, rgba(194, 225, 252, 0.55), transparent 60%),
-        #fff;
+    border-radius: 8px;
+    background: var(--cs-well);
+    border: 1px solid var(--line);
 }
 
 .ub-card {
@@ -338,7 +332,7 @@
 }
 
 .ub-card:hover .frame-body {
-    box-shadow: 0 26px 50px rgba(255, 153, 190, 0.32);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .ub-card figcaption {
@@ -347,7 +341,7 @@
     font-size: 0.72rem;
     font-weight: bold;
     letter-spacing: 0.22em;
-    color: rgba(42, 42, 42, 0.75);
+    color: var(--ink-2);
 }
 
 
@@ -359,11 +353,9 @@
 .ub-pitches {
     margin-top: 40px;
     padding: 34px 0 26px;
-    border-radius: 22px;
-    background:
-        radial-gradient(circle at 10% 10%, rgba(255, 194, 217, 0.45), transparent 50%),
-        radial-gradient(circle at 90% 90%, rgba(194, 225, 252, 0.55), transparent 50%),
-        #fff;
+    border-radius: 8px;
+    background: var(--cs-well);
+    border: 1px solid var(--line);
 }
 
 .ub-pitch-path {
@@ -382,7 +374,7 @@
     flex: 1;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--pink), var(--sky));
+    background: var(--pink-deep);
     position: relative;
 }
 
@@ -432,14 +424,14 @@
     padding: 7px;
     border-radius: 12px;
     background: #fff;
-    box-shadow: 0 14px 30px rgba(78, 139, 196, 0.16);
+    box-shadow: 0 0 0 1px var(--line);
     cursor: zoom-in;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
 
 .ub-pitch:hover .frame-body {
     transform: translateY(-6px);
-    box-shadow: 0 22px 44px rgba(255, 153, 190, 0.3);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 /* One shared height, each poster's own width: never cropped. */
@@ -456,7 +448,7 @@
     padding: 14px 14px 15px;
     border-radius: 4px 4px 12px 4px;
     background: #FFF0F5;
-    box-shadow: 0 6px 16px rgba(42, 42, 42, 0.08);
+    box-shadow: 0 0 0 1px var(--line);
     transform: rotate(-1.5deg);
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -477,7 +469,7 @@
     margin-left: -23px;
     border-radius: 2px;
     background: rgba(255, 255, 255, 0.75);
-    box-shadow: 0 1px 3px rgba(42, 42, 42, 0.1);
+    box-shadow: 0 0 0 1px var(--line);
 }
 
 .ub-pitch:hover .ub-note { transform: rotate(0deg); }
@@ -503,7 +495,7 @@
 .ub-note p {
     font-size: 0.8rem;
     line-height: 1.55;
-    color: rgba(42, 42, 42, 0.75);
+    color: var(--ink-2);
 }
 
 .ub-rail-controls {
@@ -517,7 +509,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 1px solid rgba(42, 42, 42, 0.14);
+    border: 1px solid rgba(23, 23, 27, 0.14);
     background: #fff;
     color: var(--ink);
     font-size: 1rem;

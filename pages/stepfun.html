@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
     <link rel="stylesheet" href="../assets/css/case-study.css">
     <link rel="stylesheet" href="../styles/stepfun.css">
-    <link rel="stylesheet" href="../assets/css/site-controls.css">
+    <link rel="stylesheet" href="../assets/css/site-controls.css?v=4">
 </head>
 
 <body>
@@ -22,7 +22,7 @@
     <header class="case-hero">
         <p class="case-kicker">Summer 2026 Internship &middot; StepFun</p>
         <h1 class="case-title">AI User Experience <em>Design</em></h1>
-        <p class="case-subtitle">Designing how a phone's built-in AI assistant gets real things done inside other apps &mdash; messaging and calling on WeChat, playing music, using coupons &mdash; safely, clearly, and with the user in control.</p>
+        <p class="case-subtitle">Designing how a phone's built-in AI assistant gets real things done inside other apps (messaging and calling on WeChat, playing music, using coupons) safely, clearly, and with the user in control.</p>
 
         <div class="case-meta">
             <div class="meta-item">
@@ -68,7 +68,7 @@
             <div class="sf-brief">
                 <div class="sf-brief-card">
                     <span class="sf-brief-label">About StepFun</span>
-                    <p>StepFun is a Chinese AI company that builds large multimodal foundation models and the AI products on top of them. Its models power assistants that can understand a request and act on it &mdash; not just answer it.</p>
+                    <p>StepFun is a Chinese AI company that builds large multimodal foundation models and the AI products on top of them. Its models power assistants that can understand a request and act on it, not just answer it.</p>
                 </div>
                 <div class="sf-brief-card">
                     <span class="sf-brief-label">My summer</span>
@@ -76,7 +76,7 @@
                 </div>
                 <div class="sf-brief-card">
                     <span class="sf-brief-label">The work</span>
-                    <p>I designed the interaction flows, all in Figma, for <strong>Amoo</strong>, a system-level AI assistant that carries out tasks inside third-party apps on the user's behalf &mdash; and for the settings that let users control what it can access. I mapped every step, decision and failure state.</p>
+                    <p>I designed the interaction flows, all in Figma, for <strong>Amoo</strong>, a system-level AI assistant that carries out tasks inside third-party apps on the user's behalf, and for the settings that let users control what it can access. I mapped every step, decision and failure state.</p>
                 </div>
             </div>
 
@@ -90,7 +90,7 @@
 
             <div class="reasoning-box">
                 <span class="reasoning-label">The core problem</span>
-                <p>When an AI assistant can act inside your apps &mdash; send a message, place a call, pay with a coupon &mdash; the design has to answer three questions at every step: does it understand what I meant, did I agree to this, and what happens when something goes wrong? Every flow below is built around those three.</p>
+                <p>When an AI assistant can act inside your apps (send a message, place a call, pay with a coupon), the design has to answer three questions at every step: does it understand what I meant, did I agree to this, and what happens when something goes wrong? Every flow below is built around those three.</p>
             </div>
         </section>
 
@@ -101,14 +101,14 @@
                 <h2>WeChat &middot; Agent Panel</h2>
                 <span class="section-tag">First-time use</span>
             </div>
-            <p class="section-intro"><strong>What it does:</strong> the assistant opens as a panel over whatever app you're in. Say <q>打开微信给张三发个信息</q> &mdash; &ldquo;open WeChat and message Zhang San&rdquo; &mdash; and it hands the task to WeChat (agent-to-agent, &ldquo;A2A&rdquo;). This board is the very first time, when permission has to be granted.</p>
+            <p class="section-intro"><strong>What it does:</strong> the assistant opens as a panel over whatever app you're in. Say <q>打开微信给张三发个信息</q> (&ldquo;open WeChat and message Zhang San&rdquo;) and it hands the task to WeChat (agent-to-agent, &ldquo;A2A&rdquo;). This board is the very first time, when permission has to be granted.</p>
 
             <ol class="sf-path">
                 <li><b>Ask</b>The panel slides up over the current app; the assistant shows it's thinking.</li>
                 <li class="is-decision"><b>Is WeChat installed?</b>No: an App Store card to install it. Poor network: a toast.</li>
-                <li class="is-decision"><b>Is it a WeChat task?</b>No (e.g. <q>send a red packet</q>): a polite &ldquo;not supported yet &mdash; do it in WeChat&rdquo;.</li>
+                <li class="is-decision"><b>Is it a WeChat task?</b>No (e.g. <q>send a red packet</q>): a polite &ldquo;not supported yet, do it in WeChat&rdquo;.</li>
                 <li class="is-decision"><b>Agree to the terms?</b>A WeChat authorization sheet: &ldquo;Agree &amp; enable&rdquo; or &ldquo;Not now&rdquo;. Declining cancels cleanly.</li>
-                <li><b>WeChat asks too</b>WeChat requests permission for the assistant to send messages and make calls &mdash; then runs the request.</li>
+                <li><b>WeChat asks too</b>WeChat requests permission for the assistant to send messages and make calls, then runs the request.</li>
             </ol>
 
             <div class="sf-edges">
@@ -123,7 +123,7 @@
 
             <div class="reasoning-box">
                 <span class="reasoning-label">Design Notes</span>
-                <p>Permission is asked twice on purpose &mdash; once by the assistant, once by WeChat &mdash; so the user agrees both to the assistant acting and to the app being acted in. After the first time, the rest of the logic matches the full-screen version.</p>
+                <p>Permission is asked twice on purpose, once by the assistant and once by WeChat, so the user agrees both to the assistant acting and to the app being acted in. After the first time, the rest of the logic matches the full-screen version.</p>
             </div>
 
             <figure class="sf-board" data-board>
@@ -151,11 +151,11 @@
                 <h2>WeChat &middot; Full Screen</h2>
                 <span class="section-tag">Messages &amp; calls</span>
             </div>
-            <p class="section-intro"><strong>What it does:</strong> the complete WeChat flow from the full-screen assistant &mdash; sending a message or placing a voice or video call by voice, from understanding the request through to a receipt in the conversation. It's the largest board, so it's broken into its parts here.</p>
+            <p class="section-intro"><strong>What it does:</strong> the complete WeChat flow from the full-screen assistant: sending a message or placing a voice or video call by voice, from understanding the request through to a receipt in the conversation. It's the largest board, so it's broken into its parts here.</p>
 
             <div class="sf-part">
                 <h3>Entry &amp; intent routing <small>入口与意图路由</small></h3>
-                <p>Four kinds of request &mdash; send a message, voice call, video call, WeChat call &mdash; each routed to the right flow. If a request is ambiguous, the assistant asks before acting: <q>帮我给张三打个电话</q> (&ldquo;call Zhang San&rdquo;) gets <q>a regular, QQ or WeChat call?</q></p>
+                <p>Four kinds of request (send a message, voice call, video call, WeChat call), each routed to the right flow. If a request is ambiguous, the assistant asks before acting: <q>帮我给张三打个电话</q> (&ldquo;call Zhang San&rdquo;) gets <q>a regular, QQ or WeChat call?</q></p>
             </div>
 
             <div class="sf-part">
@@ -166,9 +166,9 @@
             <div class="sf-part">
                 <h3>Sending a message <small>文字信息处理</small></h3>
                 <ol class="sf-path">
-                    <li class="is-decision"><b>How many contacts match?</b>One: straight on. Several or unclear: <q>你要发给谁</q> &mdash; &ldquo;who to?&rdquo; with a list. None: &ldquo;contact not found&rdquo;, say it again.</li>
+                    <li class="is-decision"><b>How many contacts match?</b>One: straight on. Several or unclear: <q>你要发给谁</q> (&ldquo;who to?&rdquo;) with a list. None: &ldquo;contact not found&rdquo;, say it again.</li>
                     <li><b>Dictate</b>A card shows who it's going to; hold to talk while Amoo guides by voice. Listening pauses the moment you speak.</li>
-                    <li><b>Confirm</b>The message appears &mdash; <q>我晚上七点到</q>, &ldquo;I'll be there at 7&rdquo; &mdash; with Cancel or Send.</li>
+                    <li><b>Confirm</b>The message appears (<q>我晚上七点到</q>, &ldquo;I'll be there at 7&rdquo;) with Cancel or Send.</li>
                     <li><b>Done</b>A &ldquo;task complete&rdquo; popup holds for 2 seconds, then the conversation shows the receipt: &ldquo;message sent to Zhang San&rdquo;.</li>
                 </ol>
             </div>
@@ -177,7 +177,7 @@
                 <h3>Placing a call <small>微信电话逻辑</small></h3>
                 <ol class="sf-path">
                     <li class="is-decision"><b>Voice or video?</b>If the user didn't say, WeChat shows a confirmation card first.</li>
-                    <li><b>Several matches</b>A &ldquo;who to call?&rdquo; picker &mdash; choosing someone is the confirmation, so no second step.</li>
+                    <li><b>Several matches</b>A &ldquo;who to call?&rdquo; picker; choosing someone is the confirmation, so no second step.</li>
                     <li><b>In the call</b>The call connects and stays in WeChat; the &ldquo;task complete&rdquo; note lasts 2 seconds.</li>
                     <li><b>Receipt</b>Back in the conversation, the assistant keeps a record: &ldquo;voice call to Zhang San placed&rdquo;.</li>
                 </ol>
@@ -193,17 +193,17 @@
 
             <div class="sf-part">
                 <h3>Second time: the short version <small>二次使用简化流程</small></h3>
-                <p>Once authorized, the agreement steps disappear. Messages and calls &mdash; to one person or picked from several &mdash; go straight from the request to WeChat and back with a receipt.</p>
+                <p>Once authorized, the agreement steps disappear. Messages and calls, to one person or picked from several, go straight from the request to WeChat and back with a receipt.</p>
             </div>
 
             <div class="sf-part">
                 <h3>The AI key, inside WeChat <small>微信ai键应用场景</small></h3>
-                <p>Reading a chat with a crystal shop, the user presses the phone's AI key and asks <q>这条微信如何回复</q> &mdash; &ldquo;how should I reply to this?&rdquo;. The assistant sums up the message and suggests what to say. If they want to reach out, it drafts the message to the shop for them to send, without leaving the conversation.</p>
+                <p>Reading a chat with a crystal shop, the user presses the phone's AI key and asks <q>这条微信如何回复</q> (&ldquo;how should I reply to this?&rdquo;). The assistant sums up the message and suggests what to say. If they want to reach out, it drafts the message to the shop for them to send, without leaving the conversation.</p>
             </div>
 
             <div class="reasoning-box">
                 <span class="reasoning-label">Design Notes</span>
-                <p>Every action ends in two places: a brief confirmation where it happened, and a lasting receipt in the conversation &mdash; so the user can always see what the assistant did on their behalf. Confirmation is asked only when it adds information (voice or video?), never twice for the same choice.</p>
+                <p>Every action ends in two places: a brief confirmation where it happened, and a lasting receipt in the conversation, so the user can always see what the assistant did on their behalf. Confirmation is asked only when it adds information (voice or video?), never twice for the same choice.</p>
             </div>
 
             <figure class="sf-board" data-board>
@@ -231,10 +231,10 @@
                 <h2>Migu Music</h2>
                 <span class="section-tag">Music integration</span>
             </div>
-            <p class="section-intro"><strong>What it does:</strong> ask Amoo for music in plain language &mdash; <q>播放Espresso这首歌</q> (&ldquo;play Espresso&rdquo;), three English R&amp;B songs, a playlist, some recommendations, or a brand-new playlist &mdash; and it answers with playable Migu Music cards right in the chat.</p>
+            <p class="section-intro"><strong>What it does:</strong> ask Amoo for music in plain language: <q>播放Espresso这首歌</q> (&ldquo;play Espresso&rdquo;), three English R&amp;B songs, a playlist, some recommendations, or a brand-new playlist, and it answers with playable Migu Music cards right in the chat.</p>
 
             <ol class="sf-path">
-                <li class="is-decision"><b>Understand the intent</b>Clear: go. Vague: ask &mdash; <q>pop, R&amp;B, rock, or something to study to?</q> Unrelated: just answer it.</li>
+                <li class="is-decision"><b>Understand the intent</b>Clear: go. Vague: ask, <q>pop, R&amp;B, rock, or something to study to?</q> Unrelated: just answer it.</li>
                 <li class="is-decision"><b>Fetch the music</b>Data comes through MCP. Timeout or no results: a short text reply suggesting another try.</li>
                 <li><b>Show results</b>One card per song; four for a recommendation; a scrollable playlist card that always shows four full rows.</li>
                 <li class="is-decision"><b>Play</b>Plays automatically; tapping the card opens the Migu player. New song, next song or add to a playlist all follow the same logic.</li>
@@ -257,7 +257,7 @@
 
             <div class="reasoning-box">
                 <span class="reasoning-label">Design Notes</span>
-                <p>Fixed display rules &mdash; one card a song, four recommendations, four visible playlist rows &mdash; keep results predictable however the request is phrased. Each failure gets its own state, so the user always knows whether to wait, pay, log in or try something else.</p>
+                <p>Fixed display rules (one card a song, four recommendations, four visible playlist rows) keep results predictable however the request is phrased. Each failure gets its own state, so the user always knows whether to wait, pay, log in or try something else.</p>
             </div>
 
             <figure class="sf-board" data-board>
@@ -285,14 +285,14 @@
                 <h2>Alipay Super Coupons</h2>
                 <span class="section-tag">Find, pay, redeem</span>
             </div>
-            <p class="section-intro"><strong>What it does:</strong> ask <q>帮我看看附近有什么便宜的汉堡</q> &mdash; &ldquo;find me a cheap burger nearby, with a good discount&rdquo; &mdash; and the assistant finds deals, orders one, pays through Alipay and then helps you use the coupon at a store, all inside the conversation.</p>
+            <p class="section-intro"><strong>What it does:</strong> ask <q>帮我看看附近有什么便宜的汉堡</q> (&ldquo;find me a cheap burger nearby, with a good discount&rdquo;) and the assistant finds deals, orders one, pays through Alipay and then helps you use the coupon at a store, all inside the conversation.</p>
 
             <div class="sf-part">
                 <h3>Buying the coupon <small>购买链路</small></h3>
                 <ol class="sf-path">
-                    <li class="is-decision"><b>Location needed?</b>Only when the request says &ldquo;nearby&rdquo;. Asked with the system sheet &mdash; precise or approximate, once or while using.</li>
+                    <li class="is-decision"><b>Location needed?</b>Only when the request says &ldquo;nearby&rdquo;. Asked with the system sheet: precise or approximate, once or while using.</li>
                     <li class="is-decision"><b>Alipay authorized?</b>First time: an Alipay authorization dialog, then it's added to the third-party authorization list.</li>
-                    <li><b>Pick a deal</b>Store cards with distance, price and discount, each with &ldquo;Order for me&rdquo; &mdash; or just say <q>not McDonald's, try Tastien</q> for a fresh card.</li>
+                    <li><b>Pick a deal</b>Store cards with distance, price and discount, each with &ldquo;Order for me&rdquo;, or just say <q>not McDonald's, try Tastien</q> for a fresh card.</li>
                     <li class="is-decision"><b>Confirm &amp; pay</b>An order card, then the Alipay AI Pay sheet. Weak network or a timeout keeps you in the chat with a toast.</li>
                     <li><b>Receipt &amp; coupon</b>An e-receipt, then the coupon itself with &ldquo;Use now&rdquo; and its expiry date.</li>
                 </ol>
@@ -300,7 +300,7 @@
 
             <div class="sf-part">
                 <h3>Using the coupon <small>神券核销链路</small></h3>
-                <p>If the coupon isn't tied to one store, the assistant offers the three nearest with street and distance &mdash; or, without location, the user simply names one in chat. It checks the store exists and accepts the coupon before handing off to the merchant's Alipay mini-program to redeem. A second route lets the assistant open the mini-program and complete the steps automatically.</p>
+                <p>If the coupon isn't tied to one store, the assistant offers the three nearest with street and distance, or, without location, the user simply names one in chat. It checks the store exists and accepts the coupon before handing off to the merchant's Alipay mini-program to redeem. A second route lets the assistant open the mini-program and complete the steps automatically.</p>
             </div>
 
             <div class="sf-edges">
@@ -318,7 +318,7 @@
 
             <div class="reasoning-box">
                 <span class="reasoning-label">Design Notes</span>
-                <p>Cards that are out of date &mdash; an old option, a used coupon &mdash; turn grey and can't be tapped again, so the conversation always shows which card is the live one. Permissions are asked for only at the moment they're needed, never up front.</p>
+                <p>Cards that are out of date (an old option, a used coupon) turn grey and can't be tapped again, so the conversation always shows which card is the live one. Permissions are asked for only at the moment they're needed, never up front.</p>
             </div>
 
             <figure class="sf-board" data-board>
@@ -346,13 +346,13 @@
                 <h2>Third-party Authorization</h2>
                 <span class="section-tag">Trust &amp; control</span>
             </div>
-            <p class="section-intro"><strong>What it does:</strong> a new place in Amoo's settings to see and manage every app it's allowed to use for you &mdash; plus the conversations where that access is granted and taken back. The journey: need a permission &rarr; <em>Authorization &amp; Agreement Management</em> &rarr; <em>Third-party App Authorization</em> &rarr; pick an app &rarr; revoke or re-authorize.</p>
+            <p class="section-intro"><strong>What it does:</strong> a new place in Amoo's settings to see and manage every app it's allowed to use for you, plus the conversations where that access is granted and taken back. The journey: need a permission &rarr; <em>Authorization &amp; Agreement Management</em> &rarr; <em>Third-party App Authorization</em> &rarr; pick an app &rarr; revoke or re-authorize.</p>
 
             <div class="sf-part">
                 <h3>In settings <small>授权列表与详情</small></h3>
                 <ol class="sf-path">
                     <li><b>Find it</b>Under Authorization &amp; Agreement Management in Amoo's settings. No apps yet? A clear empty state.</li>
-                    <li><b>The list</b>Every authorized app with its type &mdash; OAuth or AppKey/Secret &mdash; and the date. Long-press for a quick revoke.</li>
+                    <li><b>The list</b>Every authorized app with its type (OAuth or AppKey/Secret) and the date. Long-press for a quick revoke.</li>
                     <li><b>The details</b>Status and time; for key-based apps, the key itself, hidden until you tap the eye.</li>
                     <li class="is-decision"><b>Revoke?</b>A second confirmation warns that the stored credential will be deleted and the app must be authorized again.</li>
                 </ol>
@@ -360,7 +360,7 @@
 
             <div class="sf-part">
                 <h3>In conversation <small>相关会话流程</small></h3>
-                <p>Mid-task &mdash; <q>buy me a ticket for the new Spider-Man</q> &mdash; an inline card asks for access only if it's missing, then the original task picks up where it left off. <strong>OAuth</strong> apps jump out to authorize and come back; <strong>key-based</strong> apps take a key pasted into the card, hidden by default and checked before it's accepted; and a <strong>guided</strong> card walks the user through finding their key step by step. Each success adds a tagged record to the list automatically. Users can also just say <q>revoke Alipay's access</q> or <q>show my authorization list</q>.</p>
+                <p>Mid-task (<q>buy me a ticket for the new Spider-Man</q>), an inline card asks for access only if it's missing, then the original task picks up where it left off. <strong>OAuth</strong> apps jump out to authorize and come back; <strong>key-based</strong> apps take a key pasted into the card, hidden by default and checked before it's accepted; and a <strong>guided</strong> card walks the user through finding their key step by step. Each success adds a tagged record to the list automatically. Users can also just say <q>revoke Alipay's access</q> or <q>show my authorization list</q>.</p>
             </div>
 
             <div class="sf-edges">
@@ -408,17 +408,17 @@
                 <article class="sf-chapter">
                     <span class="sf-chapter-num">01</span>
                     <h3>Finding a direction</h3>
-                    <p>Designing for AI gave me a clearer picture of the designer I want to become &mdash; working where UX meets emerging technology, where there's always something new to question and rethink.</p>
+                    <p>Designing for AI gave me a clearer picture of the designer I want to become: working where UX meets emerging technology, where there's always something new to question and rethink.</p>
                 </article>
                 <article class="sf-chapter">
                     <span class="sf-chapter-num">02</span>
                     <h3>Designing in a startup</h3>
-                    <p>I learned to think from the user's side at every step &mdash; what are they trying to do, what do they need now, how should the product respond &mdash; and to work across product, development and visual design to make it real.</p>
+                    <p>I learned to think from the user's side at every step (what are they trying to do, what do they need now, how should the product respond) and to work across product, development and visual design to make it real.</p>
                 </article>
                 <article class="sf-chapter">
                     <span class="sf-chapter-num">03</span>
                     <h3>Thinking in flows</h3>
-                    <p>An assistant that acts for you is only as good as its edge cases. Mapping every branch &mdash; not installed, declined, timed out, not found &mdash; taught me to design the whole system, not just the happy path.</p>
+                    <p>An assistant that acts for you is only as good as its edge cases. Mapping every branch (not installed, declined, timed out, not found) taught me to design the whole system, not just the happy path.</p>
                 </article>
             </div>
         </section>
@@ -504,7 +504,8 @@
         if (img.complete) apply(0); else img.addEventListener('load', function () { apply(0); });
     });
     </script>
-    <script src="../assets/js/site-controls.js"></script>
+    <script src="../assets/js/site-controls.js?v=4"></script>
+    <script src="../assets/js/case-study.js"></script>
 </body>
 
 </html>

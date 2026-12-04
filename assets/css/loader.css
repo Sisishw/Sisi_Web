@@ -1,26 +1,21 @@
 /* ============================================================
-   HOME LOADER — the ~3s intro that opens the site
+   HOME LOADER
    ------------------------------------------------------------
-   A full-screen pink curtain that counts 0 → 100 and then lifts
-   in vertical panels to reveal the hero underneath. Its palette
-   is the hero's own (#FFE0EC ground, ink text, pink→blue rule),
-   so the reveal reads as the page uncovering itself rather than
-   as a separate screen handing over to one.
+   A blue ground that warms to pink, a greeting that changes language as the count
+   climbs, and the tab icon's fish swimming along a waterline that
+   doubles as the progress bar. On exit the screen fades into the
+   pink hero, which by then is the same colour.
 
-   Three things make it interactive:
-     - a soft spotlight that follows the cursor,
-     - the letters of the name lift and turn pink as you pass
-       over them,
+   Interactive:
+     - the fish leaves bubbles as it goes,
      - clicking anywhere speeds the count up (and ripples).
 
-   Timing lives in loader.js — this file only describes the look.
+   Timing lives in loader.js; this file only describes the look.
    ============================================================ */
 
-/* While the loader is up, <html> carries .is-loading. That does
-   two jobs: it freezes the page behind (no scrolling into a hero
-   nobody can see yet) and it holds the hero's own entrance
-   animations at frame zero so they play AFTER the curtain lifts
-   instead of finishing behind it. */
+/* While the loader is up, <html> carries .is-loading: the page
+   behind can't scroll, and the hero's entrance animations wait
+   until the loader has gone. */
 html.is-loading,
 html.is-loading body {
   overflow: hidden;
@@ -29,12 +24,12 @@ html.is-loading body {
 html.is-loading .hero-title,
 html.is-loading .hero-rule,
 html.is-loading .hero-subtitle,
+html.is-loading .hero-actions,
 html.is-loading .scroll-indicator {
   animation-play-state: paused;
 }
 
-/* Second visit in the same tab: the markup is still in the HTML
-   (so it costs nothing to keep) but never shows. See loader.js. */
+/* Second visit in the same tab: never shows. */
 html.loader-skip .site-loader { display: none; }
 
 /* ============================================================
@@ -43,34 +38,49 @@ html.loader-skip .site-loader { display: none; }
 .site-loader {
   position: fixed;
   inset: 0;
-  /* Below the desktop-only gate (100000) so phones still get that
-     message instead of a loader they can't interact with. */
   z-index: 99990;
   overflow: hidden;
   cursor: default;
-  --ldr-ink: #2B4A6F;
-  --ldr-ink-soft: #435C79;
-  --ldr-pink: #A32E58;
-  --ldr-pink-light: #FF99BE;
-  --ldr-blue-light: #96CBFC;
+  background: #E2EFFC;      /* loader.js eases this to the hero pink */
+  color: #17171B;
 }
 
-/* Cursor spotlight. JS only writes --mx / --my (in %), so this
-   layer is immune to the site-wide `zoom` — percentages don't
-   care what scale they're resolved at. */
-.ldr-glow {
+/* A faint grid, like the page of a notebook. */
+.site-loader::before {
+  content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle 320px at var(--mx, 50%) var(--my, 50%),
-              rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%);
-  opacity: 0;
-  transition: opacity 0.6s ease;
+  background-image:
+    linear-gradient(rgba(23, 23, 27, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 27, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
   pointer-events: none;
 }
-.site-loader.is-pointing .ldr-glow { opacity: 1; }
+
+.ldr-top,
+.ldr-bottom {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "Geist Mono", ui-monospace, monospace !important;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A8A93;
+  opacity: 0;
+  animation: ldrFadeIn 0.8s ease forwards 0.2s;
+}
+.ldr-top { top: 34px; }
+.ldr-bottom { bottom: 34px; }
+.ldr-top *, .ldr-bottom * { font-family: inherit !important; }
 
 /* ============================================================
-   CONTENT
+   CENTRE
    ============================================================ */
 .ldr-content {
   position: absolute;
@@ -79,169 +89,190 @@ html.loader-skip .site-loader { display: none; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
   padding: 20px;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* ---- the name ---- */
-.ldr-mark {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  font-size: clamp(2.4rem, 6.4vw, 5rem);
-  font-weight: bold;
-  letter-spacing: 6px;
-  line-height: 1.1;
-  color: var(--ldr-ink);
-  margin: 0;
-}
-
-/* Each letter is a clipping window (.ldr-char) around the glyph
-   (.ldr-char > span). The glyph slides up into the window on
-   entry; the window itself is what the cursor pushes around
-   later — moving it takes its own clip box along, so a lifted
-   letter is never sliced. */
-.ldr-char {
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-  transition: color 0.3s ease;
-  will-change: transform;
-}
-
-.ldr-char > span {
-  display: inline-block;
-  transform: translateY(115%);
-  animation: ldrCharIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--i) * 55ms + 120ms);
-}
-
-.ldr-char.is-near { color: var(--ldr-pink); }
-
-/* A space still needs width when it's an inline-block. */
-.ldr-space { width: 0.42em; }
-
-@keyframes ldrCharIn {
-  to { transform: translateY(0); }
-}
-
-/* ---- progress rule (the hero rule, used as a meter) ---- */
-.ldr-rule {
+/* The greeting. Each word slides up into a clipped line. */
+.ldr-greet {
   position: relative;
-  width: min(340px, 62vw);
-  height: 2px;
-  border-radius: 2px;
-  margin: 34px 0 26px;
-  background: rgba(43, 74, 111, 0.13);
-  opacity: 0;
-  animation: ldrFadeIn 0.8s ease forwards 0.55s;
+  height: 1.15em;
+  margin: 0 0 64px;
+  overflow: hidden;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(3.6rem, 9vw, 7.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #17171B;
+  text-align: center;
 }
-
-.ldr-rule-fill {
+.ldr-greet span {
+  display: block;
+  font-family: inherit !important;
+  animation: ldrWordIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+.ldr-greet span.is-out {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 0%;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--ldr-pink-light), var(--ldr-blue-light), #4E8BC4);
+  inset: 0;
+  animation: ldrWordOut 0.26s cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+.ldr-greet span.is-last {
+  font-style: italic;
+  color: #C2185B;
 }
 
-/* ---- tagline ---- */
-.ldr-sub {
-  font-size: 13px;
-  color: var(--ldr-pink);
-  letter-spacing: 7px;
-  text-transform: uppercase;
-  font-weight: bold;
+@keyframes ldrWordIn {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+@keyframes ldrWordOut {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-100%); opacity: 0; }
+}
+
+/* ---- the waterline: progress bar and the fish's lane ---- */
+.ldr-water {
+  position: relative;
+  width: min(520px, 70vw);
+  height: 24px;
   opacity: 0;
-  animation: ldrFadeIn 0.9s ease forwards 0.75s;
+  animation: ldrFadeIn 0.8s ease forwards 0.35s;
+  --p: 0;
 }
 
-/* ---- "click to speed up" ----
-   Parked at the bottom rather than under the tagline, so the name
-   stays optically centred whether the hint is showing or not. */
-.ldr-hint {
+.ldr-wave {
   position: absolute;
-  bottom: 40px;
-  left: 50%;
-  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.ldr-wave path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: ldrWaveDrift 2.4s linear infinite;
+}
+.ldr-wave-bg { stroke: rgba(29, 79, 134, 0.22); }
+.ldr-wave-fill {
+  stroke: url(#ldrInk);
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+}
+@keyframes ldrWaveDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-200px); }
+}
+
+/* The fish faces left in the favicon; here it swims right. */
+.ldr-fish {
+  position: absolute;
+  top: -15px;
+  left: calc(var(--p) * 100%);
+  width: 46px;
+  height: 29px;
+  margin-left: -40px;
+  transform: scaleX(-1);
+  animation: ldrBob 1.6s ease-in-out infinite;
+}
+.ldr-fish svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ldr-fish .fish-tail {
+  transform-origin: 21px 9px;
+  transform-box: view-box;
+  animation: ldrTail 0.42s ease-in-out infinite alternate;
+}
+.site-loader.is-boosted .ldr-fish .fish-tail { animation-duration: 0.18s; }
+
+@keyframes ldrBob {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 -4px; rotate: 3deg; }
+}
+@keyframes ldrTail {
+  from { transform: rotate(-18deg); }
+  to   { transform: rotate(18deg); }
+}
+
+/* The percentage rides along above the fish. */
+.ldr-fish-tag {
+  position: absolute;
+  bottom: 48px;
+  left: calc(var(--p) * 100%);
+  transform: translateX(-62%);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #17171B;
+  color: #fff;
+  font-family: "Geist Mono", ui-monospace, monospace !important;
   font-size: 11px;
-  letter-spacing: 3px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ldr-fish-tag::after {
+  content: "";
+  position: absolute;
+  left: 60%;
+  bottom: -4px;
+  margin-left: -4px;
+  border: 4px solid transparent;
+  border-bottom: 0;
+  border-top-color: #17171B;
+}
+
+/* Bubbles the fish leaves behind (made in loader.js). */
+.ldr-bubble {
+  position: absolute;
+  width: var(--s, 6px);
+  height: var(--s, 6px);
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(78, 139, 196, 0.7);
+  pointer-events: none;
+  animation: ldrBubble 1.4s ease-out forwards;
+}
+@keyframes ldrBubble {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, -6px), -38px) scale(1); }
+}
+
+/* ---- hint ---- */
+.ldr-hint {
+  margin: 34px 0 0;
+  font-family: "Geist Mono", ui-monospace, monospace !important;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ldr-ink-soft);
+  color: #8A8A93;
   opacity: 0;
-  transform: translate(-50%, 6px);
+  transform: translateY(6px);
   transition: opacity 0.5s ease, transform 0.5s ease;
   pointer-events: none;
 }
-.site-loader.is-hinting .ldr-hint {
-  opacity: 0.6;
-  transform: translate(-50%, 0);
-}
-.site-loader.is-boosted .ldr-hint {
-  opacity: 0;
-  transform: translate(-50%, -4px);
-}
+.site-loader.is-hinting .ldr-hint { opacity: 1; transform: none; }
+.site-loader.is-boosted .ldr-hint { opacity: 0; }
 
-@keyframes ldrFadeIn {
-  to { opacity: 1; }
-}
-
-/* ============================================================
-   CORNERS — status label + counter
-   ============================================================ */
-.ldr-corner {
-  position: absolute;
-  bottom: 38px;
-  color: var(--ldr-ink-soft);
-  opacity: 0;
-  animation: ldrFadeIn 0.9s ease forwards 0.4s;
-}
-
-.ldr-corner.is-left {
-  left: 44px;
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-/* The three dots keep the word alive while the number climbs. */
-.ldr-dots span {
-  animation: ldrBlink 1.4s infinite;
-}
+/* ---- status + counter ---- */
+.ldr-dots span { animation: ldrBlink 1.4s infinite; }
 .ldr-dots span:nth-child(2) { animation-delay: 0.2s; }
 .ldr-dots span:nth-child(3) { animation-delay: 0.4s; }
-
 @keyframes ldrBlink {
   0%, 100% { opacity: 0.25; }
   40%      { opacity: 1; }
 }
 
-.ldr-corner.is-right {
-  right: 44px;
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  color: var(--ldr-ink);
-}
-
-/* Helvetica's digits are fixed-width, so the counter doesn't
-   jitter as it climbs — the zero padding keeps it three wide. */
+.ldr-count-wrap { display: inline-flex; align-items: baseline; gap: 3px; }
 .ldr-count {
-  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
-  font-weight: bold;
-  line-height: 1;
-  letter-spacing: 1px;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  color: #17171B;
   font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
+.ldr-pct { color: #C2185B; }
 
-.ldr-pct {
-  font-size: 13px;
-  font-weight: bold;
-  color: var(--ldr-pink);
-  letter-spacing: 1px;
-}
+@keyframes ldrFadeIn { to { opacity: 1; } }
 
 /* ============================================================
    CLICK RIPPLE
@@ -252,106 +283,47 @@ html.loader-skip .site-loader { display: none; }
   height: 14px;
   margin: -7px 0 0 -7px;
   border-radius: 50%;
-  border: 1.5px solid rgba(163, 46, 88, 0.55);
+  border: 1.5px solid rgba(78, 139, 196, 0.6);
   pointer-events: none;
-  animation: ldrRipple 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ldrRipple 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-
+.ldr-ripple + .ldr-ripple { border-color: rgba(194, 24, 91, 0.45); }
 @keyframes ldrRipple {
-  to {
-    transform: scale(14);
-    opacity: 0;
-  }
+  to { transform: scale(12); opacity: 0; }
 }
 
 /* ============================================================
-   THE CURTAIN
-   Five panels covering the screen. On exit they slide up one
-   after another, so the hero is uncovered in a sweep rather
-   than by a single fade.
+   EXIT: the words lift away and the screen fades into the hero,
+   which is the same pink by now. Opacity and transform only.
    ============================================================ */
-.ldr-curtains {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  z-index: -1;      /* behind the content, above the page */
-}
-
-/* The pink/blue wash isn't a layer of its own — each panel paints
-   its own slice of it. `background-size: 500%` makes every panel's
-   background box exactly one viewport wide, and --p slides that box
-   left by one panel per step, so the five slices line up seamlessly
-   into a single wash. The upshot: the atmosphere leaves WITH the
-   curtain instead of having to fade out from underneath it. */
-.ldr-panel {
-  flex: 1 1 20%;
-  background-color: #FFE0EC;
-  background-image:
-    radial-gradient(circle at 18% 20%, rgba(255, 153, 190, 0.55), transparent 55%),
-    radial-gradient(circle at 82% 80%, rgba(150, 203, 252, 0.50), transparent 55%);
-  background-size: 500% 100%;
-  background-position: calc(var(--p) * 25%) 0;
-  background-repeat: no-repeat;
-  transform: translateY(0);
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-/* ---- exit ---- */
 .site-loader.is-done {
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease 0.25s;
 }
-
 .site-loader.is-done .ldr-content {
   opacity: 0;
-  transform: translateY(-22px);
+  transform: translateY(-28px);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.5, 0, 0.75, 0);
 }
-
-.site-loader.is-done .ldr-glow {
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.site-loader.is-done .ldr-panel {
-  transform: translateY(-101%);
-  transition-delay: calc(var(--p) * 70ms + 180ms);
-}
+.site-loader.is-done .ldr-top,
+.site-loader.is-done .ldr-bottom { opacity: 0; transition: opacity 0.3s ease; animation: none; }
 
 /* ============================================================
-   RESPONSIVE
-   (Below 769px the desktop gate takes over, but the loader is
-   still built — keep it tidy underneath.)
+   RESPONSIVE + REDUCED MOTION
    ============================================================ */
 @media (max-width: 768px) {
-  .ldr-mark { letter-spacing: 3px; }
-  .ldr-corner { bottom: 26px; }
-  .ldr-corner.is-left { left: 24px; }
-  .ldr-corner.is-right { right: 24px; }
-  .ldr-sub { font-size: 11px; letter-spacing: 4px; }
+  .ldr-top, .ldr-bottom { left: 22px; right: 22px; }
 }
 
-/* ============================================================
-   REDUCED MOTION
-   Same sequence, no travel: everything fades. loader.js also
-   shortens the count to well under a second.
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .ldr-char > span {
-    transform: none;
-    animation: ldrFadeIn 0.3s ease forwards;
-    animation-delay: calc(var(--i) * 18ms);
-    opacity: 0;
-  }
-  .ldr-panel {
-    transition: opacity 0.45s ease;
-  }
-  .site-loader.is-done .ldr-panel {
-    transform: none;
-    opacity: 0;
-    transition-delay: 0s;
-  }
-  .site-loader.is-done .ldr-content {
-    transform: none;
-  }
-  .ldr-ripple,
+  .ldr-greet span,
+  .ldr-greet span.is-out { animation: none; }
+  .ldr-greet span.is-out { display: none; }
+  .ldr-wave path,
+  .ldr-fish,
+  .ldr-fish .fish-tail,
   .ldr-dots span { animation: none; }
+  .ldr-ripple, .ldr-bubble { display: none; }
+  .site-loader.is-done .ldr-content { transform: none; }
 }

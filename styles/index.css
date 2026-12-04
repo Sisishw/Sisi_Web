@@ -7,10 +7,6 @@
 
 html {
   scroll-behavior: smooth;
-  /* Two full-height sections. Scrolling out of the hero lands on
-     About rather than stopping halfway between them. The footer is a
-     snap target too, so it stays reachable below the last section. */
-  scroll-snap-type: y mandatory;
 }
 
 /* ===== Palette =====
@@ -20,10 +16,8 @@ html {
    blue shadow, which left a stretch mid-scroll where both were light
    and the text washed out. */
 :root {
-  --ink: #2B4A6F;          /* body + headings — 6:1 on every background */
-  --ink-soft: #435C79;     /* secondary copy — still 4.6:1 at its worst */
-  --pink: #A32E58;         /* accent that still passes on a pink field */
-  --pink-light: #FF99BE;   /* decoration only, never text */
+  --ink-soft: #4A4A52;     /* secondary copy */
+  --pink-light: #FF8FB8;   /* decoration only, never text */
   --blue-light: #96CBFC;   /* decoration only, never text */
 }
 
@@ -32,7 +26,7 @@ body {
   font-family: 'Times New Roman', Times, serif;
   overflow-x: hidden;
   color: var(--ink);
-  background: #FFE0EC;
+  background: #FFE4EE;
   transition: background-color 0.9s ease;
 }
 
@@ -82,12 +76,12 @@ body {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--pink);
+  background: var(--pink-deep);
   transition: width 0.3s ease;
 }
 
 .nav-list li a:hover {
-  color: var(--pink);
+  color: var(--pink-deep);
 }
 
 .nav-list li a:hover::after {
@@ -140,7 +134,7 @@ body {
 
 .hero-subtitle {
   font-size: 15px;
-  color: var(--pink);
+  color: var(--pink-deep);
   letter-spacing: 7px;
   text-transform: uppercase;
   font-weight: bold;
@@ -198,327 +192,13 @@ body {
   align-items: center;
 }
 
-/* ===== Photo deck =====
-   The portrait sits on top of a pile of six prints. Hovering the
-   pile deals them into a 3x2 grid beside it; leaving it stacks them
-   again.
-
-   Everything is one transform per card, driven by the custom
-   properties set inline in index.html, so the whole effect is a
-   single class swap with no layout work. --k pulls the grid in
-   towards the portrait on smaller screens; dividing the viewport
-   units by --site-zoom cancels the global zoom, so a card sent to
-   .83 really does land 83% of the way across the real screen. */
-.about-photos {
-  position: relative;
-  z-index: 3;
-  --k: 1;      /* how far out the grid sits */
-  --rk: 1;     /* how loose the resting pile is */
-  --h: 134px;  /* every card is this tall — the grid's alignment */
-  --zoom: 1.6; /* how much a card grows when you hover it */
-
-  /* A little slack around the portrait so the pile doesn't drop the
-     moment the cursor grazes an edge. Pulled back out with margin so
-     the grid column is unaffected. */
-  padding: 26px;
-  margin: -26px;
-}
-
-.photo-deck {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;   /* only the cards themselves take the cursor */
-}
-
-.photo-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  transform-origin: 50% 50%;
-  pointer-events: none;
-
-  /* Resting: tucked behind the portrait, corners poking out.
-     translate(-50%, -50%) does the centring, which means the card
-     can size itself to the photo instead of being told a width. */
-  transform:
-    translate(-50%, -50%)
-    translate(calc(var(--ox) * var(--rk)), calc(var(--oy) * var(--rk)))
-    rotate(var(--rs))
-    scale(0.82);
-
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc((7 - var(--i)) * 30ms);
-}
-
-/* The white print. Separate from the button so the close-up zoom can
-   run on its own, quicker timing without fighting the deal-out —
-   and because it, not the button, is the thing the cursor is over. */
-.photo-inner {
-  display: block;
-  padding: 7px;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 12px 30px rgba(43, 74, 111, 0.22);
-  pointer-events: none;
-  transform: rotate(0deg) scale(1);
-  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
-              box-shadow 0.42s ease;
-}
-
-.photo-card img {
-  height: var(--h);      /* uniform height, natural width — nothing cropped */
-  width: auto;
-  display: block;
-  border-radius: 5px;
-}
-
-/* Dealt out: a tidy grid beside the portrait.
-
-   The slots are a fraction of the *viewport*, not of the portrait,
-   so a card sent to --fx:.83 sits 83% across the window on any
-   monitor. --ax / --ay are the portrait's centre in screen pixels,
-   measured in index.html — subtracting them turns an absolute slot
-   into the delta this transform needs. Dividing by --site-zoom
-   cancels the global zoom, which would otherwise inflate both the
-   vw and the px by 20%. */
-.about-photos:hover .photo-card,
-.about-photos:focus-within .photo-card,
-.about-content.is-spread .photo-card {
-  transform:
-    translate(-50%, -50%)
-    translate(calc((var(--fx) * 100vw - var(--ax, 0) * 1px) * var(--k) / var(--site-zoom)),
-              calc((var(--fy) * 100vh - var(--ay, 0) * 1px) * var(--k) / var(--site-zoom)))
-    rotate(var(--r))
-    scale(1);
-  transition-delay: calc(var(--i) * 40ms);
-}
-
-/* Once they're out, each one is live: hovering lifts it, squares it
-   up against its own tilt and enlarges it enough to actually look
-   at. Clicking opens the full-size viewer. */
-.about-photos:hover .photo-inner,
-.about-photos:focus-within .photo-inner,
-.about-content.is-spread .photo-inner {
-  pointer-events: auto;
-  cursor: zoom-in;
-}
-
-.about-photos:hover .photo-card:hover .photo-inner,
-.about-photos:hover .photo-card:focus-visible .photo-inner,
-.about-content.is-spread .photo-card:hover .photo-inner,
-.about-content.is-spread .photo-card:focus-visible .photo-inner {
-  transform: rotate(calc(-1 * var(--r))) scale(var(--zoom));
-  box-shadow: 0 30px 70px rgba(43, 74, 111, 0.34);
-}
-
-/* Whichever card is being looked at comes to the front. */
-.photo-card:hover,
-.photo-card:focus-visible {
-  z-index: 4;
-}
-
-.photo-card:focus-visible {
-  outline: none;
-}
-
-.photo-card:focus-visible .photo-inner {
-  box-shadow: 0 0 0 3px var(--pink), 0 30px 70px rgba(43, 74, 111, 0.34);
-}
-
-/* ===== Portrait ===== */
-.about-portrait {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 18px 50px rgba(43, 74, 111, 0.18);
-  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1),
-              box-shadow 0.8s ease;
-}
-
-/* No aspect-ratio and no object-fit: the frame takes its shape from
-   the file, so the photo keeps the proportions it was shot at. */
-.about-portrait img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.about-photos:hover .about-portrait,
-.about-content.is-spread .about-portrait {
-  transform: scale(1.04);
-  box-shadow: 0 26px 60px rgba(43, 74, 111, 0.26);
-}
-
-/* Quiet offset frame — keeps a little of the pink/blue character
-   without the orbiting rings the old layout used. */
-.about-portrait::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  pointer-events: none;
-}
-
-/* ===== Hint ===== */
-.photo-hint {
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-weight: bold;
-  color: var(--pink);
-  opacity: 1;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.about-photos:hover .photo-hint,
-.about-content.is-spread .photo-hint {
-  opacity: 0;
-}
-
-/* The copy steps back while the photos are out, so the two aren't
-   competing for the same screen. */
-.about-text {
-  transition: opacity 0.6s ease;
-}
-
-.about-content:has(.about-photos:hover) .about-text,
-.about-content.is-spread .about-text {
-  opacity: 0.12;
-}
-
-/* ===== Photo viewer =====
-   Deliberately plain: a dark field, the photo as large as it will
-   go, and the controls out at the edges so nothing sits on top of
-   the picture. */
-.photo-lb {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 88px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.photo-lb[hidden] { display: none; }
-.photo-lb.is-open { opacity: 1; }
-
-.photo-lb-veil {
-  position: absolute;
-  inset: 0;
-  background: rgba(20, 34, 51, 0.88);
-  backdrop-filter: blur(6px);
-}
-
-.photo-lb-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  max-width: 100%;
-  transform: scale(0.96);
-  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.photo-lb.is-open .photo-lb-body { transform: scale(1); }
-
-.photo-lb-body img {
-  display: block;
-  max-width: 100%;
-  max-height: calc(78vh / var(--site-zoom));
-  width: auto;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.photo-lb-cap {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 14px;
-  letter-spacing: 0.5px;
-  text-align: center;
-}
-
-.photo-lb-count {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-/* --- viewer controls --- */
-.photo-lb-close,
-.photo-lb-nav {
-  position: absolute;
-  z-index: 1;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  cursor: pointer;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.photo-lb-close:hover,
-.photo-lb-nav:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.photo-lb-close:focus-visible,
-.photo-lb-nav:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-.photo-lb-close {
-  top: 26px;
-  right: 28px;
-  width: 44px;
-  height: 44px;
-  font-size: 26px;
-  line-height: 1;
-}
-
-.photo-lb-nav {
-  top: 50%;
-  margin-top: -26px;
-  width: 52px;
-  height: 52px;
-  font-size: 22px;
-}
-
-.photo-lb-nav.is-prev { left: 22px; }
-.photo-lb-nav.is-next { right: 22px; }
-.photo-lb-nav:hover { transform: scale(1.08); }
-
 /* ===== About Text ===== */
 .about-label {
   font-size: 11px;
   letter-spacing: 5px;
   text-transform: uppercase;
   font-weight: bold;
-  color: var(--pink);
+  color: var(--pink-deep);
   margin-bottom: 22px;
 }
 
@@ -566,7 +246,7 @@ body {
 
 .footer-name {
   font-weight: bold;
-  color: var(--pink);
+  color: var(--pink-deep);
 }
 
 .footer-year {
@@ -603,7 +283,6 @@ body {
   }
 
   .about-text p:not(.about-label) { font-size: 17px; }
-  .photo-lb { padding: 30px 74px; }
 }
 
 @media (max-width: 768px) {
@@ -664,9 +343,6 @@ body {
 
   .scroll-indicator { bottom: 30px; font-size: 26px; }
 
-  .photo-lb { padding: 20px 16px; }
-  .photo-lb-nav { display: none; }
-  .photo-lb-body img { max-height: calc(70vh / var(--site-zoom)); }
 }
 
 @media (max-width: 480px) {
@@ -686,12 +362,456 @@ body {
    The photos still deal out and still zoom — they're the content,
    not decoration — but they get there without the travel. */
 @media (prefers-reduced-motion: reduce) {
-  .photo-card,
-  .photo-inner,
-  .about-portrait,
-  .photo-lb,
-  .photo-lb-body {
+  .about-portrait {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
 }
+
+
+/* ============================================================
+   2026 REFRESH
+   The hero becomes a title page: the name set large in the serif,
+   left-aligned, sitting on the bottom of the screen with a rule
+   and a single line of roles beneath. About opens with the first
+   paragraph as a lede.
+   ============================================================ */
+.hero-section {
+  align-items: flex-start;
+  justify-content: flex-end;
+  text-align: left;
+  padding: 0 max(40px, calc((100% - 1200px) / 2 + 40px)) calc(15vh / var(--site-zoom));
+}
+
+body .hero-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 12vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  max-width: 9ch;
+  color: var(--ink);
+}
+body .hero-title em {
+  font-family: var(--font-serif) !important;
+  font-style: italic;
+  color: var(--pink-deep);
+}
+
+.hero-rule {
+  width: 100%;
+  height: 1px;
+  border-radius: 0;
+  margin: 36px 0 16px;
+  background: var(--ink);
+}
+
+.hero-subtitle {
+  font-family: var(--font-mono) !important;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.scroll-indicator {
+  left: auto;
+  right: max(40px, calc((100% - 1200px) / 2 + 40px));
+  bottom: calc(15vh / var(--site-zoom) + 6px);
+  transform: none;
+  font-size: 18px;
+  color: var(--ink);
+  animation: nudge 2.2s ease-in-out infinite;
+}
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+.about-label {
+  font-family: var(--font-mono) !important;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  color: var(--pink-deep);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.about-text p:not(.about-label) {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+body .about-text .about-label + p {
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+
+/* ============================================================
+   HOME LAYOUT, TIDIED
+   The hero reads top to bottom: a small kicker, the title, a rule,
+   then the roles on the left and two clear next steps on the right.
+   About is a plain two-column spread (portrait, words), and the
+   personal photos sit in one ordered strip underneath instead of a
+   pile behind the portrait.
+   ============================================================ */
+.hero-section,
+.about-section { scroll-snap-align: none; }
+
+.hero-kicker {
+  font-family: var(--font-mono) !important;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1.1s ease forwards 0.15s;
+}
+
+.hero-foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-foot .hero-subtitle { margin: 0; }
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeUp 1.1s ease forwards 0.85s;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.hero-btn:hover { transform: translateY(-2px); background: var(--pink-deep); border-color: var(--pink-deep); }
+.hero-btn--ghost { background: transparent; color: var(--ink); }
+.hero-btn--ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* The arrow would sit on top of the buttons now; they say it. */
+.scroll-indicator { display: none; }
+
+/* ---- About ---- */
+.about-section {
+  flex-direction: column;
+  align-items: center;
+  gap: 88px;
+  padding: 140px 40px 120px;
+}
+
+.about-content {
+  max-width: 1120px;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-portrait {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  transform: rotate(-1.5deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.about-portrait:hover { transform: rotate(0deg) scale(1.01); }
+.about-portrait img { width: 100%; height: auto; display: block; }
+.about-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(23, 23, 27, 0.08);
+  pointer-events: none;
+}
+.about-portrait::after { border-radius: 10px; border-color: rgba(23, 23, 27, 0.08); }
+
+.about-text { padding-top: 8px; }
+.about-text .about-label { margin-bottom: 28px; }
+
+/* ---- Off the clock: prints on a table ----
+   Each print keeps its photo's own ratio. Position, width and
+   rotation come from assets/js/photo-table.js; --tx/--ty/--s move
+   the opened print to the middle of the table. */
+.about-strip {
+  width: 100%;
+  max-width: 1120px;
+}
+.about-strip-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 18px;
+}
+body .about-strip-label p {
+  font-family: var(--font-mono) !important;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+}
+.table-tools { display: flex; align-items: center; gap: 8px; }
+body .table-hint {
+  font-family: var(--font-mono) !important;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  margin-right: 8px;
+  transition: opacity 0.5s ease;
+}
+.table-hint.is-done { opacity: 0.45; }
+.table-btn {
+  padding: 7px 14px;
+  border: 1px solid rgba(23, 23, 27, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.table-btn:hover { background: #fff; border-color: rgba(23, 23, 27, 0.3); }
+.table-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.photo-table {
+  position: relative;
+  height: clamp(460px, 44vw, 580px);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(23, 23, 27, 0.12) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(23, 23, 27, 0.08);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.print {
+  --r: 0deg; --tx: 0px; --ty: 0px; --s: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 0;
+  border: 0;
+  border-radius: 3px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: grab;
+  transform-origin: 0 0;
+  transform: translate(var(--tx), var(--ty)) scale(var(--s)) rotate(var(--r));
+  box-shadow: 0 1px 2px rgba(23, 23, 27, 0.08), 0 14px 28px -16px rgba(23, 23, 27, 0.35);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1),
+    left 0.7s cubic-bezier(0.2, 0.75, 0.2, 1),
+    top 0.7s cubic-bezier(0.2, 0.75, 0.2, 1),
+    width 0.7s cubic-bezier(0.2, 0.75, 0.2, 1),
+    box-shadow 0.3s ease,
+    opacity 0.4s ease,
+    filter 0.4s ease;
+  will-change: transform;
+}
+.photo-table.is-ready .print { opacity: 1; }
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar);
+  background: var(--paper-2);
+  pointer-events: none;
+}
+.print-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 0 7px;
+}
+body .print-cap span {
+  font-family: var(--font-serif) !important;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.15;
+  color: var(--ink-2);
+}
+.photo-table.is-tidy .print-cap { min-height: 30px; }
+body .photo-table.is-tidy .print-cap span {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body .print-cap .print-no {
+  font-family: var(--font-mono) !important;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+/* a strip of tape, pink or blue */
+.print-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  margin-left: -32px;
+  background: rgba(255, 143, 184, 0.55);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.print:nth-of-type(even) .print-tape { background: rgba(78, 139, 196, 0.4); transform: rotate(4deg); }
+
+.print:hover { box-shadow: 0 2px 4px rgba(23, 23, 27, 0.08), 0 24px 40px -18px rgba(23, 23, 27, 0.45); }
+.print:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 3px; }
+.print.is-dragging {
+  cursor: grabbing;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 8px rgba(23, 23, 27, 0.1), 0 34px 50px -20px rgba(23, 23, 27, 0.5);
+}
+
+/* one print open: it moves to the middle, the rest step back */
+.photo-table.has-focus .print { cursor: pointer; outline: none; }
+.photo-table.has-focus .print:not(.is-focus) { opacity: 0.32; filter: saturate(0.6); }
+.photo-table.has-focus .print:not(.is-focus):hover { opacity: 0.6; }
+.print.is-focus { transform: translate(var(--tx), var(--ty)) scale(var(--s)) rotate(0deg); cursor: zoom-out; box-shadow: 0 2px 6px rgba(23, 23, 27, 0.1), 0 40px 70px -30px rgba(23, 23, 27, 0.5); }
+.print.is-focus .print-tape { opacity: 0; transition: opacity 0.3s ease; }
+
+.table-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 12px 30px -12px rgba(23, 23, 27, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.table-bar.is-on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.bar-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.bar-btn:hover { background: rgba(255, 255, 255, 0.14); }
+body .bar-cap {
+  max-width: 260px;
+  padding: 0 10px 0 6px;
+  font-family: var(--font-serif) !important;
+  font-style: italic;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body .bar-count {
+  min-width: 46px;
+  text-align: center;
+  font-family: var(--font-mono) !important;
+  font-size: 12px;
+}
+.bar-sep { width: 1px; height: 18px; margin: 0 4px; background: rgba(255, 255, 255, 0.25); }
+.bar-close { background: var(--pink-deep); }
+.bar-close:hover { background: #a3134b; }
+
+@media (prefers-reduced-motion: reduce) {
+  .print, .table-bar { transition: opacity 0.2s ease; }
+}
+
+@media (max-width: 1024px) {
+  .about-content { grid-template-columns: 1fr; gap: 48px; max-width: 640px; }
+  .about-portrait { max-width: 320px; }
+}
+@media (max-width: 600px) {
+  .hero-foot { flex-direction: column; align-items: flex-start; }
+}
+
+/* ============================================================
+   ABOUT: ONE SPREAD
+   The introduction and the photos share one section: words on the
+   left, the table of prints on the right with the portrait as its
+   centrepiece. Both columns start on the same line, so they read
+   as one piece rather than a block of text and a gallery below.
+   ============================================================ */
+.about-section {
+  padding: 120px 40px 90px;
+  gap: 0;
+}
+.about-content {
+  max-width: 1240px;
+  grid-template-columns: minmax(300px, 4fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: stretch;
+}
+.about-text {
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+.about-text .about-label { margin-bottom: 28px; }
+.about-text p + p:not(.about-label) { margin-top: 18px; }
+body .about-content .about-text .about-label + p { font-size: clamp(1.5rem, 2vw, 1.9rem); }
+.about-content .about-text p:not(.about-label) { font-size: 16px; }
+
+.about-strip { max-width: none; min-width: 0; }
+.about-strip-label { margin-bottom: 14px; }
+.photo-table { height: clamp(540px, calc(100vh / var(--site-zoom) - 230px), 680px); }
+
+/* the portrait print: a touch heavier, pink tape */
+.print--me {
+  box-shadow: 0 2px 4px rgba(23, 23, 27, 0.1), 0 26px 44px -20px rgba(23, 23, 27, 0.45);
+}
+.print--me .print-tape { width: 78px; margin-left: -39px; background: rgba(194, 24, 91, 0.35); }
+body .print--me .print-cap span:first-child { color: var(--ink); }
+body .print--me .print-no { color: var(--pink-deep); }
+
+/* the hint sits under the table */
+body .about-strip .table-hint { display: block; margin: 12px 0 0; text-align: right; }
+
+@media (max-width: 1024px) {
+  .about-content { grid-template-columns: 1fr; max-width: 760px; gap: 40px; text-align: left; justify-items: stretch; }
+  .photo-table { height: 600px; }
+}
+.bar-btn { white-space: nowrap; flex: none; }
+body .about-strip .bar-cap { max-width: 190px; }

@@ -7,17 +7,15 @@
     <title>Projects - Sisi Wang</title>
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
     <link rel="stylesheet" href="../styles/projects.css">
-    <link rel="stylesheet" href="../assets/css/site-controls.css">
+    <link rel="stylesheet" href="../assets/css/site-controls.css?v=4">
 </head>
 
 <body>
-    <div class="cursor-dot" id="cursorDot"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- Nav -->
     <header>
         <nav class="navbar">
-            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <div class="menu-toggle" id="mobile-menu">&#9776;</div>
             <ul class="nav-list">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="experience.html">Experience</a></li>
@@ -29,450 +27,279 @@
         </nav>
     </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <h1 class="hero-title">Projects</h1>
-        <div class="typewriter-line">
-            <span id="typewriter"></span>
+    <!-- ===== Index ===== -->
+    <section class="p-hero">
+        <p class="p-eyebrow">Selected work</p>
+        <h1 class="p-title">Projects<sup>16</sup></h1>
+        <div class="p-hero-row">
+            <p class="p-phrase"><span id="typewriter"></span></p>
+            <ol class="p-index" aria-label="Project index">
+                <li><a href="#grp-web"><span>A</span>Web Design<em>04</em></a></li>
+                <li><a href="#grp-coop"><span>B</span>Spring 2026 Co-op<em>04</em></a></li>
+                <li><a href="#grp-intern"><span>C</span>Other Internship Projects<em>02</em></a></li>
+                <li><a href="#sec2"><span>D</span>Course Work<em>06</em></a></li>
+            </ol>
         </div>
-        <div class="scroll-indicator" id="scrollIndicator">
-            <span>&darr;</span>
-        </div>
+        <div class="scroll-indicator" id="scrollIndicator"><span>&darr;</span></div>
     </section>
-
-    <div class="hr"></div>
 
     <!-- ===== 01 Personal & Collaborative ===== -->
     <section class="proj-section" id="sec1">
-        <div class="sec-meta reveal-meta">
-            <div class="sec-num">01 — Personal & Collaborative</div>
-            <h2>Beyond the <span class="light">Classroom</span></h2>
-            <p class="sec-desc">Self-initiated explorations and team-built products — driven by curiosity and shared passion.</p>
-            <div class="sec-accent"></div>
+        <div class="sec-head reveal">
+            <span class="sec-num">01 / Personal &amp; Collaborative</span>
+            <h2>Beyond the <em>Classroom</em></h2>
+            <p class="sec-desc">Self-initiated explorations and team-built products, driven by curiosity and shared passion.</p>
         </div>
 
-        <div class="proj-cards">
-
-            <!-- Web Design subsection -->
-            <div class="proj-subsection reveal-card">
-                <div class="subsection-header">
-                    <span class="subsection-rule"></span>
-                    <span class="subsection-label">Web Design</span>
-                    <span class="subsection-rule"></span>
+            <div class="work-group" id="grp-web">
+                <div class="group-head reveal">
+                    <span class="group-code">A</span>
+                    <h3 class="group-title">Web Design</h3>
+                    <span class="group-count">04 projects</span>
                 </div>
-                <div class="proj-cards-sub">
 
-                    <!-- MUDLE (experience.html#oasis links back here) -->
-                    <div class="proj-card reveal-card" id="mudle">
-                        <div class="card-visual mudle-bg">
-                            <div class="mudle-art">
-                                <div class="mudle-bars" id="mudleBars">
-                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                                </div>
-                                <div class="mudle-wordmark">MUDLE</div>
-                            </div>
+                <article class="work reveal">
+                    <div class="work-no">01</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 01</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>In Progress</span><span>No. 01</span></span>
+                            <span class="ft-big">Z<em>&amp;</em>Y</span>
+                            <span class="ft-sub">Restaurant website</span>
+                            <ol class="ft-list"><li>Figma</li><li>Web Design</li><li>Branding</li></ol>
+                            <span class="ft-stamp">In progress</span>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-outline">Team of 5</div>
-                            <h3>MUDLE: Music Wordle Game</h3>
-                            <p>An 8-week collaborative web game — players guess songs from short audio previews. I designed the UI and built the hangman-style visual guess tracker, powered by the Spotify API.</p>
-                            <div class="card-links">
-                                <a href="https://oasis-2025-mudle.github.io/app/" target="_blank" class="card-link-btn">
-                                    Play Now <span class="btn-arrow">&#8599;</span>
-                                </a>
-                                <a href="experience.html#oasis" class="card-link-btn card-link-btn--secondary">
-                                    See full experience <span class="btn-arrow">&rarr;</span>
-                                </a>
-                            </div>
-                            <div class="tech-tags">
-                                <span>React</span>
-                                <span>Spotify API</span>
-                                <span>UI/UX</span>
-                                <span>Database</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">In Progress</p>
+                        <h3>Z&amp;Y Restaurant Website</h3>
+                        <p class="work-desc">A website for Z&amp;Y Restaurant, covering the menu, story and reservations. Still being designed and built. The write-up goes up as the work takes shape.</p>
+                        <div class="work-links">
+                            <a href="zy-restaurant.html" class="work-link">Under Construction <span class="btn-arrow">&#9888;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Figma</li><li>Web Design</li><li>Branding</li></ul>
                     </div>
-
-                    <!-- LLG VPN Website Redesign -->
-                    <div class="proj-card reveal-card">
-                        <div class="card-visual wireframe-bg">
-                            <div class="wireframe-art">
-                                <div class="wf-browser">
-                                    <div class="wf-bar">
-                                        <span class="wf-dot"></span>
-                                        <span class="wf-dot"></span>
-                                        <span class="wf-dot"></span>
-                                    </div>
-                                    <div class="wf-nav"></div>
-                                    <div class="wf-hero"></div>
-                                    <div class="wf-cols">
-                                        <div class="wf-col"></div>
-                                        <div class="wf-col"></div>
-                                        <div class="wf-col"></div>
-                                    </div>
-                                </div>
-                            </div>
+                </article>
+                <article class="work reveal" id="nurhic">
+                    <div class="work-no">02</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 02</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Team Project</span><span>No. 02</span></span>
+                            <span class="ft-big">NURHIC</span>
+                            <span class="ft-sub">Rural health archive</span>
+                            <ol class="ft-list"><li>Information Architecture</li><li>Storytelling</li><li>Web Design</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-outline">Team of 2</div>
-                            <h3>LLG VPN Website Redesign</h3>
-                            <p>Collaborated in a team of two to redesign the website structure and layout for LLG VPN, focusing on improving information architecture, navigation flow, and overall UX. Developed wireframes and high-fidelity prototypes in Figma to reorganize content hierarchy and clarify user journeys.</p>
-                            <a href="llg-redesign.html" class="card-link-btn">
-                                View Case Study <span class="btn-arrow">&#8599;</span>
-                            </a>
-                            <div class="tech-tags">
-                                <span>Figma</span>
-                                <span>UX Design</span>
-                                <span>Wireframing</span>
-                                <span>Information Architecture</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Team Project</p>
+                        <h3>NURHIC Website</h3>
+                        <p class="work-desc">An online archive for the Northeastern Rural Health Interdisciplinary Collaborative, built with the Northeastern University Library's CERES Exhibit Toolkit. I worked on the website and its storytelling, shaping the hierarchy so the collaborative's work reads clearly.</p>
+                        <div class="work-links">
+                            <a href="nurhic.html" class="work-link">View Case Study <span class="btn-arrow">&rarr;</span></a><a href="https://ruralhealtharchive.library.northeastern.edu/" target="_blank" rel="noopener" class="work-link work-link--secondary">Visit Website <span class="btn-arrow">&#8599;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Information Architecture</li><li>Storytelling</li><li>Web Design</li><li>CERES Toolkit</li></ul>
                     </div>
-
-                    <!-- NURHIC Website (nurhic.html links back here) -->
-                    <div class="proj-card reveal-card" id="nurhic">
-                        <div class="card-visual nurhic-bg">
-                            <div class="nurhic-art" aria-hidden="true">
-                                <div class="nh-mini">
-                                    <div class="nh-mini-bar"></div>
-                                    <div class="nh-mini-title"><span></span><span></span></div>
-                                    <div class="nh-mini-map">
-                                        <i style="--x:38%; --y:42%"></i><i style="--x:58%; --y:30%"></i><i style="--x:66%; --y:58%"></i><i style="--x:30%; --y:70%"></i>
-                                    </div>
-                                    <div class="nh-mini-btn"></div>
-                                </div>
-                            </div>
+                </article>
+                <article class="work reveal">
+                    <div class="work-no">03</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 03</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Team of 2</span><span>No. 03</span></span>
+                            <span class="ft-big">LLG <em>VPN</em></span>
+                            <span class="ft-sub">Website redesign</span>
+                            <ol class="ft-list"><li>Figma</li><li>UX Design</li><li>Wireframing</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-outline">Team Project</div>
-                            <h3>NURHIC Website</h3>
-                            <p>An online archive for the Northeastern Rural Health Interdisciplinary Collaborative, built with the Northeastern University Library's CERES Exhibit Toolkit. I worked on the website and its storytelling &mdash; shaping the hierarchy so the collaborative's work reads clearly.</p>
-                            <div class="card-links">
-                                <a href="nurhic.html" class="card-link-btn">
-                                    View Case Study <span class="btn-arrow">&#8599;</span>
-                                </a>
-                                <a href="https://ruralhealtharchive.library.northeastern.edu/" target="_blank" rel="noopener" class="card-link-btn card-link-btn--secondary">
-                                    Visit Website <span class="btn-arrow">&#8599;</span>
-                                </a>
-                            </div>
-                            <div class="tech-tags">
-                                <span>Information Architecture</span>
-                                <span>Storytelling</span>
-                                <span>Web Design</span>
-                                <span>CERES Toolkit</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Team of 2</p>
+                        <h3>LLG VPN Website Redesign</h3>
+                        <p class="work-desc">Collaborated in a team of two to redesign the website structure and layout for LLG VPN, focusing on improving information architecture, navigation flow, and overall UX. Developed wireframes and high-fidelity prototypes in Figma to reorganize content hierarchy and clarify user journeys.</p>
+                        <div class="work-links">
+                            <a href="llg-redesign.html" class="work-link">View Case Study <span class="btn-arrow">&rarr;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Figma</li><li>UX Design</li><li>Wireframing</li><li>Information Architecture</li></ul>
                     </div>
-
-                    <!-- Z&Y Restaurant -->
-                    <div class="proj-card reveal-card">
-                        <div class="card-visual zy-bg">
-                            <div class="zy-art">
-                                <div class="zy-sign">
-                                    <span class="zy-mark">Z&amp;Y</span>
-                                    <span class="zy-rule"></span>
-                                    <span class="zy-sub">Restaurant</span>
-                                </div>
-                                <div class="zy-steam">
-                                    <span></span><span></span><span></span>
-                                </div>
-                            </div>
+                </article>
+                <article class="work reveal" id="mudle">
+                    <div class="work-no">04</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 04</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Team of 5</span><span>No. 04</span></span>
+                            <span class="ft-big">MUDLE</span>
+                            <span class="ft-sub">Music Wordle Game</span>
+                            <ol class="ft-list"><li>React</li><li>Spotify API</li><li>UI/UX</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-outline">In Progress</div>
-                            <h3>Z&amp;Y Restaurant Website</h3>
-                            <p>A website for Z&amp;Y Restaurant, covering the menu, story and reservations. Still being designed and built — the write-up goes up as the work takes shape.</p>
-                            <a href="zy-restaurant.html" class="card-link-btn">
-                                Under Construction <span class="btn-arrow">&#9888;</span>
-                            </a>
-                            <div class="tech-tags">
-                                <span>Figma</span>
-                                <span>Web Design</span>
-                                <span>Branding</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Team of 5</p>
+                        <h3>MUDLE: Music Wordle Game</h3>
+                        <p class="work-desc">An 8-week collaborative web game: players guess songs from short audio previews. I designed the UI and built the hangman-style visual guess tracker, powered by the Spotify API.</p>
+                        <div class="work-links">
+                            <a href="https://oasis-2025-mudle.github.io/app/" target="_blank" rel="noopener" class="work-link">Play Now <span class="btn-arrow">&#8599;</span></a><a href="experience.html#oasis" class="work-link work-link--secondary">See full experience <span class="btn-arrow">&rarr;</span></a>
                         </div>
+                        <ul class="work-tags"><li>React</li><li>Spotify API</li><li>UI/UX</li><li>Database</li></ul>
                     </div>
-
-                </div>
+                </article>
             </div>
-
-            <!-- Co-op Articles subsection -->
-            <div class="proj-subsection reveal-card">
-                <div class="subsection-header">
-                    <span class="subsection-rule"></span>
-                    <span class="subsection-label">Spring 2026 Co-op</span>
-                    <span class="subsection-rule"></span>
+            <div class="work-group" id="grp-coop">
+                <div class="group-head reveal">
+                    <span class="group-code">B</span>
+                    <h3 class="group-title">Spring 2026 Co-op</h3>
+                    <span class="group-count">04 projects</span>
                 </div>
-                <div class="proj-cards-sub">
 
-                    <!-- Disability x Fashion -->
-                    <div class="proj-card reveal-card">
-                        <div class="card-visual article-bg">
-                            <div class="article-art">
-                                <div class="ae-pub-row">
-                                    <span class="ae-rule-short"></span>
-                                    <span class="ae-pub-label">Medium</span>
-                                    <span class="ae-rule-short"></span>
-                                </div>
-                                <div class="ae-divider"></div>
-                                <div class="ae-headline">
-                                    <em>Disability</em>
-                                    <span class="ae-x">×</span>
-                                    <em>Fashion</em>
-                                </div>
-                                <div class="ae-divider"></div>
-                                <div class="ae-sub">Adaptive Clothing for Every Body</div>
-                            </div>
+                <article class="work reveal">
+                    <div class="work-no">05</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 05</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Spring 2026 Co-op</span><span>No. 05</span></span>
+                            <span class="ft-big">Disability <em>&times;</em> Fashion</span>
+                            <span class="ft-sub">Adaptive clothing for every body</span>
+                            <ol class="ft-list"><li>Medium Article</li><li>Accessibility</li><li>Disability &amp; Design</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-pink">Spring 2026 Co-op</div>
-                            <h3>Disability x Fashion: Adaptive Clothing for Every Body</h3>
-                            <p>Explored adaptive fashion through an inclusive design lens as part of my co-op at the Northeastern University Center for Design, writing a Medium article to synthesize an interdisciplinary conversation series on design research, co-design, and accessibility in fashion systems.</p>
-                            <a href="https://medium.com/center-for-design/disability-x-fashion-adaptive-clothing-for-every-body-d2d6c1c35dc2" target="_blank" class="card-link-btn">
-                                View Article <span class="btn-arrow">&#8599;</span>
-                            </a>
-                            <div class="tech-tags">
-                                <span>Medium Article</span>
-                                <span>Accessibility</span>
-                                <span>Disability & Design</span>
-                                <span>Inclusive Fashion</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Spring 2026 Co-op</p>
+                        <h3>Disability x Fashion: Adaptive Clothing for Every Body</h3>
+                        <p class="work-desc">Explored adaptive fashion through an inclusive design lens as part of my co-op at the Northeastern University Center for Design, writing a Medium article to synthesize an interdisciplinary conversation series on design research, co-design, and accessibility in fashion systems.</p>
+                        <div class="work-links">
+                            <a href="https://medium.com/center-for-design/disability-x-fashion-adaptive-clothing-for-every-body-d2d6c1c35dc2" target="_blank" rel="noopener" class="work-link">View Article <span class="btn-arrow">&#8599;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Medium Article</li><li>Accessibility</li><li>Disability &amp; Design</li><li>Inclusive Fashion</li></ul>
                     </div>
-
-                    <!-- Algorithmic Literacy -->
-                    <div class="proj-card reveal-card">
-                        <div class="card-visual algo-bg">
-                            <div class="article-art">
-                                <div class="ae-pub-row">
-                                    <span class="ae-rule-short"></span>
-                                    <span class="ae-pub-label">Medium</span>
-                                    <span class="ae-rule-short"></span>
-                                </div>
-                                <div class="ae-divider"></div>
-                                <div class="ae-headline">
-                                    <em>Algorithm</em>
-                                    <span class="ae-x">×</span>
-                                    <em>Aging</em>
-                                </div>
-                                <div class="ae-divider"></div>
-                                <div class="ae-sub">Designing for Older Adults</div>
-                            </div>
+                </article>
+                <article class="work reveal">
+                    <div class="work-no">06</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 06</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Spring 2026 Co-op</span><span>No. 06</span></span>
+                            <span class="ft-big">Algorithmic <em>Literacy</em></span>
+                            <span class="ft-sub">Design for older adults</span>
+                            <ol class="ft-list"><li>Medium Article</li><li>Algorithmic Literacy</li><li>Older Adults</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-pink">Spring 2026 Co-op</div>
-                            <h3>Algorithmic Literacy & Design for Older Adults</h3>
-                            <p>Written as part of my co-op at the Center for Design, this article synthesizes insights from a conversation on algorithmic literacy and its implications for older adults — exploring how designers can create more accessible, transparent, and empowering digital experiences for this often-overlooked group.</p>
-                            <a href="https://medium.com/center-for-design/algorithmic-literacy-and-design-for-older-adults-5ec83fc38de0" target="_blank" class="card-link-btn">
-                                View Article <span class="btn-arrow">&#8599;</span>
-                            </a>
-                            <div class="tech-tags">
-                                <span>Medium Article</span>
-                                <span>Algorithmic Literacy</span>
-                                <span>Older Adults</span>
-                                <span>Inclusive Design</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Spring 2026 Co-op</p>
+                        <h3>Algorithmic Literacy &amp; Design for Older Adults</h3>
+                        <p class="work-desc">Written as part of my co-op at the Center for Design, this article synthesizes insights from a conversation on algorithmic literacy and its implications for older adults, exploring how designers can create more accessible, transparent, and empowering digital experiences for this often-overlooked group.</p>
+                        <div class="work-links">
+                            <a href="https://medium.com/center-for-design/algorithmic-literacy-and-design-for-older-adults-5ec83fc38de0" target="_blank" rel="noopener" class="work-link">View Article <span class="btn-arrow">&#8599;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Medium Article</li><li>Algorithmic Literacy</li><li>Older Adults</li><li>Inclusive Design</li></ul>
                     </div>
-
-                    <!-- Competitor Analysis -->
-                    <div class="proj-card reveal-card">
-                        <div class="card-visual miro-bg">
-                            <div class="miro-art">
-                                <div class="miro-board">
-                                    <div class="miro-sticky ms-teal"></div>
-                                    <div class="miro-sticky ms-pink"></div>
-                                    <div class="miro-sticky ms-blue"></div>
-                                    <div class="miro-sticky ms-pink"></div>
-                                    <div class="miro-sticky ms-teal ms-highlight"></div>
-                                    <div class="miro-sticky ms-blue"></div>
-                                </div>
-                                <div class="miro-label">Competitor Analysis</div>
-                            </div>
+                </article>
+                <article class="work reveal">
+                    <div class="work-no">07</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 07</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Spring 2026 Co-op</span><span>No. 07</span></span>
+                            <span class="ft-big">Competitor <em>Analysis</em></span>
+                            <span class="ft-sub">Center for Design</span>
+                            <ol class="ft-list"><li>Miro</li><li>Google Slides</li><li>Competitor Analysis</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-pink">Spring 2026 Co-op</div>
-                            <h3>Competitor Analysis: Center for Design</h3>
-                            <p>Conducted a competitor analysis for the Center for Design, evaluating peer institutions across three key dimensions: academic programs, design research areas, and event types/topics. Mapped findings in Miro and synthesized them into a final presentation with actionable recommendations to strengthen the Center's programming and strategic positioning.</p>
-                            <div class="card-links">
-                                <a href="https://miro.com/app/board/uXjVHZkTkl8=/?share_link_id=851080971236" target="_blank" class="card-link-btn">
-                                    View Board <span class="btn-arrow">&#8599;</span>
-                                </a>
-                                <a href="https://docs.google.com/presentation/d/15ioENBgIPBl9JgUFK2pCqyJ7QDRWcAZWqURMX55sa4k/edit?usp=sharing" target="_blank" class="card-link-btn card-link-btn--secondary">
-                                    Final Presentation <span class="btn-arrow">&#8599;</span>
-                                </a>
-                            </div>
-                            <div class="tech-tags">
-                                <span>Miro</span>
-                                <span>Google Slides</span>
-                                <span>Competitor Analysis</span>
-                                <span>Design Research</span>
-                                <span>Strategy</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Spring 2026 Co-op</p>
+                        <h3>Competitor Analysis: Center for Design</h3>
+                        <p class="work-desc">Conducted a competitor analysis for the Center for Design, evaluating peer institutions across three key dimensions: academic programs, design research areas, and event types/topics. Mapped findings in Miro and synthesized them into a final presentation with actionable recommendations to strengthen the Center's programming and strategic positioning.</p>
+                        <div class="work-links">
+                            <a href="https://miro.com/app/board/uXjVHZkTkl8=/?share_link_id=851080971236" target="_blank" rel="noopener" class="work-link">View Board <span class="btn-arrow">&#8599;</span></a><a href="https://docs.google.com/presentation/d/15ioENBgIPBl9JgUFK2pCqyJ7QDRWcAZWqURMX55sa4k/edit?usp=sharing" target="_blank" rel="noopener" class="work-link work-link--secondary">Final Presentation <span class="btn-arrow">&#8599;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Miro</li><li>Google Slides</li><li>Competitor Analysis</li><li>Design Research</li><li>Strategy</li></ul>
                     </div>
-
-                    <!-- Design Resource Repository -->
-                    <div class="proj-card reveal-card">
-                        <div class="card-visual notion-bg">
-                            <div class="notion-art">
-                                <div class="na-rows">
-                                    <div class="na-row">
-                                        <div class="na-tag nt-amber"></div>
-                                        <div class="na-line"></div>
-                                        <div class="na-tag nt-blue na-tag-sm"></div>
-                                    </div>
-                                    <div class="na-row na-row-active">
-                                        <div class="na-tag nt-pink"></div>
-                                        <div class="na-line na-medium"></div>
-                                        <div class="na-tag nt-green na-tag-sm"></div>
-                                    </div>
-                                    <div class="na-row">
-                                        <div class="na-tag nt-blue"></div>
-                                        <div class="na-line na-short"></div>
-                                        <div class="na-tag nt-amber na-tag-sm"></div>
-                                    </div>
-                                    <div class="na-row">
-                                        <div class="na-tag nt-green"></div>
-                                        <div class="na-line"></div>
-                                        <div class="na-tag nt-pink na-tag-sm"></div>
-                                    </div>
-                                </div>
-                                <div class="na-footer">
-                                    <span></span><span></span><span></span>
-                                </div>
-                            </div>
+                </article>
+                <article class="work reveal">
+                    <div class="work-no">08</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 08</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Spring 2026 Co-op</span><span>No. 08</span></span>
+                            <span class="ft-big">Design <em>Resources</em></span>
+                            <span class="ft-sub">Resource repository</span>
+                            <ol class="ft-list"><li>Notion</li><li>Information Architecture</li><li>Knowledge Design</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-pink">Spring 2026 Co-op</div>
-                            <h3>Design Resource Repository</h3>
-                            <p>Redesigned and developed a digital resource repository at the Center for Design, focusing on accessibility, usability, and knowledge discovery. Structured and categorized content — tools, publications, and case studies — into clear subjects to support intuitive navigation across an open, meta-design platform.</p>
-                            <a href="https://centerfordesign-nucamd.notion.site/23a6222697878063931ce5f7f5749455?v=23a622269787804991fe000c82b6aef2" target="_blank" class="card-link-btn">
-                                View Repository <span class="btn-arrow">&#8599;</span>
-                            </a>
-                            <div class="tech-tags">
-                                <span>Notion</span>
-                                <span>Information Architecture</span>
-                                <span>Knowledge Design</span>
-                                <span>UX Research</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Spring 2026 Co-op</p>
+                        <h3>Design Resource Repository</h3>
+                        <p class="work-desc">Redesigned and developed a digital resource repository at the Center for Design, focusing on accessibility, usability, and knowledge discovery. Structured and categorized content (tools, publications, and case studies) into clear subjects to support intuitive navigation across an open, meta-design platform.</p>
+                        <div class="work-links">
+                            <a href="https://centerfordesign-nucamd.notion.site/23a6222697878063931ce5f7f5749455?v=23a622269787804991fe000c82b6aef2" target="_blank" rel="noopener" class="work-link">View Repository <span class="btn-arrow">&#8599;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Notion</li><li>Information Architecture</li><li>Knowledge Design</li><li>UX Research</li></ul>
                     </div>
-
-                </div>
+                </article>
             </div>
-
-            <!-- Other Internship Projects subsection
-                 Newest first. Each card links to its own project page,
-                 which is an "under construction" placeholder for now. -->
-            <div class="proj-subsection reveal-card">
-                <div class="subsection-header">
-                    <span class="subsection-rule"></span>
-                    <span class="subsection-label">Other Internship Projects</span>
-                    <span class="subsection-rule"></span>
+            <div class="work-group" id="grp-intern">
+                <div class="group-head reveal">
+                    <span class="group-code">C</span>
+                    <h3 class="group-title">Other Internship Projects</h3>
+                    <span class="group-count">02 projects</span>
                 </div>
-                <div class="proj-cards-sub">
 
-                    <!-- StepFun (stepfun.html links back here) -->
-                    <div class="proj-card reveal-card" id="stepfun">
-                        <div class="card-visual stepfun-bg">
-                            <div class="stepfun-art" aria-hidden="true">
-                                <div class="sf-window">
-                                    <div class="sf-bubble sf-user"><span></span><span></span></div>
-                                    <div class="sf-bubble sf-ai">
-                                        <span class="sf-spark">&#10022;</span>
-                                        <span class="sf-typing"><i></i><i></i><i></i></span>
-                                    </div>
-                                    <div class="sf-input"><span></span><b></b></div>
-                                </div>
-                            </div>
+                <article class="work reveal" id="stepfun">
+                    <div class="work-no">09</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 09</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Summer 2026 Internship</span><span>No. 09</span></span>
+                            <span class="ft-big">Step<em>Fun</em></span>
+                            <span class="ft-sub">AI user experience design</span>
+                            <ol class="ft-list"><li>UX Design</li><li>AI Products</li><li>Interaction Design</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-pink">Summer 2026 Internship</div>
-                            <h3>StepFun: AI User Experience Design</h3>
-                            <p>Designed AI product experiences as a UX design intern at StepFun in Beijing &mdash; thinking through what users need at each step and how the product should respond, and working across product, development and visual design to take ideas from a user need to a working interaction.</p>
-                            <div class="card-links">
-                                <a href="stepfun.html" class="card-link-btn">
-                                    View Case Study <span class="btn-arrow">&#8599;</span>
-                                </a>
-                                <a href="experience.html#sec-stepfun" class="card-link-btn card-link-btn--secondary">
-                                    See full experience <span class="btn-arrow">&rarr;</span>
-                                </a>
-                            </div>
-                            <div class="tech-tags">
-                                <span>UX Design</span>
-                                <span>AI Products</span>
-                                <span>Interaction Design</span>
-                                <span>Cross-functional</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Summer 2026 Internship</p>
+                        <h3>StepFun: AI User Experience Design</h3>
+                        <p class="work-desc">Designed AI product experiences as a UX design intern at StepFun in Beijing, thinking through what users need at each step and how the product should respond, and working across product, development and visual design to take ideas from a user need to a working interaction.</p>
+                        <div class="work-links">
+                            <a href="stepfun.html" class="work-link">View Case Study <span class="btn-arrow">&rarr;</span></a><a href="experience.html#sec-stepfun" class="work-link work-link--secondary">See full experience <span class="btn-arrow">&rarr;</span></a>
                         </div>
+                        <ul class="work-tags"><li>UX Design</li><li>AI Products</li><li>Interaction Design</li><li>Cross-functional</li></ul>
                     </div>
-
-                    <!-- UBTech Robotics (ubtech.html links back here) -->
-                    <div class="proj-card reveal-card" id="ubtech">
-                        <div class="card-visual ubtech-bg">
-                            <div class="ubtech-art" aria-hidden="true">
-                                <div class="ub-listing">
-                                    <div class="ub-photo">
-                                        <div class="ub-robot">
-                                            <span class="ub-antenna"></span>
-                                            <span class="ub-head"><i></i><i></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="ub-lines"><span></span><span></span></div>
-                                    <div class="ub-buy"></div>
-                                </div>
-                            </div>
+                </article>
+                <article class="work reveal" id="ubtech">
+                    <div class="work-no">10</div>
+                    <figure class="work-fig fig-type" aria-hidden="true">
+                        <span class="fig-label">Fig. 10</span>
+                        <div class="ft-sheet">
+                            <span class="ft-kicker"><span>Summer 2025 Internship</span><span>No. 10</span></span>
+                            <span class="ft-big">UB<em>Tech</em></span>
+                            <span class="ft-sub">E-commerce digital design</span>
+                            <ol class="ft-list"><li>Photoshop</li><li>Illustrator</li><li>AI Tools</li></ol>
                         </div>
-                        <div class="card-content">
-                            <div class="badge badge-pink">Summer 2025 Internship</div>
-                            <h3>UBTech Robotics: E-commerce Digital Design</h3>
-                            <p>My first internship: creating visual content for UBTech's online marketing in Shenzhen, working mainly in Photoshop and Illustrator and experimenting with AI tools to raise the quality and speed of the design work.</p>
-                            <div class="card-links">
-                                <a href="ubtech.html" class="card-link-btn">
-                                    View Project <span class="btn-arrow">&#8599;</span>
-                                </a>
-                                <a href="experience.html#sec-ubtech" class="card-link-btn card-link-btn--secondary">
-                                    See full experience <span class="btn-arrow">&rarr;</span>
-                                </a>
-                            </div>
-                            <div class="tech-tags">
-                                <span>Photoshop</span>
-                                <span>Illustrator</span>
-                                <span>AI Tools</span>
-                                <span>E-commerce Visuals</span>
-                            </div>
+                    </figure>
+                    <div class="work-body">
+                        <p class="work-meta">Summer 2025 Internship</p>
+                        <h3>UBTech Robotics: E-commerce Digital Design</h3>
+                        <p class="work-desc">My first internship: creating visual content for UBTech's online marketing in Shenzhen, working mainly in Photoshop and Illustrator and experimenting with AI tools to raise the quality and speed of the design work.</p>
+                        <div class="work-links">
+                            <a href="ubtech.html" class="work-link">View Project <span class="btn-arrow">&rarr;</span></a><a href="experience.html#sec-ubtech" class="work-link work-link--secondary">See full experience <span class="btn-arrow">&rarr;</span></a>
                         </div>
+                        <ul class="work-tags"><li>Photoshop</li><li>Illustrator</li><li>AI Tools</li><li>E-commerce Visuals</li></ul>
                     </div>
-
-                </div>
+                </article>
             </div>
-
-        </div>
     </section>
 
-    <div class="hr"></div>
-
-    <!-- ===== 02 Course Work — Interactive Browser ===== -->
+    <!-- ===== 02 Course Work ===== -->
     <section class="proj-section" id="sec2">
-        <div class="sec-meta reveal-meta">
-            <div class="sec-num">02 — Course Work</div>
-            <h2>Learning Through <span class="light">Process</span></h2>
-            <p class="sec-desc"> Click any project to explore it.</p>
-            <div class="sec-accent"></div>
+        <div class="sec-head reveal">
+            <span class="sec-num">02 / Course Work</span>
+            <h2>Learning Through <em>Process</em></h2>
+            <p class="sec-desc">Click any project to explore it.</p>
         </div>
 
-        <div class="browser reveal-browser">
-            <div class="browser-tabs" id="browserTabs">
-                <!-- Populated by JS -->
-            </div>
-            <div class="browser-panel" id="browserPanel">
-                <!-- Populated by JS -->
-            </div>
-        </div>
+        <ol class="course-list reveal" id="courseList"></ol>
+        <div class="course-preview" id="coursePreview" aria-hidden="true"></div>
     </section>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-line"></div>
         <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
@@ -492,47 +319,6 @@
         window.addEventListener('scroll', () => {
             const d = document.documentElement.scrollHeight - window.innerHeight;
             bar.style.width = d > 0 ? ((window.scrollY / d) * 100) + '%' : '0%';
-        });
-
-        // ===== Custom Cursor (matches contact page) =====
-        // A single dot follows the pointer — the trailing crosshair layer
-        // was removed along with the animated background.
-        const dot = document.getElementById('cursorDot');
-        let cx = -100, cy = -100;
-
-        document.addEventListener('mousemove', (e) => { cx = e.clientX; cy = e.clientY; });
-
-        function animateCursor() {
-            dot.style.left = cx + 'px';
-            dot.style.top = cy + 'px';
-            requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
-
-        // Delegated from the document rather than bound element-by-element,
-        // so it also covers controls that appear after load: the language
-        // toggle injected by site-controls.js and the coursework panel that
-        // re-renders on every tab click.
-        const INTERACTIVE = 'a, button, .proj-tab, .menu-toggle, [role="button"]';
-        let hovered = null;
-
-        document.addEventListener('mouseover', (e) => {
-            const el = e.target instanceof Element ? e.target.closest(INTERACTIVE) : null;
-            if (el === hovered) return;
-            hovered = el;
-            dot.classList.toggle('hover', !!el);
-        });
-
-        document.documentElement.addEventListener('mouseleave', () => {
-            hovered = null;
-            dot.classList.remove('hover');
-        });
-
-        // Grow the dot over content sections
-        const sectionEls = document.querySelectorAll('.proj-section, .browser, .proj-card');
-        sectionEls.forEach(el => {
-            el.addEventListener('mouseenter', () => dot.classList.add('on-section'));
-            el.addEventListener('mouseleave', () => dot.classList.remove('on-section'));
         });
 
         // ===== Scroll indicator fade =====
@@ -571,134 +357,109 @@
             {
                 num: '01', year: 'Fall 2026', wip: true,
                 title: 'Principles of Human-Computer Interaction',
-                desc: 'My class project for CS 2484, Principles of Human-Computer Interaction. I\'m still building it — the full write-up goes up as the work takes shape.',
+                desc: 'My class project for CS 2484, Principles of Human-Computer Interaction. I\'m still building it. The full write-up goes up as the work takes shape.',
                 tags: ['CS 2484', 'Human-Computer Interaction', 'In Progress'],
-                link: { href: 'hci.html', label: 'Under Construction', icon: '&#9888;' }
+                link: { href: 'hci.html', label: 'Under Construction', icon: '&#9888;' },
+                cover: { big: 'Principles of <em>HCI</em>', sub: 'CS 2484' }
             },
             {
                 num: '02', year: 'Fall 2026', wip: true,
                 title: 'Design Process + Practice',
-                desc: 'My class project for ARTG 1270, Design Process + Practice. Still under construction — the full write-up goes up as the work takes shape.',
+                desc: 'My class project for ARTG 1270, Design Process + Practice. Still under construction. The full write-up goes up as the work takes shape.',
                 tags: ['ARTG 1270', 'Design Process', 'In Progress'],
-                link: { href: 'design-process.html', label: 'Under Construction', icon: '&#9888;' }
+                link: { href: 'design-process.html', label: 'Under Construction', icon: '&#9888;' },
+                cover: { big: 'Design <em>Process</em>', sub: 'ARTG 1270' }
             },
         {
                 num: '03', year: 'Fall 2025', title: 'Typographic System',
-                desc: 'Explored grid-based typographic layouts and hierarchies through systematic design — understanding how type guides attention, creates rhythm, and communicates mood.',
+                desc: 'Explored grid-based typographic layouts and hierarchies through systematic design, understanding how type guides attention, creates rhythm, and communicates mood.',
                 tags: ['Typography', 'Grid Systems', 'Visual Hierarchy'],
-                link: { href: 'type.html', label: 'View Project' }
+                link: { href: 'type.html', label: 'View Project' },
+                cover: { big: 'Typographic <em>System</em>', sub: 'Six studies in type' }
             },
             {
                 num: '04', year: 'Fall 2025', title: 'Prototyping with Code',
                 desc: 'Bridging design and development through hands-on coding prototypes and interactive experiments. Using the browser itself as a design tool.',
                 tags: ['HTML/CSS', 'JavaScript', 'Interaction Design'],
-                link: { href: 'prototype.html', label: 'View Project' }
+                link: { href: 'prototype.html', label: 'View Project' },
+                cover: { big: 'Prototyping <em>with Code</em>', sub: 'The browser as a design tool' }
             },
             {
                 num: '05', year: 'Fall 2025', title: 'Designing Interactive Experiences',
-                desc: 'A deep dive into crafting engaging digital experiences from concept to code — exploring what makes a digital moment feel alive and worth returning to.',
+                desc: 'A deep dive into crafting engaging digital experiences from concept to code, exploring what makes a digital moment feel alive and worth returning to.',
                 tags: ['UX Design', 'Prototyping', 'User Research'],
-                link: { href: '1250page.html', label: 'View Project' }
+                link: { href: '1250page.html', label: 'View Project' },
+                cover: { big: 'Interactive <em>Experiences</em>', sub: 'From concept to code' }
             },
             {
                 num: '06', year: 'Spring 2024', title: 'Lyric Video',
-                desc: 'Created a lyric video focused on conveying emotional depth through visual storytelling. My first experience with Adobe After Effects — learning motion design from scratch.',
+                desc: 'Created a lyric video focused on conveying emotional depth through visual storytelling. My first experience with Adobe After Effects, learning motion design from scratch.',
                 tags: ['After Effects', 'Motion Design', 'Storytelling'],
-                link: { href: 'https://youtu.be/UfnGzoyE9AU', label: 'Watch on YouTube', external: true }
+                link: { href: 'https://youtu.be/UfnGzoyE9AU', label: 'Watch on YouTube', external: true },
+                cover: { big: 'Lyric <em>Video</em>', sub: 'Motion in After Effects' }
             }
         ];
 
-        // Render tab list
-        const tabsContainer = document.getElementById('browserTabs');
-        projects.forEach((p, i) => {
-            const btn = document.createElement('button');
-            btn.className = 'proj-tab' + (i === 0 ? ' active' : '');
-            btn.dataset.idx = i;
-            btn.innerHTML = `
-                <span class="tab-num">${p.num}</span>
-                <div class="tab-info">
-                    <span class="tab-title">${p.title}</span>
-                    <span class="tab-year">${p.year}${p.wip ? ' &middot; In progress' : ''}</span>
-                </div>
-                <span class="tab-arr">&#8594;</span>
-            `;
-            tabsContainer.appendChild(btn);
-        });
-
-        // Render panel
-        function renderPanel(idx) {
-            const p = projects[idx];
-            const panel = document.getElementById('browserPanel');
-
-            // Internal project pages stay in this tab — only genuinely
-            // external destinations (YouTube, Medium, …) open a new one.
-            let actionHTML = '';
-            if (p.link) {
-                const target = p.link.external ? ' target="_blank" rel="noopener"' : '';
-                const arrow = p.link.icon || (p.link.external ? '&#8599;' : '&#8594;');
-                actionHTML = `<a href="${p.link.href}"${target} class="panel-open-btn">${p.link.label} <span>${arrow}</span></a>`;
-            }
-
-            const tagsHTML = p.tags.map(t => `<span>${t}</span>`).join('');
-
-            panel.innerHTML = `
-                <div class="panel-inner">
-                    <div class="panel-header">
-                        <span class="panel-num">${p.num}</span>
-                        <span class="panel-year">${p.year}</span>
-                    </div>
-                    <h3 class="panel-title">${p.title}</h3>
-                    <p class="panel-desc">${p.desc}</p>
-                    <div class="tech-tags">${tagsHTML}</div>
-                    <div class="panel-action">${actionHTML}</div>
-                </div>
-            `;
-
-            // Cursor feedback for the freshly rendered panel is handled by the
-            // delegated mouseover listener above — nothing to bind here.
+        // ===== Render the syllabus list =====
+        // The same typeset sheet as the project figures above.
+        function coverHTML(p, i) {
+            const c = p.cover || { big: p.title, sub: '' };
+            return `<div class="ft-sheet${i % 2 ? ' is-blue' : ''}">
+                <span class="ft-kicker"><span>${p.year}</span><span>No. ${p.num}</span></span>
+                <span class="ft-big">${c.big}</span>
+                <span class="ft-sub">${c.sub}</span>
+                <ol class="ft-list">${p.tags.slice(0, 3).map(t => `<li>${t}</li>`).join('')}</ol>
+                ${p.wip ? '<span class="ft-stamp">In progress</span>' : ''}
+            </div>`;
         }
 
-        renderPanel(0);
-
-        // Tab click handler
-        tabsContainer.addEventListener('click', e => {
-            const tab = e.target.closest('.proj-tab');
-            if (!tab) return;
-            document.querySelectorAll('.proj-tab').forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            renderPanel(parseInt(tab.dataset.idx));
+        const list = document.getElementById('courseList');
+        projects.forEach((p, i) => {
+            const li = document.createElement('li');
+            li.className = 'course-row' + (p.wip ? ' is-wip' : '');
+            const target = p.link.external ? ' target="_blank" rel="noopener"' : '';
+            const arrow = p.link.icon || (p.link.external ? '&#8599;' : '&#8594;');
+            li.innerHTML = `
+                <a class="course-link" href="${p.link.href}"${target} data-idx="${i}">
+                    <span class="course-num">${p.num}</span>
+                    <span class="course-year">${p.year}${p.wip ? '<br><b>In progress</b>' : ''}</span>
+                    <span class="course-main">
+                        <h3 class="course-title">${p.title}</h3>
+                        <p class="course-desc">${p.desc}</p>
+                        <span class="course-thumb">${coverHTML(p, i)}</span>
+                    </span>
+                    <span class="tech-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</span>
+                    <span class="course-go-wrap"><span class="course-go">${arrow}</span></span>
+                </a>`;
+            li.querySelector('.course-go-wrap').insertAdjacentHTML('beforeend', `<span class="course-go-label">${p.link.label}</span>`);
+            list.appendChild(li);
         });
+
+        // ===== Floating cover that follows the cursor =====
+        const preview = document.getElementById('coursePreview');
+        const zoomOf = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-zoom')) || 1;
+        let shown = -1;
+        list.addEventListener('mousemove', e => {
+            const link = e.target.closest('.course-link');
+            if (!link) return;
+            const i = +link.dataset.idx;
+            if (i !== shown) {
+                shown = i;
+                preview.innerHTML = coverHTML(projects[i], i);
+                preview.style.setProperty('--pr', (i % 2 ? 2.5 : -2.5) + 'deg');
+            }
+            const z = zoomOf();
+            preview.style.setProperty('--px', (e.clientX / z + 28) + 'px');
+            preview.style.setProperty('--py', (e.clientY / z - 120) + 'px');
+            preview.classList.add('is-on');
+        });
+        list.addEventListener('mouseleave', () => { preview.classList.remove('is-on'); shown = -1; });
 
         // ===== Scroll reveal =====
         const obs = new IntersectionObserver(entries => {
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
         }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal-meta, .reveal-browser, .reveal-card').forEach(el => obs.observe(el));
-
-        // ===== 3D card tilt =====
-        document.querySelectorAll('.proj-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width - 0.5;
-                const y = (e.clientY - r.top) / r.height - 0.5;
-                card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-8px)`;
-                card.style.transition = 'box-shadow 0.3s ease';
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = '';
-                card.style.transition = 'transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s ease, opacity 0.6s ease';
-            });
-        });
-
-        // ===== MUDLE bars randomized animation =====
-        const mudleSpans = document.querySelectorAll('#mudleBars span');
-        if (mudleSpans.length) {
-            setInterval(() => {
-                mudleSpans.forEach(s => {
-                    s.style.height = (12 + Math.random() * 52) + 'px';
-                });
-            }, 380);
-        }
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
     });
 
@@ -713,7 +474,7 @@
     })();
     </script>
 
-    <script src="../assets/js/site-controls.js"></script>
+    <script src="../assets/js/site-controls.js?v=4"></script>
 </body>
 
 </html>
