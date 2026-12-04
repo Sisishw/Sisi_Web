@@ -103,6 +103,20 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // Coming back to a page (back button, restored scroll) can skip the
+    // first check or leave the draw-in finished long ago: look again,
+    // and replay the doodle when the page is restored from the cache.
+    window.addEventListener('load', onScroll);
+    window.addEventListener('pageshow', function (e) {
+      onScroll();
+      if (e.persisted) {
+        var fresh = doodle.cloneNode(true);
+        doodle.parentNode.replaceChild(fresh, doodle);
+        doodle = fresh;
+        onScroll();
+      }
+    });
   }
 
   /* ---------- INIT ---------- */

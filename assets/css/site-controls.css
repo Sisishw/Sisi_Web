@@ -116,6 +116,7 @@ a.nav-pond {
   letter-spacing: 0.3px;
   padding: 0 3px;
   display: inline-block;
+  position: relative !important;   /* the doodle hangs off this link on every page */
   transform: translateY(2px);
 }
 
