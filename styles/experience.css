@@ -1467,816 +1467,6 @@ body {
   .sk-dot { offset-distance: 100%; }
 }
 
-/* ========================================
-   CLUB INVOLVEMENT
-   Club cards down the left choose what the panel on the right shows:
-   the write-up, then that club's work and photos. Built to grow — a
-   new club is one more card and panel, new work is one more tile.
-   Same glassy cards, pink tags and ticking emblems as before, so it
-   still reads as part of the page.
-   ======================================== */
-.clubs-section {
-  padding: 40px 80px 100px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.clubs-head { margin-bottom: 40px; }
-
-.clubs {
-  display: grid;
-  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-}
-
-/* ---- the club cards (tabs) ---- */
-.club-tabs {
-  display: grid;
-  gap: 10px;
-  /* Stays in view beside a long panel. */
-  position: sticky;
-  top: 90px;
-}
-
-.club-tab {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 18px 18px;
-  border-radius: 16px;
-  border: 1px solid rgba(225, 118, 195, 0.2);
-  background: rgba(255, 255, 255, 0.42);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  position: relative;
-  transition: border-color 0.3s ease, background 0.3s ease,
-              box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.club-tab:hover {
-  border-color: rgba(225, 118, 195, 0.45);
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.club-tab[aria-selected="true"] {
-  border-color: rgba(225, 118, 195, 0.55);
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 14px 34px rgba(225, 118, 195, 0.16);
-}
-
-/* A pink bar on the selected card's edge, pointing at its panel. */
-.club-tab[aria-selected="true"]::after {
-  content: '';
-  position: absolute;
-  right: -1px;
-  top: 22%;
-  bottom: 22%;
-  width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #FF8FB8, #96CBFC);
-}
-
-.club-tab--wip { border-style: dashed; }
-
-.club-tab:focus-visible {
-  outline: 2px solid #C2185B;
-  outline-offset: 2px;
-}
-
-.club-index {
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: #C2185B;
-  flex: none;
-}
-
-.club-id { flex: 1; min-width: 0; }
-
-.club-name {
-  display: block;
-  font-size: 18px;
-  font-weight: bold;
-  color: #17171B;
-  line-height: 1.25;
-}
-
-.club-role {
-  display: block;
-  margin-top: 5px;
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: #C2185B;
-}
-
-.club-status {
-  font-style: italic;
-  text-transform: none;
-  letter-spacing: 0.5px;
-  font-size: 11px;
-}
-
-/* ---- the panel ---- */
-.club-panel {
-  border-radius: 20px;
-  border: 1px solid rgba(225, 118, 195, 0.25);
-  background: rgba(255, 255, 255, 0.66);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 18px 50px rgba(225, 118, 195, 0.12);
-  padding: 34px 38px 36px;
-  min-height: 420px;
-  animation: clubIn 0.4s ease;
-}
-
-.club-panel[hidden] { display: none; }
-
-.club-panel--wip { border-style: dashed; }
-
-.club-panel:focus-visible {
-  outline: 2px solid #C2185B;
-  outline-offset: 3px;
-}
-
-@keyframes clubIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.club-panel-head { margin-bottom: 18px; }
-
-.club-panel-title {
-  font-size: 28px;
-  font-weight: bold;
-  color: #17171B;
-  line-height: 1.2;
-}
-
-/* Same rule under the heading as the internship chapters. */
-.club-panel-title::after {
-  content: '';
-  display: block;
-  width: 34px;
-  height: 2px;
-  margin-top: 14px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #FF8FB8, #96CBFC);
-}
-
-.club-text {
-  font-size: 16px;
-  line-height: 1.9;
-  color: #3d3d3d;
-  max-width: 64ch;
-}
-
-.club-text.is-wip {
-  font-size: 15px;
-  font-style: italic;
-  color: #5c5c5c;
-}
-
-.club-link {
-  display: inline-block;
-  margin-top: 16px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: #C2185B;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(225, 118, 195, 0.45);
-  padding-bottom: 2px;
-  transition: border-color 0.3s ease;
-}
-
-.club-link:hover { border-color: #C2185B; }
-.club-link:focus-visible { outline: 2px solid #C2185B; outline-offset: 3px; border-radius: 2px; }
-.club-link span { font-size: 11px; }
-
-/* ---- work & photos ---- */
-.club-works {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(225, 118, 195, 0.2);
-}
-
-.club-works-title {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #C2185B;
-  margin-bottom: 14px;
-}
-
-/* A justified mosaic. Each tile grows in proportion to its picture's
-   aspect ratio (--r, measured by the script, or set inline for video),
-   so every tile in a row lands at the same height while each picture
-   keeps its own shape — nothing is cropped. Rows aim for ~160px tall (before they stretch to fill)
-   and wrap when they run out of room. */
-.club-works-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 18px 16px;
-}
-
-.club-work {
-  margin: 0;
-  flex: var(--r, 1.5) 1 calc(var(--r, 1.5) * 160px);
-  min-width: 0;
-  color: #17171B;
-}
-
-.club-zoom {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  border-radius: 14px;
-  cursor: zoom-in;
-  position: relative;
-}
-
-.club-work img,
-.club-work video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  border: 5px solid #fff;
-  box-shadow: 0 12px 30px rgba(225, 118, 195, 0.2);
-  background: rgba(194, 225, 252, 0.4);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.club-zoom:hover img,
-.club-zoom:focus-visible img {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 38px rgba(225, 118, 195, 0.28);
-}
-
-.club-zoom:focus-visible { outline: 2px solid #C2185B; outline-offset: 3px; }
-
-/* The "tap to enlarge" hint, only while you're on the picture. */
-.club-zoom::after {
-  content: '\2922';
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  color: #C2185B;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.club-zoom:hover::after,
-.club-zoom:focus-visible::after { opacity: 1; transform: translateY(0); }
-
-.club-work-cap {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 11px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #3d3d3d;
-}
-
-/* What kind of piece it is, as a small chip — the same pink-to-blue
-   pill language as the badges on the Projects page. */
-.club-kind {
-  flex: none;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 9.5px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #C2185B;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(225, 118, 195, 0.35);
-}
-
-.club-kind--video {
-  color: #17171B;
-  border-color: transparent;
-  background: linear-gradient(135deg, #FF8FB8, #96CBFC);
-}
-
-/* The project's logo, above the write-up — a link to the live game.
-   It lifts and its arrow nudges on hover, like the site's other links. */
-.club-logo {
-  margin: 0 0 20px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px 18px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(225, 118, 195, 0.22);
-  text-decoration: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.club-logo:hover {
-  transform: translateY(-3px);
-  border-color: rgba(225, 118, 195, 0.55);
-  box-shadow: 0 14px 30px rgba(225, 118, 195, 0.2);
-}
-
-.club-logo:focus-visible { outline: 2px solid #C2185B; outline-offset: 3px; }
-
-.club-logo-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: #C2185B;
-}
-
-.club-logo-arrow {
-  display: inline-block;
-  font-size: 11px;
-  transition: transform 0.3s ease;
-}
-
-.club-logo:hover .club-logo-arrow { transform: translate(2px, -2px); }
-
-@media (prefers-reduced-motion: reduce) {
-  .club-logo, .club-logo-arrow { transition: none; }
-}
-
-.club-logo-label {
-  font-size: 9.5px;
-  font-weight: bold;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: #C2185B;
-}
-
-.club-logo img {
-  display: block;
-  height: 52px;
-  width: auto;                   /* its own proportions */
-}
-
-/* ---- photo viewer ---- */
-/* Viewport units are divided by --site-zoom, as everywhere else on the
-   site, or the baked-in 120% zoom pushes the picture off screen. */
-.club-lightbox {
-  border: 0;
-  padding: 0;
-  margin: auto;
-  max-width: min(calc(92vw / var(--site-zoom, 1)), 1200px);
-  max-height: calc(92vh / var(--site-zoom, 1));
-  background: transparent;
-  overflow: visible;
-}
-
-.club-lightbox::backdrop {
-  background: rgba(42, 30, 50, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-.club-lightbox[open] { animation: clubIn 0.3s ease; }
-
-.club-lightbox figure { margin: 0; }
-
-.club-lightbox img {
-  display: block;
-  max-width: min(calc(92vw / var(--site-zoom, 1)), 1200px);
-  max-height: calc(80vh / var(--site-zoom, 1) - 40px);
-  width: auto;
-  height: auto;                  /* whole picture, never cropped */
-  border-radius: 14px;
-  border: 6px solid #fff;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
-}
-
-.club-lightbox figcaption {
-  margin-top: 14px;
-  text-align: center;
-  font-size: 14px;
-  color: #fff;
-}
-
-.club-lightbox-close {
-  position: absolute;
-  top: -16px;
-  right: -16px;
-  z-index: 1;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 0;
-  font-size: 24px;
-  line-height: 1;
-  color: #C2185B;
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-}
-
-.club-lightbox-close:hover { background: #FF8FB8; color: #17171B; }
-.club-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
-/* Nothing added yet: a quiet dashed slot instead of an empty gap. */
-.club-works-empty {
-  display: none;
-  padding: 26px 22px;
-  border-radius: 14px;
-  border: 1.5px dashed rgba(225, 118, 195, 0.4);
-  background: rgba(255, 255, 255, 0.4);
-  font-size: 14px;
-  font-style: italic;
-  color: #5c5c5c;
-  text-align: center;
-}
-
-.club-works.is-empty .club-works-grid { display: none; }
-.club-works.is-empty .club-works-empty { display: block; }
-
-/* ---- E-Club: the work as three folders ----
-   At a glance: three cards, each with a small tilted pile of what's
-   inside. Opening one shows it in full below (one at a time), so the
-   panel stays short until a visitor chooses to dig in. Same pink
-   language, chips and tags as the rest of the page. */
-.ec-meta {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: -2px 0 18px;
-}
-
-.ec-meta li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(225, 118, 195, 0.25);
-  font-size: 12.5px;
-  color: #3d3d3d;
-}
-
-.ec-meta b {
-  font-size: 9.5px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  color: #C2185B;
-}
-
-.ec-folders {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.ec-folder {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 12px 14px 14px;
-  border-radius: 16px;
-  border: 1.5px solid rgba(225, 118, 195, 0.2);
-  background: rgba(255, 255, 255, 0.75);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.ec-folder:hover { transform: translateY(-3px); border-color: rgba(225, 118, 195, 0.5); }
-
-.ec-folder[aria-expanded="true"] {
-  border-color: #E176C3;
-  background: #fff;
-  box-shadow: 0 14px 30px rgba(225, 118, 195, 0.2);
-}
-
-.ec-folder:focus-visible { outline: 2px solid #C2185B; outline-offset: 3px; }
-
-/* The little pile of prints on each folder. Thumbnails are scaled to
-   fit, never cropped; they fan out on hover and when open. */
-.ec-pile {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 112px;
-  margin-bottom: 12px;
-  border-radius: 10px;
-  background: rgba(255, 194, 217, 0.25);
-}
-
-.ec-folder--event .ec-pile {
-  background: radial-gradient(circle at 80% 20%, rgba(241, 104, 38, 0.45), transparent 60%), #1a1a1a;
-}
-
-.ec-pile img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  max-width: 62%;
-  max-height: 82px;
-  width: auto;
-  height: auto;
-  border: 3px solid #fff;
-  border-radius: 4px;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-  transform: translate(-50%, -50%) rotate(calc((var(--k) - 1) * 7deg)) translateX(calc((var(--k) - 1) * 10px));
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ec-pile img:only-child { transform: translate(-50%, -50%) rotate(-3deg); max-height: 96px; }
-
-.ec-folder:hover .ec-pile img,
-.ec-folder[aria-expanded="true"] .ec-pile img {
-  transform: translate(-50%, -50%) rotate(calc((var(--k) - 1) * 12deg)) translateX(calc((var(--k) - 1) * 26px)) translateY(-3px);
-}
-
-.ec-folder:hover .ec-pile img:only-child,
-.ec-folder[aria-expanded="true"] .ec-pile img:only-child {
-  transform: translate(-50%, -52%) rotate(0deg) scale(1.06);
-}
-
-.ec-folder-num {
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: #C2185B;
-}
-
-.ec-folder-title {
-  margin-top: 2px;
-  font-size: 15.5px;
-  font-weight: bold;
-  color: #17171B;
-}
-
-.ec-folder-meta {
-  margin-top: 3px;
-  font-size: 12px;
-  color: #5c5c5c;
-}
-
-.ec-hint {
-  margin: 12px 2px 0;
-  font-size: 13px;
-  font-style: italic;
-  color: #5c5c5c;
-}
-
-/* An opened folder */
-.ec-view {
-  margin-top: 16px;
-  padding: 20px 20px 22px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(225, 118, 195, 0.2);
-  animation: clubIn 0.4s ease;
-}
-
-.ec-view[hidden] { display: none; }
-
-.ec-group-head {
-  display: flex;
-  gap: 14px;
-  margin-bottom: 16px;
-}
-
-.ec-step {
-  flex: none;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: #C2185B;
-  padding-top: 3px;
-}
-
-.ec-group-head h5 {
-  font-size: 17px;
-  font-weight: bold;
-  color: #17171B;
-  margin-bottom: 4px;
-}
-
-.ec-group-head p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: #4a4a4a;
-  max-width: 60ch;
-}
-
-/* 01 — the handbook large; its identities as a compact legend */
-.ec-handbook {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px;
-  gap: 20px;
-  align-items: center;
-}
-
-.ec-handbook-shot .club-work { flex: 1 1 auto; }
-
-.ec-legend {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ec-legend li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 12px;
-  line-height: 1.35;
-  color: #5c5c5c;
-}
-
-.ec-legend li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  background: var(--c);
-}
-
-.ec-legend b {
-  display: block;
-  font-size: 12.5px;
-  color: #17171B;
-}
-
-/* 02 — the club, then its programs */
-.ec-switch {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-/* "The club" and "Its programs" each sit in their own soft group, so
-   the three programs read as one family. */
-.ec-switch-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 6px 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 194, 217, 0.3);
-}
-
-.ec-switch-label {
-  font-size: 9.5px;
-  font-weight: bold;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  color: #C2185B;
-  margin-right: 4px;
-}
-
-.ec-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px 7px 10px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(23, 23, 27, 0.12);
-  background: #fff;
-  font: inherit;
-  font-size: 13px;
-  color: #17171B;
-  cursor: pointer;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.ec-pill::before {
-  content: '';
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--c);
-}
-
-.ec-pill:hover { transform: translateY(-1px); border-color: var(--c); }
-
-.ec-pill[aria-selected="true"] {
-  border-color: var(--c);
-  box-shadow: 0 6px 16px rgba(23, 23, 27, 0.12);
-  font-weight: bold;
-}
-
-.ec-pill:focus-visible { outline: 2px solid #C2185B; outline-offset: 2px; }
-
-.ec-prog { animation: clubIn 0.35s ease; }
-.ec-prog[hidden] { display: none; }
-
-/* Each post tagged in its program's colour */
-.ec-kind[style*="--c"] {
-  color: #17171B;
-  border-color: transparent;
-  background: linear-gradient(90deg, var(--c) 0 6px, rgba(255, 255, 255, 0.92) 6px);
-  padding-left: 14px;
-}
-
-/* 03 — Demo Day on a dark, warm stage */
-.ec-group--event {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(241, 104, 38, 0.35), transparent 55%),
-    radial-gradient(circle at 10% 90%, rgba(80, 200, 190, 0.22), transparent 55%),
-    #141414;
-  border-color: transparent;
-}
-
-.ec-group--event .ec-group-head h5 { color: #fff; }
-.ec-group--event .ec-group-head p { color: rgba(255, 255, 255, 0.82); }
-.ec-group--event .ec-step { color: #FFB38A; }
-.ec-group--event .club-work-cap { color: rgba(255, 255, 255, 0.86); }
-.ec-group--event .club-work img { border-color: #17171B; background: #1f1f1f; }
-
-.ec-group--event .club-kind {
-  color: #141414;
-  border-color: transparent;
-  background: linear-gradient(135deg, #FFB38A, #F16826);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ec-folder, .ec-pile img, .ec-pill { transition: none; }
-  .ec-view, .ec-prog { animation: none; }
-}
-
-/* Narrower screens: the cards become a row above the panel. */
-@media (max-width: 1000px) {
-  .clubs { grid-template-columns: 1fr; }
-  .club-tabs {
-    position: static;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(220px, 1fr);
-    overflow-x: auto;
-    padding-bottom: 6px;
-  }
-  .club-tab[aria-selected="true"]::after {
-    top: auto; bottom: -1px; right: 22%; left: 22%;
-    width: auto; height: 3px;
-  }
-  .club-panel { min-height: 0; padding: 28px 24px; }
-  .ec-handbook { grid-template-columns: 1fr; }
-  .ec-folders { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .club-panel { animation: none; }
-  .club-tab, .club-work img, .club-zoom::after { transition: none; }
-  .club-lightbox[open] { animation: none; }
-}
-
-.club-bar {
-  width: 120px;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(225, 118, 195, 0.15);
-  margin-top: 16px;
-  overflow: hidden;
-}
-
-.club-bar span {
-  display: block;
-  width: 38%;
-  height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #FF8FB8, #96CBFC);
-  animation: wipSlide 2.6s ease-in-out infinite;
-}
-
-@keyframes wipSlide {
-  0%   { transform: translateX(-110%); }
-  100% { transform: translateX(280%); }
-}
-
 /* --- emblems: a little life on every row --- */
 .em {
   flex: none;
@@ -2332,7 +1522,7 @@ body {
 @keyframes emSpin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .em i, .club-bar span { animation: none !important; }
+  .em i { animation: none !important; }
 }
 
 /* Two columns need room. Below this the picture goes above its
@@ -2546,9 +1736,6 @@ body {
 
   /* Clubs */
   .clubs-section { padding: 60px 20px; }
-  .club-tab { padding: 16px; gap: 12px; }
-  .club-name { font-size: 16px; }
-  .club-panel-title { font-size: 23px; }
   .chapter-sketch { min-height: 240px; }
 
   /* Continued */
@@ -3151,4 +2338,273 @@ body .hl-title {
   .hl-panel { grid-template-columns: 1fr; gap: 28px; }
   .hl-media { position: static; max-width: 420px; }
   .hl-sheet { padding: 28px 26px 22px; }
+}
+
+/* ============================================================
+   CLUB INVOLVEMENT
+   Same language as the roles and Past Highlights: serif titles, mono
+   labels, white sheets. Every club is on show at once (nothing to
+   click to find it): the two main clubs side by side, each with one
+   picture or video, what I did and what it was like, and a link to
+   the full work on the Projects page. Clubs still being written up
+   sit in a quiet row underneath.
+   ============================================================ */
+.clubs-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 80px 60px;
+}
+
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.cl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid rgba(23, 23, 27, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -38px rgba(23, 23, 27, 0.28);
+  scroll-margin-top: 110px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
+}
+.cl-card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  z-index: 2;
+  background: var(--pink-deep);
+}
+.cl-card + .cl-card::before { background: var(--blue-deep); }
+.cl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 36px 70px -38px rgba(23, 23, 27, 0.34);
+}
+
+/* ---- the picture or video ---- */
+.cl-media {
+  margin: 0;
+  position: relative;
+  aspect-ratio: 2000 / 1193;
+  background: var(--paper-2, #F3F1EC);
+  border-bottom: 1px solid rgba(23, 23, 27, 0.08);
+}
+.cl-media { overflow: hidden; }
+.cl-media img,
+.cl-media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Design work is shown whole, never cropped. */
+/* The collage already has its own margin and the card's ratio. */
+.cl-media--work img { object-fit: cover; }
+.cl-media--video { background: var(--ink); }
+.cl-media--video video { object-fit: cover; }
+
+.cl-media figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+/* Out of the way of the player's own controls once it plays. */
+.cl-media--video figcaption { top: 12px; bottom: auto; }
+.cl-media--video.is-playing figcaption { opacity: 0; }
+
+body .cl-chip {
+  font-family: var(--font-mono) !important;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  white-space: nowrap;
+}
+body .cl-chip--video { background: var(--blue-soft); color: var(--blue-deep); }
+
+/* ---- the write-up ---- */
+.cl-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 28px 22px;
+}
+body .cl-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+body .cl-kicker span:first-child { color: var(--pink-deep); }
+.cl-card + .cl-card .cl-kicker span:first-child { color: var(--blue-deep); }
+
+body .cl-name {
+  font-family: var(--font-serif) !important;
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 10px 0 8px;
+}
+body .cl-name em { font-family: var(--font-serif) !important; color: var(--pink-deep); }
+
+body .cl-about {
+  font-family: var(--font-serif) !important;
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.cl-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(23, 23, 27, 0.08);
+}
+
+body .cl-label {
+  display: block;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+
+.cl-list { list-style: none; display: grid; gap: 6px; }
+.cl-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cl-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pink);
+}
+.cl-card + .cl-card .cl-list li::before { background: var(--blue); }
+
+.cl-text { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+
+.cl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.cl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.cl-link span { transition: transform 0.25s ease; }
+.cl-link:hover { background: var(--pink-deep); }
+.cl-card + .cl-card .cl-link:hover { background: var(--blue-deep); }
+.cl-link:hover span { transform: translateX(3px); }
+.cl-link--quiet,
+.cl-card + .cl-card .cl-link--quiet {
+  padding: 10px 2px;
+  background: none;
+  color: var(--ink-2);
+}
+.cl-link--quiet:hover,
+.cl-card + .cl-card .cl-link--quiet:hover { background: none; color: var(--blue-deep); }
+.cl-link--quiet:hover span { transform: translate(2px, -2px); }
+.cl-link:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 3px; }
+
+/* ---- the clubs still being written up ---- */
+.cl-more { grid-column: 1 / -1; margin-top: 10px; }
+.cl-more-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.cl-mini {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding: 18px 24px;
+  border: 1px dashed rgba(23, 23, 27, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+  scroll-margin-top: 110px;
+}
+body .cl-mini-no,
+body .cl-mini-role {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+body .cl-mini-name {
+  font-family: var(--font-serif) !important;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.cl-wip { color: var(--pink-deep); }
+.cl-mini-text {
+  grid-column: 2 / -1;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1000px) {
+  .cl-grid, .cl-more-row { grid-template-columns: 1fr; }
+  .cl-cols { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-card, .cl-link, .cl-link span { transition: none; }
 }

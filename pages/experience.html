@@ -313,278 +313,102 @@
   </section>
 
   <!-- ==================== CLUB INVOLVEMENT ====================
-       Club cards on the left pick what shows on the right: the write-up,
-       then that club's work and photos.
-
-       TO ADD WORK OR PHOTOS: drop the files at the paths already listed
-       in a club's .club-works-grid (assets/images/clubs/...), or add
-       another tile in the same shape:
-
-         <figure class="club-work">
-           <button class="club-zoom" type="button" aria-label="View larger: What it shows">
-             <img src="../assets/images/clubs/NAME.jpg" alt="What it shows">
-           </button>
-           <figcaption class="club-work-cap"><span class="club-kind">Photo</span>Short caption</figcaption>
-         </figure>
-
-       Clicking a photo opens it larger on the page; nothing links away.
-       Tiles share a row height and keep their own proportions, so
-       nothing is cropped. Any entry whose picture is missing is dropped
-       on load, and a club with nothing left shows a quiet placeholder.
-       ============================================================ -->
+       One card per club, all visible at once: what the club is, what I
+       did there, what it was like, and one picture or video. The full
+       work lives in the Projects page (Club Work), linked from each card.
+       Clubs still being written up sit in a quiet row underneath. -->
   <section class="clubs-section" id="sec-clubs" data-bg="#FFC2D9">
-    <div class="clubs-head reveal-up">
-      <span class="intern-tag">Club Involvement</span>
-      <h2 class="intern-title">Outside the coursework</h2>
-      <span class="intern-role">Northeastern University, Boston MA</span>
+    <div class="roles-intro reveal-up">
+      <span class="roles-kicker">Club Involvement</span>
+      <h2 class="roles-title">Outside the <em>coursework</em></h2>
+      <span class="roles-count">04 clubs</span>
     </div>
 
-    <div class="clubs reveal-up" id="clubs">
+    <div class="cl-grid reveal-up">
 
-      <div class="club-tabs" role="tablist" aria-label="Clubs" aria-orientation="vertical">
-        <button class="club-tab" type="button" role="tab" id="clubTab1" data-club="eclub" aria-controls="clubPanel1" aria-selected="true">
-          <span class="club-index">01</span>
-          <span class="club-id">
-            <span class="club-name">Entrepreneurship Club</span>
-            <span class="club-role">Designer</span>
-          </span>
-          <i class="em em-spark" aria-hidden="true"><i></i><i></i><i></i></i>
-        </button>
-        <button class="club-tab" type="button" role="tab" id="clubTab2" data-club="oasis" aria-controls="clubPanel2" aria-selected="false" tabindex="-1">
-          <span class="club-index">02</span>
-          <span class="club-id">
-            <span class="club-name">Oasis</span>
-            <span class="club-role">Member &middot; MUDLE team</span>
-          </span>
-          <i class="em em-ship" aria-hidden="true"><i></i><i></i><i></i></i>
-        </button>
-        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab3" data-club="generate" aria-controls="clubPanel3" aria-selected="false" tabindex="-1">
-          <span class="club-index">03</span>
-          <span class="club-id">
-            <span class="club-name">Generate</span>
-            <span class="club-role">Member &middot; <span class="club-status">In progress</span></span>
-          </span>
-          <i class="em em-wip" aria-hidden="true"><i></i></i>
-        </button>
-        <button class="club-tab club-tab--wip" type="button" role="tab" id="clubTab4" data-club="scout" aria-controls="clubPanel4" aria-selected="false" tabindex="-1">
-          <span class="club-index">04</span>
-          <span class="club-id">
-            <span class="club-name">SCOUT Lab</span>
-            <span class="club-role">Member &middot; <span class="club-status">In progress</span></span>
-          </span>
-          <i class="em em-wip" aria-hidden="true"><i></i></i>
-        </button>
+      <article class="cl-card" id="eclub">
+        <figure class="cl-media cl-media--work">
+          <img src="../assets/images/clubs/E-Club/eclub-collage.jpg" alt="A collage of my E-Club work: the handbook, the Demo Day poster, covers and photo frames, and posts for the club and its programs" width="2000" height="1193" loading="lazy">
+        </figure>
+        <div class="cl-body">
+          <p class="cl-kicker"><span>No. 01</span><span>Designer</span></p>
+          <h3 class="cl-name">Entrepreneurship <em>Club</em></h3>
+          <p class="cl-about">Northeastern's student-led club for founders, with programs for talks, workshops and a startup competition.</p>
+
+          <div class="cl-cols">
+            <div>
+              <span class="cl-label">What I did</span>
+              <ul class="cl-list">
+                <li>Designed the handbook: one system for the club and its programs</li>
+                <li>Made posts and carousels with the marketing team</li>
+                <li>Designed the poster, program and photo frames for Demo Day</li>
+              </ul>
+            </div>
+            <div>
+              <span class="cl-label">The experience</span>
+              <p class="cl-text">A fast, collaborative team. I learned to understand different perspectives, communicate ideas clearly and take feedback, while balancing creativity with practical goals.</p>
+            </div>
+          </div>
+
+          <footer class="cl-foot">
+            <a class="cl-link" href="eclub.html">See the design work <span aria-hidden="true">&rarr;</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <article class="cl-card" id="oasis">
+        <figure class="cl-media cl-media--video">
+          <video controls preload="none" playsinline poster="../assets/images/clubs/mudle-presentation-poster.jpg" aria-label="MUDLE final presentation at Oasis Demo Day">
+            <source src="../assets/videos/mudle-presentation.mp4" type="video/mp4">
+          </video>
+          <figcaption><span class="cl-chip cl-chip--video">&#9654; Video &middot; 5:12</span>Our team presenting MUDLE at Oasis Demo Day</figcaption>
+        </figure>
+        <div class="cl-body">
+          <p class="cl-kicker"><span>No. 02</span><span>Member &middot; MUDLE team</span></p>
+          <h3 class="cl-name">Oasis</h3>
+          <p class="cl-about">A club where small teams take an idea from concept to a finished project in 8 to 10 weeks, then pitch it at Demo Day.</p>
+
+          <div class="cl-cols">
+            <div>
+              <span class="cl-label">What I did</span>
+              <ul class="cl-list">
+                <li>Built MUDLE, a web-based music guessing game, in a team of five</li>
+                <li>Designed the UI and the hangman-style guess tracker</li>
+                <li>Worked from brainstorming and planning to testing and the final pitch</li>
+              </ul>
+            </div>
+            <div>
+              <span class="cl-label">The experience</span>
+              <p class="cl-text">The pace pushed me to communicate clearly, manage my time and stay flexible as ideas changed, and showed me how much teamwork matters when everyone shares one goal.</p>
+            </div>
+          </div>
+
+          <footer class="cl-foot">
+            <a class="cl-link" href="oasis.html">See the project &amp; photos <span aria-hidden="true">&rarr;</span></a>
+            <a class="cl-link cl-link--quiet" href="https://oasis-2025-mudle.github.io/app/" target="_blank" rel="noopener">Play MUDLE <span aria-hidden="true">&#8599;</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <div class="cl-more">
+        <span class="cl-label">Also a member of</span>
+        <div class="cl-more-row">
+          <article class="cl-mini" id="generate">
+            <span class="cl-mini-no">No. 03</span>
+            <h3 class="cl-mini-name">Generate</h3>
+            <span class="cl-mini-role">Member &middot; <span class="cl-wip">In progress</span></span>
+            <p class="cl-mini-text">Write-up on the way.</p>
+          </article>
+          <article class="cl-mini" id="scout">
+            <span class="cl-mini-no">No. 04</span>
+            <h3 class="cl-mini-name">SCOUT Lab</h3>
+            <span class="cl-mini-role">Member &middot; <span class="cl-wip">In progress</span></span>
+            <p class="cl-mini-text">Write-up on the way.</p>
+          </article>
+        </div>
       </div>
 
-      <div class="club-panels">
-
-        <article class="club-panel" role="tabpanel" id="clubPanel1" aria-labelledby="clubTab1" tabindex="0">
-          <header class="club-panel-head">
-            <span class="intern-tag">Designer</span>
-            <h3 class="club-panel-title">Entrepreneurship Club</h3>
-          </header>
-          <p class="club-text">Being a Designer for Northeastern's Entrepreneurship Club gave me the opportunity to explore design in a collaborative, student-led environment. Working with people from different backgrounds taught me how to understand different perspectives, communicate ideas clearly, and adapt my designs based on the team's needs. Since the club often moves quickly, I also learned to be flexible and comfortable with feedback while balancing creativity with practical goals. This experience helped me see how design can bring ideas and people together, while becoming more confident in contributing my perspective as a designer.</p>
-          <!-- E-Club work as three folders. At a glance each shows a small
-               pile of what's inside; opening one (only one at a time) shows
-               it in full just below, so the panel stays short until a
-               visitor chooses to dig in. Designed in Figma, with the
-               marketing team. -->
-          <section class="club-works club-works--eclub" aria-label="Entrepreneurship Club work">
-            <h4 class="club-works-title">Work &amp; photos</h4>
-            <ul class="ec-meta" aria-label="How the work was made">
-              <li><b>Tool</b>Figma</li>
-              <li><b>With</b>The marketing team</li>
-              <li><b>Made</b>Handbook &middot; Social posts &middot; Demo Day</li>
-            </ul>
-
-            <div class="ec-folders">
-              <button class="ec-folder" type="button" aria-expanded="false" aria-controls="ecHandbook">
-                <span class="ec-pile" aria-hidden="true"><img src="../assets/images/clubs/E-Club/E-Club1.png" alt="" style="--k:0"></span>
-                <span class="ec-folder-num">01</span>
-                <span class="ec-folder-title">The handbook</span>
-                <span class="ec-folder-meta">1 system &middot; 5 identities</span>
-              </button>
-              <button class="ec-folder" type="button" aria-expanded="false" aria-controls="ecPrograms">
-                <span class="ec-pile" aria-hidden="true"><img src="../assets/images/clubs/E-Club/E-Club4.png" alt="" style="--k:0"><img src="../assets/images/clubs/E-Club/E-Club2.png" alt="" style="--k:1"><img src="../assets/images/clubs/E-Club/E-Club5.png" alt="" style="--k:2"></span>
-                <span class="ec-folder-num">02</span>
-                <span class="ec-folder-title">Club &amp; programs</span>
-                <span class="ec-folder-meta">Social posts &middot; 3 programs</span>
-              </button>
-              <button class="ec-folder ec-folder--event" type="button" aria-expanded="false" aria-controls="ecDemo">
-                <span class="ec-pile" aria-hidden="true"><img src="../assets/images/clubs/E-Club/E-Club6.png" alt="" style="--k:0"><img src="../assets/images/clubs/E-Club/E-Club7.png" alt="" style="--k:1"><img src="../assets/images/clubs/E-Club/E-Club8.png" alt="" style="--k:2"></span>
-                <span class="ec-folder-num">03</span>
-                <span class="ec-folder-title">Demo Day &middot; Ignite</span>
-                <span class="ec-folder-meta">The final event &middot; 3 pieces</span>
-              </button>
-            </div>
-            <p class="ec-hint">Open a folder to look inside, then click any piece to see it full size.</p>
-
-            <!-- 01 -->
-            <div class="ec-view" id="ecHandbook" hidden>
-              <div class="ec-group-head">
-                <span class="ec-step">01</span>
-                <div><h5>The handbook</h5><p>One design system for the club and its four programs: a colour, logos and components for each, so every post looks like E-Club while each program keeps its own voice.</p></div>
-              </div>
-              <div class="ec-handbook">
-                <div class="club-works-grid ec-handbook-shot">
-                  <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: The E-Club design handbook: colours, logos and components for each program"><img src="../assets/images/clubs/E-Club/E-Club1.png" alt="The E-Club design handbook: colours, logos and components for each program"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind">Handbook</span>The design handbook</figcaption>
-                  </figure>
-                </div>
-                <ul class="ec-legend" aria-label="The five identities in the handbook">
-                  <li style="--c:#111111"><b>Entrepreneurs Club</b><span>The club itself</span></li>
-                  <li style="--c:#F16826"><b>Husky Startup Challenge</b><span>Startup competition</span></li>
-                  <li style="--c:#9C2CBE"><b>Tuesday Speaker Series</b><span>Talks</span></li>
-                  <li style="--c:#3267C1"><b>Engage</b><span>Workshops</span></li>
-                  <li style="--c:#FDC635"><b>Ambassadors</b><span>Recruiting</span></li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 02 -->
-            <div class="ec-view" id="ecPrograms" hidden>
-              <div class="ec-group-head">
-                <span class="ec-step">02</span>
-                <div><h5>Club &amp; programs</h5><p>Posts and carousels promoting the club's programs, made with the marketing team, each in its program's colours from the handbook.</p></div>
-              </div>
-              <div class="ec-switch" role="tablist" aria-label="Choose the club or a program">
-                <span class="ec-switch-group"><span class="ec-switch-label">The club</span>
-                <button class="ec-pill" type="button" role="tab" aria-selected="true" aria-controls="ecProgClub" style="--c:#111111">E-Club</button></span>
-                <span class="ec-switch-group"><span class="ec-switch-label">Its programs</span>
-                <button class="ec-pill" type="button" role="tab" aria-selected="false" aria-controls="ecProgAmb" tabindex="-1" style="--c:#FDC635">Ambassadors</button>
-                <button class="ec-pill" type="button" role="tab" aria-selected="false" aria-controls="ecProgHsc" tabindex="-1" style="--c:#F16826">Husky Startup Challenge</button>
-                <button class="ec-pill" type="button" role="tab" aria-selected="false" aria-controls="ecProgEng" tabindex="-1" style="--c:#3267C1">Engage</button></span>
-              </div>
-              <div class="ec-prog club-works-grid" id="ecProgClub" role="tabpanel">
-                <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: E-Club info session post, January 13"><img src="../assets/images/clubs/E-Club/E-Club3.png" alt="E-Club info session post, January 13"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind" style="--c: #111111">E-Club</span>Info session</figcaption>
-                  </figure>
-              </div>
-              <div class="ec-prog club-works-grid" id="ecProgAmb" role="tabpanel" hidden>
-                <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: Ambassadors recruiting carousel: apps open, apply by 1/27, apps close soon"><img src="../assets/images/clubs/E-Club/E-Club2.png" alt="Ambassadors recruiting carousel: apps open, apply by 1/27, apps close soon"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind" style="--c: #FDC635">Ambassadors</span>Recruiting carousel</figcaption>
-                  </figure>
-              </div>
-              <div class="ec-prog club-works-grid" id="ecProgHsc" role="tabpanel" hidden>
-                <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: Husky Startup Challenge info session and bootcamp posts"><img src="../assets/images/clubs/E-Club/E-Club4.png" alt="Husky Startup Challenge info session and bootcamp posts"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind" style="--c: #F16826">Husky Startup Challenge</span>Info session &amp; bootcamp</figcaption>
-                  </figure>
-              </div>
-              <div class="ec-prog club-works-grid" id="ecProgEng" role="tabpanel" hidden>
-                <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: Engage workshop carousel: an intro to data visualization"><img src="../assets/images/clubs/E-Club/E-Club5.png" alt="Engage workshop carousel: an intro to data visualization"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind" style="--c: #3267C1">Engage</span>Workshop carousel</figcaption>
-                  </figure>
-              </div>
-            </div>
-
-            <!-- 03 -->
-            <div class="ec-view ec-group--event" id="ecDemo" hidden>
-              <div class="ec-group-head">
-                <span class="ec-step">03</span>
-                <div><h5>Demo Day &middot; Ignite</h5><p>The deliverables for the club's final event of the semester: the poster, the program with every venture, and photo frames for the night.</p></div>
-              </div>
-              <div class="club-works-grid">
-                <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: Demo Day Ignite poster: Spring 2026, April 15, Curry Ballroom"><img src="../assets/images/clubs/E-Club/E-Club7.png" alt="Demo Day Ignite poster: Spring 2026, April 15, Curry Ballroom"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind">Poster</span>Demo Day poster</figcaption>
-                  </figure>
-                <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: Demo Day program, front and back, listing the ventures"><img src="../assets/images/clubs/E-Club/E-Club6.png" alt="Demo Day program, front and back, listing the ventures"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind">Program</span>The program &amp; ventures</figcaption>
-                  </figure>
-                <figure class="club-work">
-                    <button class="club-zoom" type="button" aria-label="View larger: Demo Day photo frames for each venture"><img src="../assets/images/clubs/E-Club/E-Club8.png" alt="Demo Day photo frames for each venture"></button>
-                    <figcaption class="club-work-cap"><span class="club-kind ec-kind">Frames</span>Venture photo frames</figcaption>
-                  </figure>
-              </div>
-            </div>
-
-            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
-          </section>
-        </article>
-
-        <article class="club-panel" role="tabpanel" id="clubPanel2" aria-labelledby="clubTab2" tabindex="0" hidden>
-          <header class="club-panel-head">
-            <span class="intern-tag">Member &middot; MUDLE team</span>
-            <h3 class="club-panel-title">Oasis</h3>
-          </header>
-          <a class="club-logo" href="https://oasis-2025-mudle.github.io/app/" target="_blank" rel="noopener"
-             aria-label="Play MUDLE, our project (opens in a new tab)">
-            <span class="club-logo-label">Our project</span>
-            <img src="../assets/images/mudle.png" alt="">
-            <span class="club-logo-cta">Play the game <span class="club-logo-arrow" aria-hidden="true">&#8599;</span></span>
-          </a>
-          <p class="club-text">As a member of Oasis, I experienced what it was like to work with a team to take an idea from concept to a finished project in just 8 to 10 weeks. Our team developed MUDLE, a web-based game, and worked together through the entire process, from brainstorming and planning to designing, developing, testing, and preparing our final pitch. The fast-paced environment pushed me to communicate clearly, manage my time, and stay flexible as ideas changed throughout the process. More than just learning how to build a project, Oasis taught me how important teamwork and communication are when everyone is working toward the same goal, and gave me a chance to experience the full process of turning an idea into something people can actually interact with.</p>
-          <a class="club-link" href="projects.html#mudle">See the MUDLE project <span aria-hidden="true">&#8599;</span></a>
-          <section class="club-works" aria-label="Oasis work and photos">
-            <h4 class="club-works-title">Work &amp; photos</h4>
-            <div class="club-works-grid">
-              <figure class="club-work club-work--video" style="--r: 1.778">
-                <video controls preload="none" playsinline poster="../assets/images/clubs/mudle-presentation-poster.jpg" aria-label="MUDLE final presentation at Oasis Demo Day">
-                  <source src="../assets/videos/mudle-presentation.mp4" type="video/mp4">
-                </video>
-                <figcaption class="club-work-cap"><span class="club-kind club-kind--video">&#9654; Video &middot; 5:12</span>Our final presentation at Oasis Demo Day</figcaption>
-              </figure>
-              <figure class="club-work" style="--r: 1.5">
-                <button class="club-zoom" type="button" aria-label="View larger: the MUDLE team presenting on stage">
-                  <img src="../assets/images/clubs/mudle-team.jpg" alt="The five of us on the MUDLE team presenting on stage">
-                </button>
-                <figcaption class="club-work-cap"><span class="club-kind">Photo</span>The MUDLE team on stage</figcaption>
-              </figure>
-            </div>
-            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
-          </section>
-        </article>
-
-        <article class="club-panel club-panel--wip" role="tabpanel" id="clubPanel3" aria-labelledby="clubTab3" tabindex="0" hidden>
-          <header class="club-panel-head">
-            <span class="intern-tag">Member</span>
-            <h3 class="club-panel-title">Generate</h3>
-          </header>
-          <p class="club-text is-wip">Write-up on the way.</p>
-          <div class="club-bar" aria-hidden="true"><span></span></div>
-          <section class="club-works" aria-label="Generate work and photos">
-            <h4 class="club-works-title">Work &amp; photos</h4>
-            <div class="club-works-grid">
-              <figure class="club-work"><button class="club-zoom" type="button" aria-label="View larger: Generate project work"><img src="../assets/images/clubs/generate-1.jpg" alt="Generate project work"></button><figcaption class="club-work-cap"><span class="club-kind">Photo</span>Project work</figcaption></figure>
-            </div>
-            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
-          </section>
-        </article>
-
-        <article class="club-panel club-panel--wip" role="tabpanel" id="clubPanel4" aria-labelledby="clubTab4" tabindex="0" hidden>
-          <header class="club-panel-head">
-            <span class="intern-tag">Member</span>
-            <h3 class="club-panel-title">SCOUT Lab</h3>
-          </header>
-          <p class="club-text is-wip">Write-up on the way.</p>
-          <div class="club-bar" aria-hidden="true"><span></span></div>
-          <section class="club-works" aria-label="SCOUT Lab work and photos">
-            <h4 class="club-works-title">Work &amp; photos</h4>
-            <div class="club-works-grid">
-              <figure class="club-work"><button class="club-zoom" type="button" aria-label="View larger: SCOUT Lab project work"><img src="../assets/images/clubs/scout-1.jpg" alt="SCOUT Lab project work"></button><figcaption class="club-work-cap"><span class="club-kind">Photo</span>Project work</figcaption></figure>
-            </div>
-            <p class="club-works-empty">Portfolio pieces and photos from the club will live here soon.</p>
-          </section>
-        </article>
-
-      </div>
     </div>
-
-    <!-- Photo viewer for the club tiles. A native <dialog>, so focus,
-         Esc and the page behind are handled by the browser. -->
-    <dialog class="club-lightbox" id="clubLightbox" aria-label="Photo viewer">
-      <form method="dialog"><button class="club-lightbox-close" type="submit" aria-label="Close">&times;</button></form>
-      <figure>
-        <img id="clubLightboxImg" alt="">
-        <figcaption id="clubLightboxCap"></figcaption>
-      </figure>
-    </dialog>
   </section>
 
   <!-- ==================== CONTINUED ==================== -->
@@ -1107,138 +931,13 @@
     drawGrid();
 
     /* ===== Clubs =====
-       A vertical tab list: the club cards choose which panel shows.
-       Standard tabs keyboard pattern — arrows move between clubs,
-       Home/End jump to the ends, and only the selected tab is in the
-       Tab order.
-
-       Work items whose picture hasn't been added yet are dropped, and
-       a club left with none shows its placeholder instead. */
-    (function () {
-      const root = document.getElementById('clubs');
-      if (!root) return;
-      const tabs = [...root.querySelectorAll('.club-tabs [role="tab"]')];  // the club cards only, not the pills inside a panel
-
-      function select(tab, focus) {
-        tabs.forEach(t => {
-          const on = t === tab;
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          t.tabIndex = on ? 0 : -1;
-          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-        });
-        if (focus) tab.focus();
-      }
-
-      tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(tab, false));
-        tab.addEventListener('keydown', e => {
-          let n = null;
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft')    n = (i - 1 + tabs.length) % tabs.length;
-          if (e.key === 'Home') n = 0;
-          if (e.key === 'End')  n = tabs.length - 1;
-          if (n === null) return;
-          e.preventDefault();
-          select(tabs[n], true);
-        });
-      });
-
-      root.querySelectorAll('.club-works').forEach(works => {
-        // A section can hold several grids (the E-Club panel has three).
-        const update = () => works.classList.toggle('is-empty', !works.querySelector('.club-work'));
-        works.querySelectorAll('.club-work img').forEach(img => {
-          const tile = img.closest('.club-work');
-          const drop = () => { tile.remove(); update(); };
-          // Each tile's width follows its picture's real proportions, so
-          // a row lines up at one height without cropping anything.
-          const fit = () => {
-            tile.style.setProperty('--r', (img.naturalWidth / img.naturalHeight).toFixed(3));
-            // ...and never wider than the picture really is (+ its 5px
-            // border), so a small post isn't stretched soft.
-            tile.style.maxWidth = (img.naturalWidth + 10) + 'px';
-          };
-          if (img.complete) { img.naturalWidth ? fit() : drop(); }
-          else {
-            img.addEventListener('load', fit, { once: true });
-            img.addEventListener('error', drop, { once: true });
-          }
-        });
-        update();
-      });
-
-      /* E-Club folders: one open at a time; clicking the open one
-         closes it. The opened view is brought into sight gently. */
-      const folders = [...root.querySelectorAll('.ec-folder')];
-      folders.forEach(f => {
-        f.addEventListener('click', () => {
-          const opening = f.getAttribute('aria-expanded') !== 'true';
-          folders.forEach(o => {
-            o.setAttribute('aria-expanded', 'false');
-            document.getElementById(o.getAttribute('aria-controls')).hidden = true;
-          });
-          if (!opening) return;
-          f.setAttribute('aria-expanded', 'true');
-          const view = document.getElementById(f.getAttribute('aria-controls'));
-          view.hidden = false;
-          view.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-      });
-
-      /* The club / programs switcher inside folder 02 (tabs pattern). */
-      const pills = [...root.querySelectorAll('.ec-pill')];
-      function pick(pill, focus) {
-        pills.forEach(pl => {
-          const on = pl === pill;
-          pl.setAttribute('aria-selected', on ? 'true' : 'false');
-          pl.tabIndex = on ? 0 : -1;
-          document.getElementById(pl.getAttribute('aria-controls')).hidden = !on;
-        });
-        if (focus) pill.focus();
-      }
-      pills.forEach((pl, i) => {
-        pl.addEventListener('click', () => pick(pl, false));
-        pl.addEventListener('keydown', e => {
-          const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
-          if (n === null) return;
-          e.preventDefault();
-          pick(pills[(n + pills.length) % pills.length], true);
-        });
-      });
-
-      /* Photo viewer: a click opens the picture larger, on the page. */
-      const box = document.getElementById('clubLightbox');
-      const boxImg = document.getElementById('clubLightboxImg');
-      const boxCap = document.getElementById('clubLightboxCap');
-      root.parentElement.addEventListener('click', e => {
-        const zoom = e.target.closest('.club-zoom');
-        if (zoom) {
-          const img = zoom.querySelector('img');
-          const cap = zoom.closest('.club-work').querySelector('.club-work-cap');
-          boxImg.src = img.currentSrc || img.src;
-          boxImg.alt = img.alt;
-          boxCap.textContent = cap ? cap.lastChild.textContent : '';
-          box.showModal();
-        }
-      });
-      // A click on the dim backdrop (outside the picture) closes it too.
-      box.addEventListener('click', e => { if (e.target === box) box.close(); });
-
-      /* Deep links from other pages: experience.html#oasis opens that
-         club and brings the section into view. */
-      function openFromHash() {
-        const slug = location.hash.slice(1);
-        const tab = tabs.find(t => t.dataset.club === slug);
-        if (!tab) return;
-        select(tab, false);
-        document.getElementById('sec-clubs').scrollIntoView({ block: 'start' });
-      }
-      window.addEventListener('hashchange', openFromHash);
-      if (location.hash) {
-        select(tabs.find(t => t.dataset.club === location.hash.slice(1)) || tabs[0], false);
-        // Wait for the photos above to take their space, then land.
-        window.addEventListener('load', openFromHash, { once: true });
-      }
-    })();
+       The video's caption steps aside while it plays. */
+    document.querySelectorAll('.cl-media--video video').forEach(v => {
+      const fig = v.closest('.cl-media');
+      v.addEventListener('play',  () => fig.classList.add('is-playing'));
+      v.addEventListener('pause', () => fig.classList.remove('is-playing'));
+      v.addEventListener('ended', () => fig.classList.remove('is-playing'));
+    });
 
     /* Arriving on a section link (e.g. from the Projects page): the
        galleries above only take their full height once their photos

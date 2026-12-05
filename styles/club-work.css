@@ -1,0 +1,185 @@
+/* ============================================================
+   CLUB WORK (eclub.html, oasis.html)
+   The shared case-study layout, plus a few pieces of its own:
+   tagged shots, the handbook legend and the video frame.
+   ============================================================ */
+
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.cw-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--blue-deep);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(29, 79, 134, 0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+}
+.cw-back span { transition: transform 0.25s ease; }
+.cw-back:hover { color: var(--pink-deep); border-color: var(--pink-deep); }
+.cw-back:hover span { transform: translateX(3px); }
+
+/* ---- a piece of work, never cropped ---- */
+.cw-shot { margin: 0; }
+.cw-shot .frame-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: var(--cs-well, #F5F4F1);
+    border: 1px solid var(--line, rgba(23, 23, 27, 0.08));
+    border-radius: 14px;
+    overflow: hidden;
+}
+.cw-shot .frame-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 14px 30px -18px rgba(23, 23, 27, 0.4);
+    cursor: zoom-in;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cw-shot .frame-body:hover img { transform: scale(1.02); }
+.cw-shot figcaption {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--ink-2);
+}
+
+body .cw-tag {
+    font-family: var(--font-mono) !important;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--pink-soft);
+    color: var(--pink-deep);
+}
+body .cw-tag--blue { background: var(--blue-soft); color: var(--blue-deep); }
+body .cw-tag--dark { background: var(--ink); color: var(--paper); }
+body .cw-tag--c {
+    background: color-mix(in srgb, var(--c) 14%, #fff);
+    color: var(--ink);
+    box-shadow: inset 3px 0 0 var(--c);
+    border-radius: 4px 999px 999px 4px;
+}
+
+/* ---- 01 the handbook beside its five identities ---- */
+.cw-handbook {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+    margin-top: 34px;
+}
+.cw-handbook .frame-body img { max-height: 620px; width: auto; }
+.cw-legend { list-style: none; display: grid; gap: 10px; }
+.cw-legend li {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding: 14px 18px;
+    border: 1px solid var(--line, rgba(23, 23, 27, 0.08));
+    border-radius: 12px;
+    background: #fff;
+}
+.cw-legend li::before {
+    content: "";
+    grid-row: span 2;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--c);
+}
+.cw-legend b { font-weight: 600; font-size: 15px; color: var(--ink); }
+body .cw-legend span {
+    font-family: var(--font-mono) !important;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+/* ---- 02 the posts ---- */
+.cw-posts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 34px;
+}
+.cw-posts .frame-body { min-height: 260px; }
+
+/* ---- 03 Demo Day, on a dark table like the night itself ---- */
+.cw-demo {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr 1.1fr;
+    gap: 22px;
+    align-items: end;
+    margin-top: 34px;
+    padding: 28px;
+    border-radius: 18px;
+    background: var(--ink);
+}
+.cw-demo .frame-body { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
+.cw-demo figcaption { color: rgba(255, 255, 255, 0.82); }
+body .cw-demo .cw-tag--dark { background: var(--pink); color: var(--ink); }
+
+/* ---- Oasis: the video and the photo ---- */
+.cw-video { margin: 34px 0 0; }
+.cw-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: var(--ink);
+    box-shadow: 0 30px 60px -36px rgba(23, 23, 27, 0.45);
+}
+.cw-video figcaption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--ink-2);
+}
+.cw-shot--photo { margin-top: 34px; }
+.cw-shot--photo .frame-body { padding: 0; }
+.cw-shot--photo .frame-body img { width: 100%; border-radius: 0; box-shadow: none; }
+
+.cw-game {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px 44px;
+    margin-top: 30px;
+    padding: 30px 34px;
+    border: 1px solid var(--line, rgba(23, 23, 27, 0.08));
+    border-radius: 16px;
+    background: var(--cs-well, #F5F4F1);
+}
+.cw-game img { width: min(320px, 100%); height: auto; }
+.cw-game-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.cw-game-links .case-btn { margin: 0; }
+
+@media (max-width: 900px) {
+    .cw-handbook, .cw-posts, .cw-demo { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cw-shot .frame-body img, .cw-back span { transition: none; }
+}

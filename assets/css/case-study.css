@@ -61,15 +61,6 @@ body h1, body h2, body h3 { letter-spacing: -0.015em; }
     color: var(--pink-deep);
     margin-bottom: 28px;
 }
-.case-kicker::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--pink);
-    box-shadow: 5px 0 0 0 var(--blue);
-}
-.case-kicker::before { margin-right: 6px; }
 
 body .case-title {
     font-family: var(--font-serif) !important;
